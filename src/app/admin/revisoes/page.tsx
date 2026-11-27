@@ -124,6 +124,30 @@ export default function ActivityReviewPage() {
     await loadSummary();
   };
 
+  const importFile = async (input: HTMLInputElement) => {
+    const file = input.files?.[0];
+    if (!file) return;
+    setMessage(null);
+    try {
+      const body: unknown = JSON.parse(await file.text());
+      const response = await fetch('/api/admin/review/import', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(body),
+      });
+      if (response.ok) {
+        const result = (await response.json()) as { data: { imported: number; skipped: unknown[] } };
+        setMessage(t('review.importDone', { count: result.data.imported, skipped: result.data.skipped.length }));
+      } else {
+        setMessage(await readError(response, t('review.importError')));
+      }
+    } catch {
+      setMessage(t('review.importError'));
+    }
+    input.value = '';
+    await Promise.all([loadSummary(), loadProposals(tabRef.current)]);
+  };
+
   const decide = async (finding: Finding, decision: 'accepted' | 'rejected', reason: string): Promise<string | null> => {
     const response = await fetch(`/api/admin/review/findings/${finding.id}`, {
       method: 'POST',
@@ -180,6 +204,10 @@ export default function ActivityReviewPage() {
         {!running && lastRun?.status === 'failed' ? (
           <p className="text-sm text-destructive">{t('review.runFailed', { error: lastRun.error ?? '' })}</p>
         ) : null}
+        <label className="text-sm flex flex-col gap-1 self-start">
+          {t('review.importLabel')}
+          <input type="file" accept="application/json,.json" className="text-sm" onChange={(event) => void importFile(event.target)} />
+        </label>
         {message ? <p className="text-sm">{message}</p> : null}
       </div>
 

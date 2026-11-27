@@ -108,6 +108,9 @@
     "TIMEOUT_ERROR": "Délai dépassé"
   },
   "review": {
+    "importLabel": "Importer une révision (fichier JSON)",
+    "importDone": "{count} activités importées, {skipped} ignorées (déjà révisées, modifiées ou inconnues).",
+    "importError": "Impossible d’importer le fichier.",
     "title": "Révision des activités",
     "lead": "Un assistant de révision par IA vérifie les objectifs, les défis et les risques de chaque activité. Acceptez ou rejetez chaque proposition : vos décisions aident l’assistant à s’améliorer dans les lots suivants.",
     "unreviewed": "À réviser",

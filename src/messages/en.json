@@ -155,7 +155,10 @@
     "statusFailed": "The review failed",
     "loadMore": "Load more",
     "error": "The action could not be completed.",
-    "byDimension": "Accepted / rejected by topic"
+    "byDimension": "Accepted / rejected by topic",
+    "importLabel": "Import a review (JSON file)",
+    "importDone": "{count} activities imported, {skipped} skipped (already reviewed, changed or unknown).",
+    "importError": "The file could not be imported."
   },
   "locale": {
     "label": "Language",
@@ -192,7 +195,13 @@
     "riskNotAvailable": "Analysis not available yet.",
     "noRiskAnalysis": "Risk analysis not available yet",
     "noRiskReminder": "Before running the activity, assess the risks yourself for your group and the venue.",
-    "level": { "low": "Low", "low_medium": "Low to medium", "medium": "Medium", "medium_high": "Medium to high", "high": "High" },
+    "level": {
+      "low": "Low",
+      "low_medium": "Low to medium",
+      "medium": "Medium",
+      "medium_high": "Medium to high",
+      "high": "High"
+    },
     "objectives": "Objectives and how to observe them",
     "divisions": "Divisions",
     "howToObserve": "How to observe:",

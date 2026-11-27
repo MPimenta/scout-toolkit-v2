@@ -74,7 +74,7 @@ interface Shared {
   lessons: string;
 }
 
-async function storeProposal(
+export async function storeProposal(
   runId: string,
   context: ReviewContext,
   summary: string | null,

@@ -155,7 +155,10 @@
     "statusFailed": "A revisão falhou",
     "loadMore": "Carregar mais",
     "error": "Não foi possível concluir a ação.",
-    "byDimension": "Aceites / rejeitadas por tema"
+    "byDimension": "Aceites / rejeitadas por tema",
+    "importLabel": "Importar revisão (ficheiro JSON)",
+    "importDone": "{count} atividades importadas, {skipped} ignoradas (já revistas, alteradas ou desconhecidas).",
+    "importError": "Não foi possível importar o ficheiro."
   },
   "locale": {
     "label": "Idioma",
@@ -192,7 +195,13 @@
     "riskNotAvailable": "Análise ainda não disponível.",
     "noRiskAnalysis": "Análise de risco ainda não disponível",
     "noRiskReminder": "Antes de realizar a atividade, avalia tu os riscos para o teu grupo e o local.",
-    "level": { "low": "Baixo", "low_medium": "Baixo a médio", "medium": "Médio", "medium_high": "Médio a alto", "high": "Alto" },
+    "level": {
+      "low": "Baixo",
+      "low_medium": "Baixo a médio",
+      "medium": "Médio",
+      "medium_high": "Médio a alto",
+      "high": "Alto"
+    },
     "objectives": "Objetivos e como observar",
     "divisions": "Divisões",
     "howToObserve": "Como observar:",
