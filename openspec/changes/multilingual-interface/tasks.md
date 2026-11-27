@@ -35,7 +35,7 @@
 
 ## 6. Showcase and wrap-up
 
-- [ ] 6.1 Turn `english-locale` on for the Preview (`FEATURES`) in the deployment settings and `docs/deployment.md`; verify the selector shows there and not in the MVP default
+- [x] 6.1 Turn `english-locale` on for the Preview (`FEATURES`) in the deployment settings and `docs/deployment.md`; verify the selector shows there and not in the MVP default
 - [ ] 6.2 Demo run in all three languages on the Preview on a phone and a laptop; verify no console errors and no Portuguese chrome in English or French
 - [x] 6.3 Update `CLAUDE.md` (three interface languages; catalogue and user content still as authored), `docs/architecture.md` and the `locale` spec via sync; verify `openspec validate multilingual-interface --strict` passes
 - [ ] 6.4 `npm run typecheck`, `npm run lint`, `npm run test:run`, `npm run test:e2e`; verify all pass
