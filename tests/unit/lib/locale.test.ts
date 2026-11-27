@@ -14,10 +14,10 @@ describe('locale catalog', () => {
     expect(resolveLocale('fr')).toBe('fr');
   });
 
-  it('keeps Kit de Atividades identical in both catalogs', () => {
+  it('translates the product name in English and French', () => {
     expect(getMessages('pt').productName).toBe('Kit de Atividades');
-    expect(getMessages('en').productName).toBe('Kit de Atividades');
-    expect(getMessages('fr').productName).toBe('Kit de Atividades');
+    expect(getMessages('en').productName).toBe('Activity Kit');
+    expect(getMessages('fr').productName).toBe('Kit d’activités');
   });
 
   it('interpolates catalog placeholders', () => {

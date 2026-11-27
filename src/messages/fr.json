@@ -1,7 +1,7 @@
 {
-  "productName": "Kit de Atividades",
+  "productName": "Kit d’activités",
   "meta": {
-    "title": "Kit de Atividades - Outils pour les responsables",
+    "title": "Kit d’activités - Outils pour les responsables",
     "description": "Une plateforme pour aider les responsables scouts à parcourir les activités et à construire des programmes"
   },
   "suggest": {
@@ -95,7 +95,7 @@
     "factActivities": "Activités\u00a0:",
     "factBlocks": "Blocs personnalisés\u00a0:",
     "factMaterials": "Matériel nécessaire\u00a0:",
-    "footerGenerated": "Ce document a été généré automatiquement par Kit de Atividades"
+    "footerGenerated": "Ce document a été généré automatiquement par le Kit d’activités"
   },
   "apiErrors": {
     "VALIDATION_ERROR": "Données invalides",
@@ -106,6 +106,56 @@
     "INTERNAL_ERROR": "Erreur interne du serveur",
     "NETWORK_ERROR": "Erreur réseau",
     "TIMEOUT_ERROR": "Délai dépassé"
+  },
+  "review": {
+    "title": "Révision des activités",
+    "lead": "Un assistant de révision par IA vérifie les objectifs, les défis et les risques de chaque activité. Acceptez ou rejetez chaque proposition : vos décisions aident l’assistant à s’améliorer dans les lots suivants.",
+    "unreviewed": "À réviser",
+    "openProposals": "Propositions en cours",
+    "accepted": "Acceptées",
+    "rejected": "Rejetées",
+    "nextBatch": "Réviser le lot suivant ({count})",
+    "starting": "Démarrage…",
+    "running": "Révision des activités… {done} sur {total}",
+    "runDone": "Dernier lot terminé : {done} révisées, {failed} en échec.",
+    "runFailed": "Le dernier lot a échoué : {error}",
+    "started": "Lot démarré : {count} activités.",
+    "allReviewed": "Toutes les activités ont été révisées.",
+    "noKey": "La clé du modèle n’est pas configurée sur le serveur.",
+    "forbidden": "Vous n’avez pas l’autorisation de réviser les propositions.",
+    "tabOpen": "En cours",
+    "tabDecided": "Décidées",
+    "tabAll": "Toutes",
+    "noProposals": "Aucune proposition dans cette vue.",
+    "stale": "L’activité a été modifiée après la révision. L’acceptation est désactivée.",
+    "accept": "Accepter",
+    "reject": "Rejeter",
+    "confirmReject": "Confirmer le rejet",
+    "cancel": "Annuler",
+    "reasonLabel": "Motif (facultatif, aide l’assistant à apprendre)",
+    "openActivity": "Ouvrir l’activité",
+    "current": "Actuel",
+    "suggested": "Suggéré",
+    "confidence": "Confiance",
+    "severity": "Gravité",
+    "levelLow": "faible",
+    "levelMedium": "moyenne",
+    "levelHigh": "élevée",
+    "dimObjectives": "Objectifs",
+    "dimChallenges": "Défis",
+    "dimRisks": "Risques",
+    "kindAdd": "Ajouter",
+    "kindRemove": "Retirer",
+    "kindChange": "Modifier",
+    "kindNote": "Remarque",
+    "sourceRule": "Règle",
+    "sourceModel": "Modèle",
+    "statusAccepted": "Acceptée",
+    "statusRejected": "Rejetée",
+    "statusFailed": "La révision a échoué",
+    "loadMore": "Charger plus",
+    "error": "L’action n’a pas pu être menée à terme.",
+    "byDimension": "Acceptées / rejetées par thème"
   },
   "locale": {
     "label": "Langue",
@@ -239,7 +289,7 @@
     "enterEaep": "Se connecter avec eAEP",
     "signOut": "Se déconnecter",
     "signInTitle": "Connexion",
-    "signInLead": "Accédez à la plateforme Kit de Atividades",
+    "signInLead": "Accédez à la plateforme Kit d’activités",
     "signInPitch": "Parcourez les activités, construisez votre programme et envoyez-le à eAEP.",
     "signInHint": "Vous vous connectez avec votre compte de membre des Escoteiros de Portugal",
     "errorTitle": "Erreur d’authentification",
@@ -251,7 +301,7 @@
     "backHome": "Retour à la page d’accueil"
   },
   "footer": {
-    "copyright": "© {year} Kit de Atividades. Conçu pour les Escoteiros de Portugal.",
+    "copyright": "© {year} Kit d’activités. Conçu pour les Escoteiros de Portugal.",
     "privacy": "Confidentialité",
     "terms": "Conditions",
     "github": "GitHub"
@@ -270,7 +320,7 @@
     "resourcesTitle": "Ressources",
     "resourcesBody": "Obtenez du matériel, des instructions et des conseils pour chaque activité",
     "ctaTitle": "Prêt à commencer\u00a0?",
-    "ctaLead": "Rejoignez les autres responsables qui utilisent déjà Kit de Atividades",
+    "ctaLead": "Rejoignez les autres responsables qui utilisent déjà le Kit d’activités",
     "ctaButton": "Commencer"
   },
   "usageAnalytics": {
@@ -313,7 +363,7 @@
   },
   "privacy": {
     "title": "Confidentialité",
-    "lead": "Ce que Kit de Atividades enregistre à votre sujet et pourquoi.",
+    "lead": "Ce que le Kit d’activités enregistre à votre sujet et pourquoi.",
     "accountTitle": "Compte",
     "accountBody": "Vous vous connectez avec votre compte eAEP. Nous conservons votre nom et votre adresse e-mail pour vous identifier, enregistrer vos programmes et afficher vos propositions. Vous pouvez parcourir le catalogue sans vous connecter.",
     "usageTitle": "Statistiques d’utilisation",
@@ -343,10 +393,10 @@
     "rightsBody": "Pour demander l’accès, la rectification ou la suppression de vos données, écrivez à"
   },
   "about": {
-    "title": "À propos de Kit de Atividades",
+    "title": "À propos du Kit d’activités",
     "lead": "Une plateforme conçue spécialement pour les responsables des Escoteiros de Portugal.",
     "mission": "Mission",
-    "missionBody": "Kit de Atividades a été créé pour offrir aux responsables scouts des outils numériques qui facilitent la préparation et l’animation d’activités éducatives de qualité.",
+    "missionBody": "Le Kit d’activités a été créé pour offrir aux responsables scouts des outils numériques qui facilitent la préparation et l’animation d’activités éducatives de qualité.",
     "vision": "Vision",
     "visionBody": "Nous voulons devenir la plateforme de référence des responsables scouts au Portugal, en encourageant le partage des connaissances et des bonnes pratiques.",
     "features": "Fonctionnalités",
@@ -359,7 +409,7 @@
     "techBody": "Conçue avec des technologies modernes comme Next.js, TypeScript et PostgreSQL pour la performance, la sécurité et la facilité d’utilisation.",
     "dev": "Développement",
     "devLead": "Ce projet est développé de manière ouverte et collaborative",
-    "devBody": "Kit de Atividades est un projet open source pour la communauté des Escoteiros de Portugal. Les contributions et les suggestions sont les bienvenues\u00a0!",
+    "devBody": "Le Kit d’activités est un projet open source pour la communauté des Escoteiros de Portugal. Les contributions et les suggestions sont les bienvenues\u00a0!",
     "github": "Voir sur GitHub →"
   },
   "enums": {
@@ -737,7 +787,7 @@
     "inviteMember": "Inviter {name}",
     "cardNumber": "N° {card}",
     "noMatches": "Aucun membre ne correspond à la recherche.",
-    "scopeNote": "Vous ne voyez que les membres de votre groupe. Personne n’est invité par défaut. Les noms ne sont pas conservés dans Kit de Atividades.",
+    "scopeNote": "Vous ne voyez que les membres de votre groupe. Personne n’est invité par défaut. Les noms ne sont pas conservés dans le Kit d’activités.",
     "noEmailNote": "Les membres invités ne reçoivent pas d’e-mail\u00a0: ils voient l’événement dans eAEP.",
     "otherMembers": "Autres membres",
     "descriptionTitle": "Description de l’événement",
@@ -900,8 +950,8 @@
   },
   "install": {
     "action": "Installer l’application",
-    "lead": "Utilisez Kit de Atividades comme une application sur votre téléphone, avec une icône sur votre écran d’accueil.",
-    "iosLead": "Pour ajouter Kit de Atividades à l’écran d’accueil de votre iPhone ou iPad\u00a0:",
+    "lead": "Utilisez le Kit d’activités comme une application sur votre téléphone, avec une icône sur votre écran d’accueil.",
+    "iosLead": "Pour ajouter le Kit d’activités à l’écran d’accueil de votre iPhone ou iPad\u00a0:",
     "iosStep1": "Touchez Partager dans la barre d’outils de Safari.",
     "iosStep2": "Choisissez «\u00a0Sur l’écran d’accueil\u00a0».",
     "iosStep3": "Touchez Ajouter.",

@@ -1,7 +1,7 @@
 {
-  "productName": "Kit de Atividades",
+  "productName": "Activity Kit",
   "meta": {
-    "title": "Kit de Atividades - Tools for Leaders",
+    "title": "Activity Kit - Tools for Leaders",
     "description": "A platform for Scout leaders to browse activities and build programmes"
   },
   "suggest": {
@@ -95,7 +95,7 @@
     "factActivities": "Activities:",
     "factBlocks": "Custom blocks:",
     "factMaterials": "Materials needed:",
-    "footerGenerated": "This document was generated automatically by Kit de Atividades"
+    "footerGenerated": "This document was generated automatically by the Activity Kit"
   },
   "apiErrors": {
     "VALIDATION_ERROR": "Invalid data",
@@ -106,6 +106,56 @@
     "INTERNAL_ERROR": "Internal server error",
     "NETWORK_ERROR": "Network error",
     "TIMEOUT_ERROR": "Time limit exceeded"
+  },
+  "review": {
+    "title": "Activity review",
+    "lead": "An AI review assistant checks the objectives, challenges and risks of each activity. Accept or reject each proposal: your decisions help the assistant improve in the next batches.",
+    "unreviewed": "Not yet reviewed",
+    "openProposals": "Open proposals",
+    "accepted": "Accepted",
+    "rejected": "Rejected",
+    "nextBatch": "Review next batch ({count})",
+    "starting": "Starting…",
+    "running": "Reviewing activities… {done} of {total}",
+    "runDone": "Last batch finished: {done} reviewed, {failed} failed.",
+    "runFailed": "The last batch failed: {error}",
+    "started": "Batch started: {count} activities.",
+    "allReviewed": "Every activity has been reviewed.",
+    "noKey": "The model key is not configured on the server.",
+    "forbidden": "You do not have permission to review proposals.",
+    "tabOpen": "Open",
+    "tabDecided": "Decided",
+    "tabAll": "All",
+    "noProposals": "There are no proposals in this view.",
+    "stale": "The activity was changed after the review. Accepting is disabled.",
+    "accept": "Accept",
+    "reject": "Reject",
+    "confirmReject": "Confirm rejection",
+    "cancel": "Cancel",
+    "reasonLabel": "Reason (optional, helps the assistant learn)",
+    "openActivity": "Open activity",
+    "current": "Current",
+    "suggested": "Suggested",
+    "confidence": "Confidence",
+    "severity": "Severity",
+    "levelLow": "low",
+    "levelMedium": "medium",
+    "levelHigh": "high",
+    "dimObjectives": "Objectives",
+    "dimChallenges": "Challenges",
+    "dimRisks": "Risks",
+    "kindAdd": "Add",
+    "kindRemove": "Remove",
+    "kindChange": "Change",
+    "kindNote": "Note",
+    "sourceRule": "Rule",
+    "sourceModel": "Model",
+    "statusAccepted": "Accepted",
+    "statusRejected": "Rejected",
+    "statusFailed": "The review failed",
+    "loadMore": "Load more",
+    "error": "The action could not be completed.",
+    "byDimension": "Accepted / rejected by topic"
   },
   "locale": {
     "label": "Language",
@@ -239,7 +289,7 @@
     "enterEaep": "Sign in with eAEP",
     "signOut": "Sign out",
     "signInTitle": "Sign in",
-    "signInLead": "Access the Kit de Atividades platform",
+    "signInLead": "Access the Activity Kit platform",
     "signInPitch": "Browse activities, build your programme and send it to eAEP.",
     "signInHint": "You sign in with your Escoteiros de Portugal member account",
     "errorTitle": "Authentication error",
@@ -251,7 +301,7 @@
     "backHome": "Back to the home page"
   },
   "footer": {
-    "copyright": "© {year} Kit de Atividades. Built for Escoteiros de Portugal.",
+    "copyright": "© {year} Activity Kit. Built for Escoteiros de Portugal.",
     "privacy": "Privacy",
     "terms": "Terms",
     "github": "GitHub"
@@ -270,7 +320,7 @@
     "resourcesTitle": "Resources",
     "resourcesBody": "Get materials, instructions, and tips for every activity",
     "ctaTitle": "Ready to start?",
-    "ctaLead": "Join other leaders already using Kit de Atividades",
+    "ctaLead": "Join other leaders already using the Activity Kit",
     "ctaButton": "Get started"
   },
   "usageAnalytics": {
@@ -313,7 +363,7 @@
   },
   "privacy": {
     "title": "Privacy",
-    "lead": "What Kit de Atividades records about you and why.",
+    "lead": "What the Activity Kit records about you and why.",
     "accountTitle": "Account",
     "accountBody": "You sign in with your eAEP account. We keep your name and email to identify you, save your programmes and show your proposals. You can browse the catalogue without signing in.",
     "usageTitle": "Usage statistics",
@@ -343,10 +393,10 @@
     "rightsBody": "To ask for access, correction or deletion of your data, write to"
   },
   "about": {
-    "title": "About Kit de Atividades",
+    "title": "About the Activity Kit",
     "lead": "A platform built specifically for Escoteiros de Portugal leaders.",
     "mission": "Mission",
-    "missionBody": "Kit de Atividades was created to give scout leaders digital tools that make it easier to plan and run high-quality educational activities.",
+    "missionBody": "The Activity Kit was created to give scout leaders digital tools that make it easier to plan and run high-quality educational activities.",
     "vision": "Vision",
     "visionBody": "We want to be the reference platform for scout leaders in Portugal, encouraging the sharing of knowledge and good practice.",
     "features": "Features",
@@ -359,7 +409,7 @@
     "techBody": "Built with modern technologies such as Next.js, TypeScript, and PostgreSQL for performance, security, and ease of use.",
     "dev": "Development",
     "devLead": "This project is developed in the open, collaboratively",
-    "devBody": "Kit de Atividades is an open-source project for the Escoteiros de Portugal community. Contributions and suggestions are welcome!",
+    "devBody": "The Activity Kit is an open-source project for the Escoteiros de Portugal community. Contributions and suggestions are welcome!",
     "github": "View on GitHub →"
   },
   "enums": {
@@ -737,7 +787,7 @@
     "inviteMember": "Invite {name}",
     "cardNumber": "No. {card}",
     "noMatches": "No member matches the search.",
-    "scopeNote": "You only see the members of your group. Nobody is invited by default. Names are not stored in Kit de Atividades.",
+    "scopeNote": "You only see the members of your group. Nobody is invited by default. Names are not stored in the Activity Kit.",
     "noEmailNote": "Invited members do not get an email: they see the event in eAEP.",
     "otherMembers": "Other members",
     "descriptionTitle": "Event description",
@@ -900,8 +950,8 @@
   },
   "install": {
     "action": "Install app",
-    "lead": "Use Kit de Atividades as an app on your phone, with an icon on your home screen.",
-    "iosLead": "To add Kit de Atividades to the home screen of your iPhone or iPad:",
+    "lead": "Use the Activity Kit as an app on your phone, with an icon on your home screen.",
+    "iosLead": "To add the Activity Kit to the home screen of your iPhone or iPad:",
     "iosStep1": "Tap Share in the Safari toolbar.",
     "iosStep2": "Choose “Add to Home Screen”.",
     "iosStep3": "Tap Add.",

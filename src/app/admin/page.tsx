@@ -31,6 +31,7 @@ export default function AdminPage() {
   const showReports = useFeature('issue-reports');
   const showTaxonomies = useFeature('admin-taxonomies');
   const showUsage = useFeature('usage-tracking');
+  const showReview = useFeature('activity-review');
   const [stats, setStats] = useState<AdminStats>(EMPTY_STATS);
   const [error, setError] = useState<string | null>(null);
 
@@ -92,6 +93,11 @@ export default function AdminPage() {
         {showUsage && (
           <Link className="text-primary underline" href="/admin/utilizacao">
             {t('usageAnalytics.title')}
+          </Link>
+        )}
+        {showReview && (
+          <Link className="text-primary underline" href="/admin/revisoes">
+            {t('review.title')}
           </Link>
         )}
         {showReports && (

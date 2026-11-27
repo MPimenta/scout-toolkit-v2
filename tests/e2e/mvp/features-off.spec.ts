@@ -5,14 +5,14 @@ import { signInE2E, signOutE2E } from '../helpers/session';
  * Runs against the server with FEATURES unset (the MVP default): every non-MVP feature is off.
  */
 test.describe('Non-MVP features are hidden', () => {
-  for (const path of ['/programs/public', '/atividades/propor', '/atividades/minhas', '/api/docs']) {
+  for (const path of ['/programs/public', '/atividades/propor', '/atividades/minhas', '/api/docs', '/admin/revisoes']) {
     test(`page ${path} is a 404`, async ({ page }) => {
       const response = await page.goto(path);
       expect(response?.status()).toBe(404);
     });
   }
 
-  for (const path of ['/api/programs/public', '/api/metrics', '/api/docs.json', '/api/activities/mine']) {
+  for (const path of ['/api/programs/public', '/api/metrics', '/api/docs.json', '/api/activities/mine', '/api/admin/review/summary']) {
     test(`API GET ${path} answers 404`, async ({ request }) => {
       expect((await request.get(path)).status()).toBe(404);
     });

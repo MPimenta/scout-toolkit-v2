@@ -18,6 +18,7 @@ export const FEATURE_FLAGS = [
   'issue-reports',
   'usage-tracking',
   'pwa',
+  'activity-review', // AI reviewer of activity objectives, challenges and risks, with an admin queue to accept or reject
 ] as const;
 
 export type FeatureFlag = (typeof FEATURE_FLAGS)[number];
@@ -80,6 +81,9 @@ export const FEATURE_ROUTES: ReadonlyArray<{ pattern: string; flag: FeatureFlag 
   { pattern: '/api/usage', flag: 'usage-tracking' },
   { pattern: '/api/admin/usage', flag: 'usage-tracking' },
   { pattern: '/admin/utilizacao', flag: 'usage-tracking' },
+  // activity-review
+  { pattern: '/admin/revisoes', flag: 'activity-review' },
+  { pattern: '/api/admin/review', flag: 'activity-review' },
   // pwa (the offline page and /sw.js stay always on so a switched-off flag can retire the worker)
   { pattern: '/manifest.webmanifest', flag: 'pwa' },
 ];

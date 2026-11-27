@@ -68,9 +68,9 @@ describe('translation glossary', () => {
     }
   });
 
-  it('keeps the product and platform names untranslated', () => {
+  it('translates the product name and keeps the platform names untranslated', () => {
     for (const catalogue of [english, french]) {
-      expect(catalogue.productName).toBe('Kit de Atividades');
+      expect(catalogue.productName).toBe(catalogue === english ? 'Activity Kit' : 'Kit d’activités');
       expect(catalogue['topBar.eaep']).toBe('eAEP');
       expect(catalogue['topBar.association']).toBe('Associação dos Escoteiros de Portugal');
     }

@@ -43,6 +43,9 @@ ADMIN_EMAILS=                   # comma-separated; promote on Orgo sign-in
 NEXT_PUBLIC_APP_URL=
 FEATURES=                       # non-MVP features to switch on; unset = all off
 CRON_SECRET=                    # bearer secret for the daily usage purge cron (flag usage-tracking)
+ANTHROPIC_API_KEY=               # model key for the activity reviewer (flag activity-review); server only
+REVIEW_MODEL=                   # optional; default is the most capable Opus model
+REVIEWER_EMAILS=                # optional, comma-separated admins who may accept or reject reviews; unset = every admin
 # E2E_LOGIN=1                   # test-only login; local Playwright/CI only, never on a hosted environment
 ```
 
@@ -63,6 +66,7 @@ Non-MVP features are off unless `FEATURES` lists them (comma-separated, or `all`
 | `admin-taxonomies` | Admin taxonomy pages |
 | `api-docs` | Swagger UI, OpenAPI JSON, `/api/metrics` |
 | `issue-reports` | Reportar button and the admin report queue |
+| `activity-review` | Admin page `/admin/revisoes`: an AI reviewer checks objectives, challenges and risks of 50 activities per batch; admins accept or reject each proposal and their decisions feed the next batch. Needs `ANTHROPIC_API_KEY` (and optionally `REVIEW_MODEL`, `REVIEWER_EMAILS`) as app settings; each batch costs model tokens. |
 | `usage-tracking` | Records searches, activity views and additions to programs (anonymous visitor id; 13-month retention). `/privacy` explains it; the `usage-purge` workflow calls `/api/usage/purge` daily. Keep it off in Production until the AEP has confirmed the privacy wording. |
 
 **`pwa`** (installable app, service worker, offline page; openspec `mobile-pwa`) is on for the Preview only. To roll it back, set `FEATURES` on the Web App without `pwa` (for example `az webapp config appsettings set -g rg-kit-de-atividades -n aep-kit-preview --settings FEATURES=usage-tracking,english-locale`): `/sw.js` then serves a worker that deletes its caches and unregisters itself on each phone's next visit, and the manifest and install entries disappear. To try it locally, build for production (the worker is not registered under `npm run dev`) with `FEATURES=pwa` and open it on `localhost`.

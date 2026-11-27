@@ -7,6 +7,7 @@ export * from './programs';
 export * from './feedback';
 export * from './auth';
 export * from './usage';
+export * from './activity-review';
 
 // Export all tables for Drizzle
 import { users, userRoles } from './users';

@@ -43,7 +43,7 @@ describe('server locale', () => {
 
   it('returns the messages of the chosen language', async () => {
     cookieValue.current = 'en';
-    expect((await getServerMessages()).meta.title).toBe('Kit de Atividades - Tools for Leaders');
+    expect((await getServerMessages()).meta.title).toBe('Activity Kit - Tools for Leaders');
     cookieValue.current = 'pt';
     expect((await getServerMessages()).meta.title).toBe('Kit de Atividades - Ferramentas para Dirigentes');
   });

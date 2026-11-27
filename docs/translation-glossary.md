@@ -4,7 +4,7 @@
 
 Rules for the interface copy:
 
-- Product name **Kit de Atividades** and **eAEP**, **Orgo**, **GitHub**: never translated.
+- Product name: **Kit de Atividades** in Portuguese, **Activity Kit** in English, **Kit d’activités** in French ("the Activity Kit", "le Kit d’activités" in running text). **eAEP**, **Orgo**, **GitHub**: never translated. The installable-app manifest, the eAEP event text and the PDF sent to eAEP stay Portuguese.
 - The association is *Escoteiros de Portugal* / *Associação dos Escoteiros de Portugal* (AEP): the name stays Portuguese in every language; a short English or French description may follow where it helps.
 - Address the reader directly and plainly (volunteer leaders, not specialists). English: "you". French: "vous" in forms and instructions, no "tu".
 - Activity text, objectives, *desafios* and anything users wrote stay as stored (Portuguese) in every language.

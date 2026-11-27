@@ -510,6 +510,61 @@ async function createTestSchema() {
       )
     `;
 
+    await sql`
+      CREATE TABLE IF NOT EXISTS activity_review_runs (
+        id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+        started_by uuid REFERENCES "user"(id) ON DELETE SET NULL,
+        status text NOT NULL DEFAULT 'running',
+        model text NOT NULL,
+        rubric_version text NOT NULL,
+        requested integer NOT NULL DEFAULT 0,
+        completed integer NOT NULL DEFAULT 0,
+        failed integer NOT NULL DEFAULT 0,
+        input_tokens integer NOT NULL DEFAULT 0,
+        output_tokens integer NOT NULL DEFAULT 0,
+        error text,
+        created_at timestamp NOT NULL DEFAULT now(),
+        finished_at timestamp
+      )
+    `;
+
+    await sql`
+      CREATE TABLE IF NOT EXISTS activity_review_proposals (
+        id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+        run_id uuid NOT NULL REFERENCES activity_review_runs(id) ON DELETE CASCADE,
+        activity_id uuid NOT NULL REFERENCES activities(id) ON DELETE CASCADE,
+        activity_updated_at timestamp NOT NULL,
+        status text NOT NULL DEFAULT 'pending',
+        summary text,
+        error text,
+        created_at timestamp NOT NULL DEFAULT now()
+      )
+    `;
+
+    await sql`
+      CREATE TABLE IF NOT EXISTS activity_review_findings (
+        id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+        proposal_id uuid NOT NULL REFERENCES activity_review_proposals(id) ON DELETE CASCADE,
+        dimension text NOT NULL,
+        kind text NOT NULL,
+        source text NOT NULL,
+        target text NOT NULL,
+        age_group text,
+        current_value text,
+        suggested_value text,
+        rationale text NOT NULL,
+        confidence text NOT NULL DEFAULT 'medium',
+        severity text NOT NULL DEFAULT 'medium',
+        status text NOT NULL DEFAULT 'pending',
+        decided_by uuid REFERENCES "user"(id) ON DELETE SET NULL,
+        decided_at timestamp,
+        decision_reason text,
+        apply_note text,
+        extra jsonb,
+        created_at timestamp NOT NULL DEFAULT now()
+      )
+    `;
+
     console.log('Test schema created successfully')
   } catch (error) {
     console.error('Failed to create test schema:', error)
@@ -532,6 +587,9 @@ export async function resetTestDatabase() {
     if (testDb && sql) {
       // Truncate all tables in reverse dependency order using raw SQL
       const tables = [
+        'activity_review_findings',
+        'activity_review_proposals',
+        'activity_review_runs',
         'reply_reactions',
         'usage_events',
         'issue_reports',
