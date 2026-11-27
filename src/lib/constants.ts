@@ -10,7 +10,7 @@ export const APP_NAME = 'Scout Activities Platform';
 export const APP_DESCRIPTION = 'A platform for scout leaders to browse activities and build programs';
 
 /** Supported locales for internationalization */
-export const SUPPORTED_LOCALES = ['pt', 'en'] as const;
+export const SUPPORTED_LOCALES = ['pt', 'en', 'fr'] as const;
 
 /** Default locale for the application */
 export const DEFAULT_LOCALE = 'pt' as const;

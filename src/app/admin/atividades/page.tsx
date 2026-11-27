@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
+import { useLocale } from '@/components/locale/LocaleProvider';
 
 interface AdminActivity {
   id: string;
@@ -11,6 +12,7 @@ interface AdminActivity {
 }
 
 export default function AdminActivitiesPage() {
+  const { t } = useLocale();
   const [activities, setActivities] = useState<AdminActivity[]>([]);
 
   const load = () => {
@@ -26,9 +28,9 @@ export default function AdminActivitiesPage() {
   return (
     <div className="container mx-auto px-4 py-8">
       <div className="flex justify-between items-center mb-6">
-        <h1 className="text-2xl font-bold">Atividades</h1>
+        <h1 className="text-2xl font-bold">{t('admin.activities')}</h1>
         <Button asChild>
-          <Link href="/admin/atividades/nova">Nova atividade</Link>
+          <Link href="/admin/atividades/nova">{t('admin.newActivity')}</Link>
         </Button>
       </div>
       <ul className="space-y-3">
@@ -39,7 +41,7 @@ export default function AdminActivitiesPage() {
                 {activity.name}
               </Link>
               <p className="text-sm text-muted-foreground">
-                {activity.is_approved ? 'Publicada' : 'Pendente'}
+                {activity.is_approved ? t('admin.published') : t('admin.pendingStatus')}
               </p>
             </div>
             <Button
@@ -53,7 +55,7 @@ export default function AdminActivitiesPage() {
                 load();
               }}
             >
-              {activity.is_approved ? 'Despublicar' : 'Aprovar'}
+              {activity.is_approved ? t('admin.unpublish') : t('admin.approve')}
             </Button>
           </li>
         ))}

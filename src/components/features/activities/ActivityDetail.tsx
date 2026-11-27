@@ -198,7 +198,7 @@ export function ActivityDetail({ activityId }: ActivityDetailProps) {
         </CollapsibleSection>
       )}
 
-      <section id="avaliacoes" aria-label="Avaliações" className="scroll-mt-20">
+      <section id="avaliacoes" aria-label={t('ratings.sectionLabel')} className="scroll-mt-20">
         <Card>
           <CardContent className="pt-6">
             <ActivityRating activityId={activity.id} />

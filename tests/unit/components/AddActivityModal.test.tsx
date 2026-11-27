@@ -140,7 +140,7 @@ describe('AddActivityModal', () => {
       </LocaleProvider>
     );
 
-    expect(screen.getByText('Add activity to program')).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'Add to program' })).toBeInTheDocument();
+    expect(screen.getByText('Add activity to programme')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Add to programme' })).toBeInTheDocument();
   });
 });

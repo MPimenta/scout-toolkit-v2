@@ -95,7 +95,7 @@ export default function PrivacyPage() {
               <p>{t('privacy.optOutBody')}</p>
               <Button
                 variant={optedOut ? 'outline' : 'default'}
-                className="min-h-11"
+                className="h-auto min-h-11 whitespace-normal py-2 text-left"
                 onClick={() => change(!optedOut)}
                 aria-pressed={Boolean(optedOut)}
               >

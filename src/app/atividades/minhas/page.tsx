@@ -1,5 +1,6 @@
 'use client';
 
+import { useLocale } from '@/components/locale/LocaleProvider';
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
@@ -11,6 +12,7 @@ interface MineActivity {
 }
 
 export default function MyActivitiesPage() {
+  const { t } = useLocale();
   const [items, setItems] = useState<MineActivity[]>([]);
 
   useEffect(() => {
@@ -22,13 +24,13 @@ export default function MyActivitiesPage() {
   return (
     <div className="container mx-auto px-4 py-8">
       <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-3 mb-6">
-        <h1 className="text-2xl font-bold">As minhas propostas</h1>
+        <h1 className="text-2xl font-bold">{t('activities.mine')}</h1>
         <Button asChild>
-          <Link href="/atividades/propor">Propor atividade</Link>
+          <Link href="/atividades/propor">{t('activities.propose')}</Link>
         </Button>
       </div>
       {items.length === 0 ? (
-        <p className="text-muted-foreground">Ainda não submeteu propostas.</p>
+        <p className="text-muted-foreground">{t('activities.noProposals')}</p>
       ) : (
         <ul className="space-y-3">
           {items.map((item) => (
@@ -37,7 +39,7 @@ export default function MyActivitiesPage() {
                 {item.name}
               </Link>
               <span className="text-sm text-muted-foreground">
-                {item.is_approved ? 'Aprovada' : 'Pendente'}
+                {item.is_approved ? t('activities.proposalApproved') : t('activities.proposalPending')}
               </span>
             </li>
           ))}

@@ -1,5 +1,6 @@
 import { chromium } from 'playwright';
 import { generateProgramPDFHTML } from './pdf-html';
+import type { Locale } from '@/lib/locale/catalog';
 import type { ProgramForExport } from './types';
 
 /**
@@ -29,13 +30,14 @@ async function launchPdfBrowser() {
 
 /**
  * The program PDF, rendered once for both the download and the Orgo attachment.
- * The caller must have checked access to the program first.
+ * The caller must have checked access to the program first. The language defaults to Portuguese,
+ * which is what the eAEP attachment uses.
  */
-export async function renderProgramPdf(program: ProgramForExport): Promise<Buffer> {
+export async function renderProgramPdf(program: ProgramForExport, locale: Locale = 'pt'): Promise<Buffer> {
   const browser = await launchPdfBrowser();
   try {
     const page = await browser.newPage();
-    await page.setContent(generateProgramPDFHTML(program), { waitUntil: 'networkidle' });
+    await page.setContent(generateProgramPDFHTML(program, locale), { waitUntil: 'networkidle' });
     return await page.pdf({
       format: 'A4',
       printBackground: true,

@@ -9,6 +9,7 @@ import { useLocale } from '@/components/locale/LocaleProvider';
 import { enumLabel } from '@/lib/locale/labels';
 import { ObjectivePicker, type PickerGoal } from './ObjectivePicker';
 import { AGE_GROUP_VALUES, GROUP_SIZE_VALUES, LOCATION_VALUES } from '@/lib/activities/category-values';
+import { apiErrorText, type ApiErrorBody } from '@/lib/errors/client-error';
 
 export interface ObjectiveDraft {
   goal_id: string;
@@ -45,24 +46,24 @@ interface SourceOption {
 const STEPS = ['basics', 'instructions', 'safety', 'objectives', 'sdgs', 'challenges'] as const;
 type Step = (typeof STEPS)[number];
 
-const STEP_LABELS: Record<Step, string> = {
-  basics: '1. Essencial',
-  instructions: '2. Instruções',
-  safety: '3. Segurança',
-  objectives: '4. Objetivos',
-  sdgs: '5. ODS',
-  challenges: '6. Desafios',
+const STEP_LABEL_KEYS: Record<Step, string> = {
+  basics: 'activityEditor.stepBasics',
+  instructions: 'activityEditor.stepInstructions',
+  safety: 'activityEditor.stepSafety',
+  objectives: 'activityEditor.stepObjectives',
+  sdgs: 'activityEditor.stepSdgs',
+  challenges: 'activityEditor.stepChallenges',
 };
 
 const INSTRUCTIONS_TEMPLATE = 'Preparação\n…\n\nDesenvolvimento\n1. …\n2. …\n\nFecho e debriefing\n…';
 
 const RISK_LEVELS = [
-  { value: '', label: '—' },
-  { value: 'low', label: 'Baixo' },
-  { value: 'low_medium', label: 'Baixo a médio' },
-  { value: 'medium', label: 'Médio' },
-  { value: 'medium_high', label: 'Médio a alto' },
-  { value: 'high', label: 'Alto' },
+  { value: '', labelKey: null },
+  { value: 'low', labelKey: 'activityEditor.levelLow' },
+  { value: 'low_medium', labelKey: 'activityEditor.levelLowMedium' },
+  { value: 'medium', labelKey: 'activityEditor.levelMedium' },
+  { value: 'medium_high', labelKey: 'activityEditor.levelMediumHigh' },
+  { value: 'high', labelKey: 'activityEditor.levelHigh' },
 ];
 
 /** Drops the rows of divisions that are no longer selected. Returns what was kept and removed. */
@@ -135,15 +136,15 @@ export function ActivityEditorForm({
       const body = new FormData();
       body.append('file', file);
       const response = await fetch('/api/uploads/activity-image', { method: 'POST', body });
-      const payload = (await response.json().catch(() => null)) as { url?: string; error?: { message?: string } } | null;
+      const payload = (await response.json().catch(() => null)) as { url?: string; error?: ApiErrorBody } | null;
       if (!response.ok || !payload?.url) {
         // Keep the previous image on failure.
-        setError(payload?.error?.message ?? 'Não foi possível carregar a imagem.');
+        setError(apiErrorText(payload?.error, t, 'activityEditor.errImage'));
       } else {
         setImageUrl(payload.url);
       }
     } catch {
-      setError('Não foi possível carregar a imagem.');
+      setError(t('activityEditor.errImage'));
     } finally {
       setUploading(false);
       input.value = '';
@@ -219,7 +220,7 @@ export function ActivityEditorForm({
     setBusy(true);
     setError(null);
     if (!groupSizes.length || !locations.length || !ageGroups.length) {
-      setError('Escolha pelo menos um valor em tamanho do grupo, local e secção.');
+      setError(t('activityEditor.errChoose'));
       setStep('basics');
       setBusy(false);
       return;
@@ -256,8 +257,8 @@ export function ActivityEditorForm({
       body: JSON.stringify(body),
     });
     if (!response.ok) {
-      const detail = (await response.json().catch(() => null)) as { error?: { message?: string } } | null;
-      setError(detail?.error?.message ?? 'Não foi possível guardar a atividade.');
+      const detail = (await response.json().catch(() => null)) as { error?: ApiErrorBody } | null;
+      setError(apiErrorText(detail?.error, t, 'activityEditor.errSave'));
       setBusy(false);
       return;
     }
@@ -269,7 +270,7 @@ export function ActivityEditorForm({
 
   return (
     <form className="max-w-2xl space-y-6" onSubmit={onSubmit}>
-      <nav aria-label="Passos" className="flex flex-wrap gap-2">
+      <nav aria-label={t('activityEditor.stepsNav')} className="flex flex-wrap gap-2">
         {STEPS.map((name) => (
           <Button
             key={name}
@@ -279,38 +280,38 @@ export function ActivityEditorForm({
             aria-current={name === step ? 'step' : undefined}
             onClick={() => setStep(name)}
           >
-            {STEP_LABELS[name]}
+            {t(STEP_LABEL_KEYS[name])}
           </Button>
         ))}
       </nav>
 
       {/* All steps stay in the DOM (hidden) so the browser keeps every field value. */}
-      <section hidden={hidden('basics')} className="space-y-4" aria-label={STEP_LABELS.basics}>
-        <Field name="name" label="Nome" defaultValue={defaults?.name} />
-        <Field name="description" label="Descrição" defaultValue={defaults?.description} />
-        <Field name="materials" label="Materiais" defaultValue={defaults?.materials} />
-        <Field name="approximate_duration_minutes" label="Duração (min)" type="number" defaultValue={defaults?.approximate_duration_minutes} />
+      <section hidden={hidden('basics')} className="space-y-4" aria-label={t(STEP_LABEL_KEYS.basics)}>
+        <Field name="name" label={t('activityEditor.fName')} defaultValue={defaults?.name} />
+        <Field name="description" label={t('activityEditor.fDescription')} defaultValue={defaults?.description} />
+        <Field name="materials" label={t('activityEditor.fMaterials')} defaultValue={defaults?.materials} />
+        <Field name="approximate_duration_minutes" label={t('activityEditor.fDuration')} type="number" defaultValue={defaults?.approximate_duration_minutes} />
         <div className="grid gap-4 sm:grid-cols-2">
           <Field name="duration_min_minutes" label={t('activityEditor.durationMin')} type="number" required={false} defaultValue={defaults?.duration_min_minutes ?? undefined} />
           <Field name="duration_max_minutes" label={t('activityEditor.durationMax')} type="number" required={false} defaultValue={defaults?.duration_max_minutes ?? undefined} />
         </div>
         <CheckboxGroup
-          legend="Grupo"
+          legend={t('activityEditor.fGroup')}
           name="group_sizes"
           options={GROUP_SIZE_VALUES.map((value) => ({ value, label: enumLabel(t, 'groupSize', value) }))}
           selected={groupSizes}
           onChange={setGroupSizes}
         />
-        <Field name="effort_level" label="Esforço" defaultValue={defaults?.effort_level ?? 'medium'} />
+        <Field name="effort_level" label={t('activityEditor.fEffort')} defaultValue={defaults?.effort_level ?? 'medium'} />
         <CheckboxGroup
-          legend="Local"
+          legend={t('activityEditor.fLocation')}
           name="locations"
           options={LOCATION_VALUES.map((value) => ({ value, label: enumLabel(t, 'location', value) }))}
           selected={locations}
           onChange={setLocations}
         />
         <CheckboxGroup
-          legend="Secção"
+          legend={t('activityEditor.fSection')}
           name="age_groups"
           options={AGE_GROUP_VALUES.map((value) => ({ value, label: enumLabel(t, 'ageGroup', value) }))}
           selected={ageGroups}
@@ -327,14 +328,14 @@ export function ActivityEditorForm({
           noneLabel={t('activityEditor.noSecondary')}
         />
         <div className="space-y-1">
-          <Label htmlFor="source_id">Fonte</Label>
+          <Label htmlFor="source_id">{t('activityEditor.fSource')}</Label>
           <select
             id="source_id"
             name="source_id"
             defaultValue={defaults?.source_id ?? ''}
             className="h-10 w-full rounded-md border border-input bg-background px-3 text-sm"
           >
-            <option value="">Sem fonte</option>
+            <option value="">{t('activityEditor.noSource')}</option>
             {sources.map((source) => (
               <option key={source.id} value={source.id}>
                 {source.name}
@@ -342,12 +343,12 @@ export function ActivityEditorForm({
             ))}
           </select>
         </div>
-        <Field name="source_url" label="Ligação à fonte (HTTPS)" defaultValue={defaults?.source_url ?? ''} required={false} />
+        <Field name="source_url" label={t('activityEditor.fSourceUrl')} defaultValue={defaults?.source_url ?? ''} required={false} />
         <div className="space-y-1">
-          <Label htmlFor="image_url">URL da imagem (HTTPS)</Label>
+          <Label htmlFor="image_url">{t('activityEditor.imageUrl')}</Label>
           <Input id="image_url" name="image_url" value={imageUrl} onChange={(event) => setImageUrl(event.target.value)} />
           <div className="space-y-1">
-            <Label htmlFor="image_file">Carregar imagem</Label>
+            <Label htmlFor="image_file">{t('activityEditor.imageUpload')}</Label>
             <input
               id="image_file"
               type="file"
@@ -357,33 +358,33 @@ export function ActivityEditorForm({
               className="block w-full text-sm file:mr-3 file:rounded-md file:border file:border-input file:bg-background file:px-3 file:py-2"
             />
             <p className="text-xs text-muted-foreground">
-              {uploading ? 'A carregar…' : 'JPEG, PNG ou WebP, até 5 MB.'}
+              {uploading ? t('activityEditor.uploading') : t('activityEditor.imageHint')}
             </p>
             {imageUrl ? (
               // eslint-disable-next-line @next/next/no-img-element
-              <img src={imageUrl} alt="Pré-visualização da imagem" className="mt-2 h-32 w-auto rounded-md border object-cover" />
+              <img src={imageUrl} alt={t('activityEditor.imagePreviewAlt')} className="mt-2 h-32 w-auto rounded-md border object-cover" />
             ) : null}
           </div>
         </div>
       </section>
 
-      <section hidden={hidden('instructions')} className="space-y-2" aria-label={STEP_LABELS.instructions}>
-        <Label htmlFor="instructions">Instruções</Label>
+      <section hidden={hidden('instructions')} className="space-y-2" aria-label={t(STEP_LABEL_KEYS.instructions)}>
+        <Label htmlFor="instructions">{t('activityEditor.instructionsLabel')}</Label>
         <p className="text-sm text-muted-foreground">
-          Use os títulos Preparação, Desenvolvimento e Fecho e debriefing, cada um numa linha, e numere os passos (1. 2. 3.).
+          {t('activityEditor.instructionsHelp')}
         </p>
         <Textarea id="instructions" name="instructions" rows={14} defaultValue={defaults?.instructions ?? ''} placeholder={INSTRUCTIONS_TEMPLATE} />
       </section>
 
-      <section hidden={hidden('safety')} className="space-y-4" aria-label={STEP_LABELS.safety}>
+      <section hidden={hidden('safety')} className="space-y-4" aria-label={t(STEP_LABEL_KEYS.safety)}>
         <p className="text-sm text-muted-foreground">
-          Descreva o que pode correr mal e como reduzir o risco. Se ficar em branco, a página da atividade avisa que a análise ainda não está disponível.
+          {t('activityEditor.safetyHelp')}
         </p>
-        <RiskFields prefix="physical" title="Risco físico" defaults={defaults} />
-        <RiskFields prefix="psychological" title="Risco psicológico" defaults={defaults} />
+        <RiskFields prefix="physical" title={t('activityEditor.riskPhysical')} defaults={defaults} />
+        <RiskFields prefix="psychological" title={t('activityEditor.riskPsychological')} defaults={defaults} />
       </section>
 
-      <section hidden={hidden('objectives')} className="space-y-6" aria-label={STEP_LABELS.objectives}>
+      <section hidden={hidden('objectives')} className="space-y-6" aria-label={t(STEP_LABEL_KEYS.objectives)}>
         {ageGroups.length === 0 && <p className="text-sm text-muted-foreground">{t('activityEditor.objectivesHint')}</p>}
         {ageGroups.includes('leaders') && (
           <p className="text-sm text-muted-foreground">{t('activityEditor.leadersNoObjectives')}</p>
@@ -425,9 +426,9 @@ export function ActivityEditorForm({
         ) : null}
       </section>
 
-      <section hidden={hidden('sdgs')} className="space-y-4" aria-label={STEP_LABELS.sdgs}>
+      <section hidden={hidden('sdgs')} className="space-y-4" aria-label={t(STEP_LABEL_KEYS.sdgs)}>
         <fieldset className="space-y-1">
-          <legend className="text-sm font-bold">ODS</legend>
+          <legend className="text-sm font-bold">{t('activityEditor.sdgLegend')}</legend>
           <div className="flex flex-wrap gap-x-4 gap-y-2">
             {sdgOptions.map((sdg) => (
               <label key={sdg.id} className="flex items-center gap-2 text-sm">
@@ -441,7 +442,7 @@ export function ActivityEditorForm({
           const sdg = sdgOptions.find((item) => item.id === row.sdg_id);
           return (
             <div key={row.sdg_id} className="space-y-1">
-              <Label htmlFor={`sdg-${row.sdg_id}`}>Porquê o ODS {sdg?.number}</Label>
+              <Label htmlFor={`sdg-${row.sdg_id}`}>{t('activityEditor.sdgWhy', { number: sdg?.number ?? '' })}</Label>
               <Textarea
                 id={`sdg-${row.sdg_id}`}
                 rows={2}
@@ -455,7 +456,7 @@ export function ActivityEditorForm({
         })}
       </section>
 
-      <section hidden={hidden('challenges')} className="space-y-4" aria-label={STEP_LABELS.challenges}>
+      <section hidden={hidden('challenges')} className="space-y-4" aria-label={t(STEP_LABEL_KEYS.challenges)}>
         {[...new Set(challengeOptions.map((challenge) => challenge.type.name))].map((type) => (
           <fieldset key={type} className="space-y-1">
             <legend className="text-sm font-bold text-primary">{type}</legend>
@@ -485,10 +486,10 @@ export function ActivityEditorForm({
       {error ? <p className="text-destructive">{error}</p> : null}
       <div className="flex flex-wrap gap-3">
         <Button type="button" variant="outline" disabled={stepIndex === 0} onClick={() => setStep(STEPS[stepIndex - 1]!)}>
-          Anterior
+          {t('activityEditor.prevStep')}
         </Button>
         <Button type="button" variant="outline" disabled={stepIndex === STEPS.length - 1} onClick={() => setStep(STEPS[stepIndex + 1]!)}>
-          Seguinte
+          {t('activityEditor.nextStep')}
         </Button>
         <Button type="submit" disabled={busy}>
           {submitLabel}
@@ -507,12 +508,13 @@ function RiskFields({
   title: string;
   defaults?: Record<string, unknown>;
 }) {
+  const { t } = useLocale();
   const value = (suffix: string) => String(defaults?.[`${prefix}_${suffix}`] ?? '');
   return (
     <fieldset className="space-y-2 rounded-lg border p-4">
       <legend className="px-1 font-bold">{title}</legend>
       <div className="space-y-1">
-        <Label htmlFor={`${prefix}_risk_level`}>Nível</Label>
+        <Label htmlFor={`${prefix}_risk_level`}>{t('activityEditor.riskLevel')}</Label>
         <select
           id={`${prefix}_risk_level`}
           name={`${prefix}_risk_level`}
@@ -521,17 +523,17 @@ function RiskFields({
         >
           {RISK_LEVELS.map((level) => (
             <option key={level.value} value={level.value}>
-              {level.label}
+              {level.labelKey ? t(level.labelKey) : '—'}
             </option>
           ))}
         </select>
       </div>
       <div className="space-y-1">
-        <Label htmlFor={`${prefix}_risk`}>O que pode correr mal</Label>
+        <Label htmlFor={`${prefix}_risk`}>{t('activityEditor.riskWhat')}</Label>
         <Textarea id={`${prefix}_risk`} name={`${prefix}_risk`} rows={3} defaultValue={value('risk')} />
       </div>
       <div className="space-y-1">
-        <Label htmlFor={`${prefix}_mitigation`}>Como reduzir</Label>
+        <Label htmlFor={`${prefix}_mitigation`}>{t('activityEditor.riskHow')}</Label>
         <Textarea id={`${prefix}_mitigation`} name={`${prefix}_mitigation`} rows={3} defaultValue={value('mitigation')} />
       </div>
     </fieldset>

@@ -11,6 +11,7 @@ import { specificSchemas } from '@/lib/validation/component-schemas';
 import { VariantProps } from 'class-variance-authority';
 import { buttonVariants } from '@/components/ui/button';
 import { useLocale } from '@/components/locale/LocaleProvider';
+import { errorText } from '@/lib/errors/client-error';
 
 /**
  * Props for the PDFExportButton component
@@ -46,13 +47,13 @@ export function PDFExportButton({ programId, programName, variant, size, classNa
     try {
       log.info('PDF export button clicked', { programId, programName });
       await exportToPDF(programId);
-      toast.success('Programa exportado para PDF com sucesso!', {
-        description: `O ficheiro PDF foi descarregado.`,
+      toast.success(t('export.pdfSuccessTitle'), {
+        description: t('export.pdfDownloaded'),
       });
     } catch (error) {
       log.error('PDF export failed', error instanceof Error ? error : new Error(String(error)));
-      toast.error('Erro ao exportar programa para PDF', {
-        description: error instanceof Error ? error.message : 'Ocorreu um erro inesperado.',
+      toast.error(t('export.pdfErrorTitle'), {
+        description: errorText(error, t, 'export.unexpected'),
       });
     }
   };

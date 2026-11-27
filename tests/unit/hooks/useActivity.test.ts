@@ -69,7 +69,7 @@ describe('useActivity', () => {
 
     expect(result.current.loading).toBe(false);
     expect(result.current.activity).toBe(null);
-    expect(result.current.error).toBe('Activity ID is required');
+    expect(result.current.error).toBe('Falta o identificador da atividade');
   });
 
   it('fetches activity data successfully', async () => {

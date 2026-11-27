@@ -13,6 +13,7 @@ import { PwaRegistrar } from '@/components/pwa/PwaRegistrar';
 import { InstallProvider } from '@/components/pwa/InstallProvider';
 import { Toaster } from 'sonner';
 import { LOCALE_COOKIE, resolveLocale } from '@/lib/locale/catalog';
+import { getServerMessages } from '@/lib/locale/server';
 import { VIEW_AS_COOKIE } from '@/lib/auth/view-as-cookie';
 import './globals.css';
 
@@ -26,11 +27,12 @@ const insetOffset = (base: string) => ({
 const TOAST_OFFSET = insetOffset('24px');
 const TOAST_MOBILE_OFFSET = insetOffset('16px');
 
-export function generateMetadata(): Metadata {
+export async function generateMetadata(): Promise<Metadata> {
   const pwa = isFeatureEnabled('pwa');
+  const { meta } = await getServerMessages();
   return {
-    title: 'Kit de Atividades - Ferramentas para Dirigentes',
-    description: 'Uma plataforma para Dirigentes escotistas navegarem atividades e criarem programas',
+    title: meta.title,
+    description: meta.description,
     icons: {
       icon: { url: '/brand/favicon.png', type: 'image/png' },
       apple: '/brand/pwa/apple-touch-icon-180.png',

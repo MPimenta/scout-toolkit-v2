@@ -78,7 +78,7 @@ export function SignInButton() {
 
   return (
     <Button onClick={() => signIn('orgo')} size="sm">
-      <LogIn className="mr-2 h-4 w-4" />
+      <LogIn className="mr-2 hidden h-4 w-4 min-[400px]:block" />
       {t('auth.enter')}
     </Button>
   );

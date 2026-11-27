@@ -1,5 +1,7 @@
 'use client';
 
+import { useLocale } from '@/components/locale/LocaleProvider';
+import { formatDate } from '@/lib/locale/format';
 import { BackControl } from '@/components/pwa/BackControl';
 import { useEffect, useState } from 'react';
 import { useParams } from 'next/navigation';
@@ -29,6 +31,7 @@ interface PublicProgram {
 }
 
 export default function PublicProgramPreviewPage() {
+  const { t, locale } = useLocale();
   const params = useParams<{ id: string }>();
   const { data: session } = useSession();
   const [program, setProgram] = useState<PublicProgram | null>(null);
@@ -51,7 +54,7 @@ export default function PublicProgramPreviewPage() {
   if (missing) {
     return (
       <div className="container mx-auto px-4 py-8">
-        <h1 className="text-2xl font-bold">Programa não encontrado</h1>
+        <h1 className="text-2xl font-bold">{t('publicPrograms.notFound')}</h1>
       </div>
     );
   }
@@ -62,11 +65,11 @@ export default function PublicProgramPreviewPage() {
 
   return (
     <div className="container mx-auto px-4 py-8">
-      <BackControl fallbackHref="/programs/public" label="Voltar aos programas públicos" />
+      <BackControl fallbackHref="/programs/public" label={t('publicPrograms.backToPublic')} />
       <h1 className="text-3xl font-bold mb-2">{program.name}</h1>
       <p className="text-muted-foreground mb-6">
         Por {program.author_name}
-        {program.date ? ` · ${new Date(program.date).toLocaleDateString('pt-PT')}` : ''}
+        {program.date ? ` · ${formatDate(program.date, locale, { day: 'numeric', month: 'numeric', year: 'numeric' })}` : ''}
         {` · ${program.start_time.slice(0, 5)}`}
         {` · ${program.summary.entry_count} entradas`}
         {` · ${program.summary.total_duration_minutes} min`}
@@ -93,7 +96,7 @@ export default function PublicProgramPreviewPage() {
         </form>
       ) : (
         <Link className="text-primary underline" href={`/auth/signin?callbackUrl=/programs/public/${program.id}`}>
-          Inicia sessão para usar como modelo
+          {t('publicPrograms.signInForTemplate')}
         </Link>
       )}
     </div>
@@ -101,6 +104,7 @@ export default function PublicProgramPreviewPage() {
 }
 
 function CopyButton({ programId }: { programId: string }) {
+  const { t } = useLocale();
   const [busy, setBusy] = useState(false);
 
   return (
@@ -118,7 +122,7 @@ function CopyButton({ programId }: { programId: string }) {
         setBusy(false);
       }}
     >
-      {busy ? 'A copiar…' : 'Usar como modelo'}
+      {busy ? t('publicPrograms.copying') : t('publicPrograms.useAsTemplate')}
     </button>
   );
 }

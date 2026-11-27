@@ -1,6 +1,7 @@
 import { useQuery, useInfiniteQuery, useQueryClient, keepPreviousData } from '@tanstack/react-query';
 import { useCallback } from 'react';
 import { queryKeys } from '@/lib/query-client';
+import { LocalizedError } from '@/lib/errors/client-error';
 
 /**
  * Interface for filtering activities in API requests
@@ -102,7 +103,7 @@ async function fetchActivities(filters: ActivityFilters = {}): Promise<ActivityR
   const response = await fetch(`/api/activities?${searchParams.toString()}`);
   
   if (!response.ok) {
-    throw new Error(`Failed to fetch activities: ${response.statusText}`);
+    throw new LocalizedError('errors.activitiesLoad', `Failed to fetch activities: ${response.statusText}`);
   }
   
   return response.json();

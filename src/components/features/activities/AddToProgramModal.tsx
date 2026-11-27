@@ -14,7 +14,9 @@ import { useProgramMutations } from '@/hooks/useProgramMutations';
 import { useRouter } from 'next/navigation';
 import { toast } from 'sonner';
 import { useLocale } from '@/components/locale/LocaleProvider';
+import { formatDate } from '@/lib/locale/format';
 import { enumLabelList } from '@/lib/locale/labels';
+import { LocalizedError, errorText } from '@/lib/errors/client-error';
 
 interface Activity {
   id: string;
@@ -29,7 +31,7 @@ interface AddToProgramModalProps {
 }
 
 export function AddToProgramModal({ onClose, activity }: AddToProgramModalProps) {
-  const { t } = useLocale();
+  const { t, locale } = useLocale();
   const { data: session } = useSession();
   const { programs, loading: programsLoading, error: programsError, refetch: refetchPrograms } = usePrograms();
   const { createProgram, invalidateProgram } = useProgramMutations();
@@ -59,16 +61,16 @@ export function AddToProgramModal({ onClose, activity }: AddToProgramModalProps)
 
       if (!response.ok) {
         const errorData = await response.json();
-        throw new Error(errorData.error?.message ?? 'Não foi possível adicionar a atividade ao programa');
+        throw new LocalizedError('activities.addFailed', errorData.error?.message ?? 'Failed to add activity', errorData.error);
       }
 
-      toast.success('Atividade adicionada ao programa com sucesso!');
+      toast.success(t('activities.addedOk'));
       await invalidateProgram?.(selectedProgram);
       onClose();
       router.push(`/programs/${selectedProgram}`);
     } catch (error) {
       console.error('Error adding activity to program:', error);
-      toast.error(error instanceof Error ? error.message : 'Erro ao adicionar atividade ao programa');
+      toast.error(errorText(error, t, 'activities.addError'));
     } finally {
       setIsSubmitting(false);
     }
@@ -88,7 +90,7 @@ export function AddToProgramModal({ onClose, activity }: AddToProgramModalProps)
       });
 
       if (newProgram) {
-        toast.success('Programa criado com sucesso!');
+        toast.success(t('activities.programCreatedOk'));
         
         // Refresh programs list
         await refetchPrograms();
@@ -107,7 +109,7 @@ export function AddToProgramModal({ onClose, activity }: AddToProgramModalProps)
       }
     } catch (error) {
       console.error('Error creating program:', error);
-      toast.error(error instanceof Error ? error.message : 'Erro ao criar programa');
+      toast.error(errorText(error, t, 'activities.programCreateError'));
     } finally {
       setIsSubmitting(false);
     }
@@ -118,13 +120,13 @@ export function AddToProgramModal({ onClose, activity }: AddToProgramModalProps)
       <Dialog open={true} onOpenChange={onClose}>
         <DialogContent>
           <DialogHeader>
-            <DialogTitle>Adicionar ao Programa</DialogTitle>
+            <DialogTitle>{t('activities.addTitle')}</DialogTitle>
           </DialogHeader>
           <div className="text-center py-8">
             <p className="text-muted-foreground mb-4">
-              Inicia sessão para adicionar atividades aos teus programas
+              {t('activities.addSignInLead')}
             </p>
-            <Button variant="outline">Iniciar Sessão</Button>
+            <Button variant="outline">{t('activities.addSignInButton')}</Button>
           </div>
         </DialogContent>
       </Dialog>
@@ -135,14 +137,14 @@ export function AddToProgramModal({ onClose, activity }: AddToProgramModalProps)
     <Dialog open={true} onOpenChange={onClose}>
       <DialogContent className="max-w-2xl" data-testid="add-to-program-modal" data-activity-id={activity.id}>
         <DialogHeader>
-          <DialogTitle>Adicionar ao Programa</DialogTitle>
+          <DialogTitle>{t('activities.addTitle')}</DialogTitle>
         </DialogHeader>
 
         <div className="space-y-6">
           {/* Activity Preview */}
           <Card>
             <CardHeader>
-              <CardTitle className="text-lg">Atividade Selecionada</CardTitle>
+              <CardTitle className="text-lg">{t('activities.addSelected')}</CardTitle>
             </CardHeader>
             <CardContent>
               <div className="space-y-3">
@@ -167,7 +169,7 @@ export function AddToProgramModal({ onClose, activity }: AddToProgramModalProps)
           {!showCreateProgram ? (
             <div className="space-y-4">
               <div>
-                <Label htmlFor="program-select">Selecionar Programa</Label>
+                <Label htmlFor="program-select">{t('activities.addSelectProgram')}</Label>
                 {programsLoading ? (
                   <div className="flex items-center gap-2 p-3 border rounded-md">
                     <Loader2 className="h-4 w-4 animate-spin" />
@@ -175,12 +177,12 @@ export function AddToProgramModal({ onClose, activity }: AddToProgramModalProps)
                   </div>
                 ) : programsError ? (
                   <div className="p-3 border border-destructive/20 rounded-md bg-destructive/5">
-                    <p className="text-sm text-destructive">Erro ao carregar programas: {programsError}</p>
+                    <p className="text-sm text-destructive">{t('errors.programsLoadDetail', { detail: programsError })}</p>
                   </div>
                 ) : programs && programs.length > 0 ? (
                   <Select value={selectedProgram} onValueChange={setSelectedProgram}>
                     <SelectTrigger id="program-select">
-                      <SelectValue placeholder="Escolhe um programa" />
+                      <SelectValue placeholder={t('activities.addChooseProgram')} />
                     </SelectTrigger>
                     <SelectContent>
                       {programs.map((program) => (
@@ -189,7 +191,7 @@ export function AddToProgramModal({ onClose, activity }: AddToProgramModalProps)
                             <div className="font-bold">{program.name}</div>
                             {program.date && (
                               <div className="text-sm text-muted-foreground">
-                                {new Date(program.date).toLocaleDateString('pt-PT')}
+                                {formatDate(program.date, locale)}
                               </div>
                             )}
                           </div>
@@ -200,7 +202,7 @@ export function AddToProgramModal({ onClose, activity }: AddToProgramModalProps)
                 ) : (
                   <div className="p-3 border border-muted rounded-md bg-muted/20">
                     <p className="text-sm text-muted-foreground text-center">
-                      Ainda não tens programas. Cria o teu primeiro!
+                      {t('activities.addNoPrograms')}
                     </p>
                   </div>
                 )}
@@ -213,7 +215,7 @@ export function AddToProgramModal({ onClose, activity }: AddToProgramModalProps)
                   className="flex items-center gap-2"
                 >
                   <Plus className="w-4 h-4" />
-                  Criar Novo Programa
+                  {t('activities.addCreateNew')}
                 </Button>
                 
                 <Button
@@ -222,7 +224,7 @@ export function AddToProgramModal({ onClose, activity }: AddToProgramModalProps)
                   className="flex items-center gap-2"
                 >
                   <Calendar className="w-4 h-4" />
-                  {isSubmitting ? 'A adicionar...' : 'Adicionar ao Programa'}
+                  {isSubmitting ? t('activities.addAdding') : t('activities.addTitle')}
                 </Button>
               </div>
             </div>
@@ -230,12 +232,12 @@ export function AddToProgramModal({ onClose, activity }: AddToProgramModalProps)
             /* Create New Program Form */
             <div className="space-y-4">
               <div>
-                <Label htmlFor="program-name">Nome do Programa</Label>
+                <Label htmlFor="program-name">{t('activities.addProgramName')}</Label>
                 <Input
                   id="program-name"
                   value={newProgramName}
                   onChange={(e) => setNewProgramName(e.target.value)}
-                  placeholder="Ex: Acampamento de Verão 2024"
+                  placeholder={t('activities.addProgramPlaceholder')}
                 />
               </div>
                
@@ -245,7 +247,7 @@ export function AddToProgramModal({ onClose, activity }: AddToProgramModalProps)
                   onClick={() => setShowCreateProgram(false)}
                   variant="outline"
                 >
-                  Cancelar
+                  {t('activities.addCancel')}
                 </Button>
                  
                 <Button
@@ -254,7 +256,7 @@ export function AddToProgramModal({ onClose, activity }: AddToProgramModalProps)
                   className="flex items-center gap-2"
                 >
                   <Plus className="w-4 h-4" />
-                  {isSubmitting ? 'A criar...' : 'Criar Programa'}
+                  {isSubmitting ? t('activities.addCreating') : t('activities.addCreate')}
                 </Button>
               </div>
             </div>

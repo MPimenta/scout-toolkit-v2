@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { useLocale } from '@/components/locale/LocaleProvider';
 import type { RiskLevelValue } from '@/lib/activities/category-values';
 
 interface EducationalGoal {
@@ -87,13 +88,14 @@ interface UseActivityReturn {
 }
 
 export function useActivity(id: string): UseActivityReturn {
+  const { t } = useLocale();
   const [activity, setActivity] = useState<Activity | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
     if (!id) {
-      setError('Activity ID is required');
+      setError(t('errors.activityIdRequired'));
       setLoading(false);
       return;
     }
@@ -107,22 +109,22 @@ export function useActivity(id: string): UseActivityReturn {
         
         if (!response.ok) {
           if (response.status === 404) {
-            throw new Error('Atividade não encontrada');
+            throw new Error(t('errors.activityNotFound'));
           }
-          throw new Error('Erro ao carregar atividade');
+          throw new Error(t('errors.activityLoad'));
         }
         
         const data = await response.json();
         setActivity(data);
       } catch (err) {
-        setError(err instanceof Error ? err.message : 'Erro desconhecido');
+        setError(err instanceof Error ? err.message : t('errors.unknown'));
       } finally {
         setLoading(false);
       }
     };
 
     fetchActivity();
-  }, [id]);
+  }, [id, t]);
 
   return { activity, loading, error };
 }

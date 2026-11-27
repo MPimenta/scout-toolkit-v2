@@ -134,7 +134,7 @@ describe('useProgramMutations', () => {
             is_public: false,
           });
         })
-      ).rejects.toThrow('Validation error');
+      ).rejects.toThrow('Failed to create program');
     });
 
     it('handles network error', async () => {
@@ -215,7 +215,7 @@ describe('useProgramMutations', () => {
             is_public: false,
           });
         })
-      ).rejects.toThrow('Programa não encontrado');
+      ).rejects.toThrow('Failed to update program');
     });
   });
 
@@ -255,7 +255,7 @@ describe('useProgramMutations', () => {
         act(async () => {
           await result.current.deleteProgram('1');
         })
-      ).rejects.toThrow('Erro ao eliminar programa');
+      ).rejects.toThrow('Failed to delete program');
     });
   });
 

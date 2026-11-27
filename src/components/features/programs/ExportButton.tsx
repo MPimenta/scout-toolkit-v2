@@ -9,6 +9,7 @@ import { log } from '@/lib/errors';
 import { validateProps } from '@/lib/validation';
 import { specificSchemas } from '@/lib/validation/component-schemas';
 import { useLocale } from '@/components/locale/LocaleProvider';
+import { errorText } from '@/lib/errors/client-error';
 
 /**
  * Props for the ExportButton component
@@ -50,13 +51,13 @@ export function ExportButton({
     try {
       log.info('Export button clicked', { programId, programName });
       await exportToExcel(programId);
-      toast.success('Programa exportado com sucesso!', {
-        description: `O ficheiro Excel foi descarregado.`,
+      toast.success(t('export.successTitle'), {
+        description: t('export.excelDownloaded'),
       });
     } catch (error) {
       log.error('Export failed', error instanceof Error ? error : new Error(String(error)));
-      toast.error('Erro ao exportar programa', {
-        description: error instanceof Error ? error.message : 'Ocorreu um erro inesperado.',
+      toast.error(t('export.errorTitle'), {
+        description: errorText(error, t, 'export.unexpected'),
       });
     }
   };
@@ -64,11 +65,11 @@ export function ExportButton({
   // Show error toast if export failed
   React.useEffect(() => {
     if (exportError) {
-      toast.error('Erro ao exportar programa', {
-        description: exportError instanceof Error ? exportError.message : 'Ocorreu um erro inesperado.',
+      toast.error(t('export.errorTitle'), {
+        description: exportError instanceof Error ? exportError.message : t('export.unexpected'),
       });
     }
-  }, [exportError]);
+  }, [exportError, t]);
 
   return (
     <Button

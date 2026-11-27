@@ -25,6 +25,7 @@ import {
   TableRow,
 } from '@/components/ui/table';
 import { Button } from '@/components/ui/button';
+import { useLocale } from '@/components/locale/LocaleProvider';
 import { ProgramScheduleRow } from './ProgramScheduleRow';
 import { ProgramEntry } from '../../../../drizzle/schema/programs';
 import { ActivitiesResponse } from '@/hooks/useActivities';
@@ -61,6 +62,7 @@ export function ProgramScheduleTable({
   onEdit,
   onDelete,
 }: ProgramScheduleTableProps) {
+  const { t } = useLocale();
   const [localEntries, setLocalEntries] = useState(entries);
 
   useEffect(() => {
@@ -126,9 +128,9 @@ export function ProgramScheduleTable({
   if (localEntries.length === 0) {
     return (
       <div className="py-8 text-center text-muted-foreground">
-        <p>Nenhuma entrada no programa ainda.</p>
+        <p>{t('programs.noEntries')}</p>
         <p className="text-sm">
-          Adiciona atividades ou blocos personalizados para começar.
+          {t('programs.noEntriesHint')}
         </p>
       </div>
     );
@@ -141,7 +143,7 @@ export function ProgramScheduleTable({
           const title =
             entry.entry_type === 'custom'
               ? entry.custom_title
-              : getActivityById(entry.activity_id)?.name || 'Atividade';
+              : getActivityById(entry.activity_id)?.name || t('programs.activity');
           return (
             <div key={entry.id} className="space-y-2 p-3">
               <p className="font-bold">{title}</p>
@@ -201,11 +203,11 @@ export function ProgramScheduleTable({
           <Table>
             <TableHeader>
               <TableRow>
-                <TableHead className="w-20">Início</TableHead>
-                <TableHead className="w-20">Fim</TableHead>
-                <TableHead className="min-w-48">Nome</TableHead>
-                <TableHead className="w-24">Duração</TableHead>
-                <TableHead className="w-40">Ações</TableHead>
+                <TableHead className="w-20">{t('programs.colStart')}</TableHead>
+                <TableHead className="w-20">{t('programs.colEnd')}</TableHead>
+                <TableHead className="min-w-48">{t('programs.colName')}</TableHead>
+                <TableHead className="w-24">{t('programs.colDuration')}</TableHead>
+                <TableHead className="w-40">{t('programs.colActions')}</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>

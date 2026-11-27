@@ -1,6 +1,7 @@
 'use client';
 
 import { REACTION_LABELS } from './discussion';
+import { useLocale } from '@/components/locale/LocaleProvider';
 import type { ReactionCounts, ReactionKey } from '@/lib/ratings';
 
 interface ReactionPickerProps {
@@ -16,9 +17,11 @@ export function ReactionPicker({
   canWrite,
   onReact,
 }: ReactionPickerProps) {
+  const { t } = useLocale();
   return (
     <div className="flex flex-wrap gap-1">
-      {REACTION_LABELS.map(({ key, emoji, label }) => {
+      {REACTION_LABELS.map(({ key, emoji, labelKey }) => {
+        const label = t(labelKey);
         const count = reactions[key];
         const active = myReaction === key;
         return (

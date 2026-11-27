@@ -1,23 +1,25 @@
 'use client';
 
+import { useLocale } from '@/components/locale/LocaleProvider';
 import { useSearchParams } from 'next/navigation';
 import Link from 'next/link';
 import { Suspense } from 'react';
 
 function AuthErrorContent() {
+  const { t } = useLocale();
   const searchParams = useSearchParams();
   const error = searchParams.get('error');
 
   const getErrorMessage = (error: string | null) => {
     switch (error) {
       case 'AccessDenied':
-        return 'Acesso negado. Apenas associados da organização podem aceder.';
+        return t('auth.errAccessDenied');
       case 'Configuration':
-        return 'Erro de configuração do servidor. Contacta o administrador.';
+        return t('auth.errConfiguration');
       case 'Verification':
-        return 'Erro de verificação. Tenta novamente.';
+        return t('auth.errVerification');
       default:
-        return 'Ocorreu um erro durante a autenticação. Tenta novamente.';
+        return t('auth.errDefault');
     }
   };
 
@@ -26,7 +28,7 @@ function AuthErrorContent() {
       <div className="max-w-md w-full space-y-8">
         <div>
           <h2 className="mt-6 text-center text-3xl font-bold text-foreground">
-            Erro de Autenticação
+            {t('auth.errorTitle')}
           </h2>
           <p className="mt-2 text-center text-sm text-muted-foreground">
             {getErrorMessage(error)}
@@ -38,7 +40,7 @@ function AuthErrorContent() {
               href="/auth/signin"
               className="inline-flex items-center px-4 py-2 border border-transparent text-sm font-bold rounded-md text-primary-foreground bg-primary hover:bg-blue-dark"
             >
-              Tentar Novamente
+              {t('auth.tryAgain')}
             </Link>
           </div>
           <div className="text-center">
@@ -46,7 +48,7 @@ function AuthErrorContent() {
               href="/home"
               className="text-sm text-primary hover:text-teal-dark"
             >
-              Voltar à Página Inicial
+              {t('auth.backHome')}
             </Link>
           </div>
         </div>

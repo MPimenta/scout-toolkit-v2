@@ -10,14 +10,15 @@ import {
   logApiResponse,
   withApiErrorHandler,
 } from '@/lib/errors';
+import { getRequestLocale } from '@/lib/locale/server';
 import { validateUUID } from '@/lib/errors/error-handler';
 
 /**
  * PDF export endpoint for programs
- * Renders print-optimized HTML to PDF with Playwright Chromium
+ * Renders print-optimized HTML to PDF with Playwright Chromium, in the active language
  */
 export const GET = withApiErrorHandler(async (
-  _request: NextRequest,
+  request: NextRequest,
   { params }: { params: Promise<{ id: string }> }
 ) => {
   logApiRequest('GET', '/api/programs/[id]/export/pdf');
@@ -44,7 +45,7 @@ export const GET = withApiErrorHandler(async (
   }
 
   try {
-    const pdfBuffer = await renderProgramPdf(program);
+    const pdfBuffer = await renderProgramPdf(program, getRequestLocale(request));
     const filename = buildExportFilename(program.name, 'pdf');
 
     const response = new NextResponse(pdfBuffer as BodyInit, {

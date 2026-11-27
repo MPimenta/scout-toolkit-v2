@@ -1,5 +1,6 @@
 'use client';
 
+import { useLocale } from '@/components/locale/LocaleProvider';
 import { useParams, useRouter } from 'next/navigation';
 import { useSession } from 'next-auth/react';
 import { ArrowLeft } from 'lucide-react';
@@ -10,6 +11,7 @@ import { ProgramForm } from '@/components/features/programs/ProgramForm';
 import { log } from '@/lib/errors';
 
 export default function EditProgramPage() {
+  const { t } = useLocale();
   const params = useParams();
   const router = useRouter();
   const { data: session, status } = useSession();
@@ -29,7 +31,7 @@ export default function EditProgramPage() {
           <div className="h-8 w-8 animate-spin rounded-full border-2 border-primary border-t-transparent" />
         </div>
         <div className="text-center text-sm text-muted-foreground mt-4">
-          {status === 'loading' ? 'Carregando sessão...' : 'Carregando programa...'}
+          {status === 'loading' ? t('programs.loadingSession') : t('programs.loadingProgram')}
         </div>
       </div>
     );
@@ -41,13 +43,13 @@ export default function EditProgramPage() {
       <div className="container mx-auto px-4 py-8">
         <Card>
           <CardContent className="p-8 text-center">
-            <h2 className="text-xl font-bold mb-2">Acesso Negado</h2>
+            <h2 className="text-xl font-bold mb-2">{t('errors.accessDenied')}</h2>
             <p className="text-muted-foreground mb-4">
-              Deve estar autenticado para editar programas.
+              {t('programs.needLogin')}
             </p>
             <Button onClick={() => router.push('/programs')}>
               <ArrowLeft className="h-4 w-4 mr-2" />
-              Voltar aos Programas
+              {t('programs.backToPrograms')}
             </Button>
           </CardContent>
         </Card>
@@ -60,11 +62,11 @@ export default function EditProgramPage() {
       <div className="container mx-auto px-4 py-8">
         <Card>
           <CardContent className="p-8 text-center">
-            <h2 className="text-xl font-bold mb-2">Erro ao carregar programa</h2>
+            <h2 className="text-xl font-bold mb-2">{t('errors.programLoad')}</h2>
             <p className="text-muted-foreground mb-4">{error}</p>
             <Button onClick={() => router.push('/programs')}>
               <ArrowLeft className="h-4 w-4 mr-2" />
-              Voltar aos Programas
+              {t('programs.backToPrograms')}
             </Button>
           </CardContent>
         </Card>
@@ -77,13 +79,13 @@ export default function EditProgramPage() {
       <div className="container mx-auto px-4 py-8">
         <Card>
           <CardContent className="p-8 text-center">
-            <h2 className="text-xl font-bold mb-2">Programa não encontrado</h2>
+            <h2 className="text-xl font-bold mb-2">{t('errors.programNotFound')}</h2>
             <p className="text-muted-foreground mb-4">
-              O programa que está a procurar não existe ou não tem acesso.
+              {t('programs.notFoundBody')}
             </p>
             <Button onClick={() => router.push('/programs')}>
               <ArrowLeft className="h-4 w-4 mr-2" />
-              Voltar aos Programas
+              {t('programs.backToPrograms')}
             </Button>
           </CardContent>
         </Card>
@@ -117,13 +119,13 @@ export default function EditProgramPage() {
       <div className="container mx-auto px-4 py-8">
         <Card>
           <CardContent className="p-8 text-center">
-            <h2 className="text-xl font-bold mb-2">Erro de Dados</h2>
+            <h2 className="text-xl font-bold mb-2">{t('programs.dataError')}</h2>
             <p className="text-muted-foreground mb-4">
-              Erro ao carregar dados de utilizador ou programa.
+              {t('programs.dataErrorBody')}
             </p>
             <Button onClick={() => router.push('/programs')}>
               <ArrowLeft className="h-4 w-4 mr-2" />
-              Voltar aos Programas
+              {t('programs.backToPrograms')}
             </Button>
           </CardContent>
         </Card>
@@ -137,16 +139,16 @@ export default function EditProgramPage() {
       <div className="container mx-auto px-4 py-8">
         <Card>
           <CardContent className="p-8 text-center">
-            <h2 className="text-xl font-bold mb-2">Acesso Negado</h2>
+            <h2 className="text-xl font-bold mb-2">{t('errors.accessDenied')}</h2>
             <p className="text-muted-foreground mb-4">
-              Só pode editar programas que criou.
+              {t('programs.onlyOwn')}
             </p>
             <p className="text-xs text-muted-foreground mb-4">
               Debug: Session ID: {session?.user?.id} | Program User ID: {program.user?.id}
             </p>
             <Button onClick={() => router.push('/programs')}>
               <ArrowLeft className="h-4 w-4 mr-2" />
-              Voltar aos Programas
+              {t('programs.backToPrograms')}
             </Button>
           </CardContent>
         </Card>
@@ -163,12 +165,12 @@ export default function EditProgramPage() {
           className="mb-4"
         >
           <ArrowLeft className="h-4 w-4 mr-2" />
-          Voltar ao Programa
+          {t('programs.backToProgram')}
         </Button>
 
-        <h1 className="text-3xl font-bold mb-2">Editar Programa</h1>
+        <h1 className="text-3xl font-bold mb-2">{t('programs.editTitle')}</h1>
         <p className="text-muted-foreground">
-          Modifique as informações do seu programa.
+          {t('programs.editPageLead')}
         </p>
       </div>
 

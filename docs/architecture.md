@@ -25,7 +25,7 @@ This document outlines the technical architecture, stack choices, and key design
 
 ### Content & Localization
 - **Portuguese-only interface** - All UI text and content in Portuguese
-- **Direct routing** - Simple URL structure without locale prefixes
+- **Direct routing** - Simple URL structure without locale prefixes; the interface language (Portuguese, English, French) is a cookie read by `LocaleProvider` and `src/lib/locale/server.ts`
 - **Hardcoded Portuguese content** - No translation system complexity
 
 ### File Storage & Media

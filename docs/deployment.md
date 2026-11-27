@@ -54,7 +54,7 @@ Non-MVP features are off unless `FEATURES` lists them (comma-separated, or `all`
 
 | Flag | Covers |
 | --- | --- |
-| `english-locale` | PT/EN switcher (off: Portuguese only) |
+| `english-locale` | language menu: English and French besides Portuguese (off: Portuguese only) |
 | `public-programs` | Public gallery, "use as template", the public toggle |
 | `activity-proposals` | Propor atividade, As minhas propostas |
 | `edit-suggestions` | Suggestions, notifications, admin suggestion queue |
@@ -65,11 +65,11 @@ Non-MVP features are off unless `FEATURES` lists them (comma-separated, or `all`
 | `issue-reports` | Reportar button and the admin report queue |
 | `usage-tracking` | Records searches, activity views and additions to programs (anonymous visitor id; 13-month retention). `/privacy` explains it; the `usage-purge` workflow calls `/api/usage/purge` daily. Keep it off in Production until the AEP has confirmed the privacy wording. |
 
-**`pwa`** (installable app, service worker, offline page; openspec `mobile-pwa`) is on for the Preview only. To roll it back, set `FEATURES` on the Web App without `pwa` (for example `az webapp config appsettings set -g rg-kit-de-atividades -n aep-kit-preview --settings FEATURES=usage-tracking`): `/sw.js` then serves a worker that deletes its caches and unregisters itself on each phone's next visit, and the manifest and install entries disappear. To try it locally, build for production (the worker is not registered under `npm run dev`) with `FEATURES=pwa` and open it on `localhost`.
+**`pwa`** (installable app, service worker, offline page; openspec `mobile-pwa`) is on for the Preview only. To roll it back, set `FEATURES` on the Web App without `pwa` (for example `az webapp config appsettings set -g rg-kit-de-atividades -n aep-kit-preview --settings FEATURES=usage-tracking,english-locale`): `/sw.js` then serves a worker that deletes its caches and unregisters itself on each phone's next visit, and the manifest and install entries disappear. To try it locally, build for production (the worker is not registered under `npm run dev`) with `FEATURES=pwa` and open it on `localhost`.
 
-The Preview runs with `FEATURES=usage-tracking,pwa`. Leave `FEATURES` unset on Production for the MVP. Changing an app setting restarts the Web App; no new image is needed. CI runs the full suite with `FEATURES=all`.
+The Preview runs with `FEATURES=usage-tracking,pwa,english-locale`. Leave `FEATURES` unset on Production for the MVP. Changing an app setting restarts the Web App; no new image is needed. CI runs the full suite with `FEATURES=all`.
 
-`ORGO_API_TOKEN` is minted in eAEP: **Settings → Developers → API Tokens** (at least `HR_LOCAL`). It never goes to the browser.
+`ORGO_API_TOKEN` is minted in eAEP by an **admin**: **Settings → Developers → API Tokens**. A token is bound to the admin who creates it: it carries that admin's permissions, stops working if the account is deactivated, and that admin owns every event the app creates. The simplest choice is **Full access**; the narrowest useful one is **Restricted** with **Events: Write** and **Members: Read**. Orgo does not limit what a leader may do through the app, because the token is the admin's, so the app decides: it reads the signed-in leader's own Orgo permissions and offers only their own local group (see `docs/architecture.md`, "eAEP (Orgo) events"). There is no non-production Orgo, so a token set on the Preview writes to the **real** eAEP tenant; test with group 3200 only. It never goes to the browser. Without it the "Criar evento no eAEP" button is disabled ("Integração Orgo não configurada").
 
 ## Local
 
@@ -107,6 +107,14 @@ https://aep-kit-preview.azurewebsites.net/api/auth/callback/orgo
 ```
 
 3. Restart the Web App after changing settings. `ADMIN_EMAILS` is read at sign-in; after a change the user must **sign out and sign in**.
+4. Optional, to turn on "Criar evento no eAEP": store the Orgo API token (see above) in Key Vault and point the Web App at it. Nothing in the deploy does this. Never commit the token or leave it in a script or in shell history.
+
+```text
+az keyvault secret set --vault-name aepkit-kv --name kit-preview-orgo-api-token --value <token>
+az webapp config appsettings set -g rg-kit-de-atividades -n aep-kit-preview --settings "ORGO_API_TOKEN=@Microsoft.KeyVault(VaultName=aepkit-kv;SecretName=kit-preview-orgo-api-token)"
+```
+
+The Web App's identity already has "Key Vault Secrets User" on the vault. Check the reference with `az rest --method get --uri "https://management.azure.com/subscriptions/<id>/resourceGroups/rg-kit-de-atividades/providers/Microsoft.Web/sites/aep-kit-preview/config/configreferences/appsettings?api-version=2022-03-01"` (the entry for `ORGO_API_TOKEN` should say `Resolved`), and expect a restart: the app only reads the setting when it starts. To change the token later, set a new secret version; to take the feature away, delete the app setting. Revoking the token in eAEP stops it at once.
 
 During a deploy (`ENSURE_HOSTED_DB=1`), `scripts/ensure-hosted-db.mjs` runs:
 

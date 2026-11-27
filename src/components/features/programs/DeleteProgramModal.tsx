@@ -1,6 +1,7 @@
 'use client';
 
 import { AlertTriangle } from 'lucide-react';
+import { useLocale } from '@/components/locale/LocaleProvider';
 import {
   AlertDialog,
   AlertDialogAction,
@@ -37,30 +38,31 @@ export function DeleteProgramModal({
   onConfirm,
   programName,
 }: DeleteProgramModalProps) {
+  const { t } = useLocale();
   return (
     <AlertDialog open={isOpen} onOpenChange={onClose}>
       <AlertDialogContent>
         <AlertDialogHeader>
           <AlertDialogTitle className="flex items-center gap-2">
             <AlertTriangle className="h-5 w-5 text-destructive" />
-            Eliminar Programa
+            {t('programs.deleteTitle')}
           </AlertDialogTitle>
           <AlertDialogDescription>
-            Tem a certeza que deseja eliminar o programa <strong>&quot;{programName}&quot;</strong>?
+            {t('programs.deleteConfirmBefore')}<strong>&quot;{programName}&quot;</strong>?
             <br />
             <br />
-            Esta ação não pode ser desfeita e eliminará permanentemente o programa e todas as suas entradas.
+            {t('programs.deleteWarning')}
           </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
           <AlertDialogCancel onClick={onClose}>
-            Cancelar
+            {t('programs.cancel')}
           </AlertDialogCancel>
           <AlertDialogAction
             onClick={onConfirm}
             className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
           >
-            Eliminar Programa
+            {t('programs.deleteTitle')}
           </AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>

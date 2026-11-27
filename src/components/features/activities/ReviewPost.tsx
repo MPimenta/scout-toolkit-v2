@@ -7,6 +7,8 @@ import { ChevronDown, ChevronUp, MessageSquare, Star } from 'lucide-react';
 import type { PublicReply, ReactionKey, VoteValue } from '@/lib/ratings';
 import { ReactionPicker } from './ReactionPicker';
 import { ReplyThread } from './ReplyThread';
+import { useLocale } from '@/components/locale/LocaleProvider';
+import { formatDate } from '@/lib/locale/format';
 import type { ReviewPost as ReviewPostType } from './discussion';
 
 interface ReviewPostProps {
@@ -49,6 +51,7 @@ export function ReviewPost({
   loadReplies,
   discussion = true,
 }: ReviewPostProps) {
+  const { t, locale } = useLocale();
   const [expanded, setExpanded] = useState(false);
   const [replies, setReplies] = useState<PublicReply[] | null>(null);
   const [isPosting, setIsPosting] = useState(false);
@@ -87,7 +90,7 @@ export function ReviewPost({
                 {review.userName}
               </span>
               <span className="text-sm text-muted-foreground">
-                {new Date(review.createdAt).toLocaleDateString('pt-PT')}
+                {formatDate(review.createdAt, locale)}
               </span>
             </div>
             <div className="mb-2 flex gap-1">{renderStars(review.rating)}</div>
@@ -104,7 +107,7 @@ export function ReviewPost({
                 <button
                   type="button"
                   disabled={!canWrite}
-                  aria-label="Voto positivo"
+                  aria-label={t('ratings.upvote')}
                   aria-pressed={review.myVote === 'up'}
                   onClick={() => onVote(review.id, 'up')}
                   className={`rounded p-1 ${review.myVote === 'up' ? 'text-primary' : 'text-muted-foreground'} ${
@@ -119,7 +122,7 @@ export function ReviewPost({
                 <button
                   type="button"
                   disabled={!canWrite}
-                  aria-label="Voto negativo"
+                  aria-label={t('ratings.downvote')}
                   aria-pressed={review.myVote === 'down'}
                   onClick={() => onVote(review.id, 'down')}
                   className={`rounded p-1 ${review.myVote === 'down' ? 'text-primary' : 'text-muted-foreground'} ${

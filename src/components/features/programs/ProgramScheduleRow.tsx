@@ -93,13 +93,13 @@ export function ProgramScheduleRow({
     } else if (entry.entry_type === 'custom' && entry.custom_title) {
       return entry.custom_title;
     }
-    return 'Sem título';
+    return t('programs.untitled');
   };
 
   const getEntryType = () => {
     return entry.entry_type === 'activity'
-      ? 'Atividade'
-      : 'Bloco Personalizado';
+      ? t('programs.activity')
+      : t('programs.customBlock');
   };
 
   return (
@@ -142,7 +142,7 @@ export function ProgramScheduleRow({
               variant="ghost"
               size="sm"
               className="h-8 w-8 cursor-grab p-0 active:cursor-grabbing"
-              aria-label="Arrastar para reordenar"
+              aria-label={t('programs.dragReorder')}
               {...attributes}
               {...listeners}
             >
@@ -157,9 +157,9 @@ export function ProgramScheduleRow({
                 onClick={() => setIsExpanded(!isExpanded)}
                 aria-expanded={isExpanded}
                 aria-label={
-                  isExpanded ? 'Ocultar detalhes' : 'Mostrar detalhes'
+                  isExpanded ? t('programs.hideDetails') : t('programs.showDetails')
                 }
-                title={isExpanded ? 'Ocultar detalhes' : 'Mostrar detalhes'}
+                title={isExpanded ? t('programs.hideDetails') : t('programs.showDetails')}
               >
                 {isExpanded ? (
                   <ChevronDown className="h-4 w-4" />
@@ -174,8 +174,8 @@ export function ProgramScheduleRow({
                 variant="ghost"
                 size="sm"
                 className="h-8 w-8 p-0"
-                aria-label="Editar bloco"
-                title="Editar bloco"
+                aria-label={t('programs.editBlock')}
+                title={t('programs.editBlock')}
                 onClick={() => onEdit(entry)}
               >
                 <Edit className="h-4 w-4" />
@@ -186,7 +186,7 @@ export function ProgramScheduleRow({
               variant="ghost"
               size="sm"
               className="h-8 w-8 p-0 text-destructive hover:text-destructive"
-              aria-label="Eliminar entrada"
+              aria-label={t('programs.deleteEntry')}
               onClick={() => onDelete(entry.id)}
             >
               <Trash2 className="h-4 w-4" />
@@ -200,27 +200,27 @@ export function ProgramScheduleRow({
             <div className="space-y-3 duration-200 animate-in slide-in-from-top-2">
               <dl className="flex flex-wrap gap-x-6 gap-y-1 text-sm">
                 <div className="flex gap-1">
-                  <dt className="text-muted-foreground">Formato:</dt>
+                  <dt className="text-muted-foreground">{t('programs.factFormat')}</dt>
                   <dd>{activity.format?.name}</dd>
                 </div>
                 <div className="flex gap-1">
-                  <dt className="text-muted-foreground">Foco:</dt>
+                  <dt className="text-muted-foreground">{t('programs.factFocus')}</dt>
                   <dd>{[activity.focus?.name, activity.secondary_focus?.name].filter(Boolean).join(' · ')}</dd>
                 </div>
                 <div className="flex gap-1">
-                  <dt className="text-muted-foreground">Grupo:</dt>
+                  <dt className="text-muted-foreground">{t('programs.factGroup')}</dt>
                   <dd>{enumLabelList(t, 'groupSize', activity.group_sizes)}</dd>
                 </div>
                 <div className="flex gap-1">
-                  <dt className="text-muted-foreground">Esforço:</dt>
+                  <dt className="text-muted-foreground">{t('programs.factEffort')}</dt>
                   <dd>{enumLabel(t, 'effort', activity.effort_level)}</dd>
                 </div>
                 <div className="flex gap-1">
-                  <dt className="text-muted-foreground">Local:</dt>
+                  <dt className="text-muted-foreground">{t('programs.factLocation')}</dt>
                   <dd>{enumLabelList(t, 'location', activity.locations)}</dd>
                 </div>
                 <div className="flex gap-1">
-                  <dt className="text-muted-foreground">Idade:</dt>
+                  <dt className="text-muted-foreground">{t('programs.factAge')}</dt>
                   <dd>{enumLabelList(t, 'ageGroup', activity.age_groups)}</dd>
                 </div>
               </dl>
@@ -254,15 +254,15 @@ export function ProgramScheduleRow({
                 </div>
               )}
               <div>
-                <h4 className="mb-2 text-sm font-bold">Descrição</h4>
+                <h4 className="mb-2 text-sm font-bold">{t('programs.description')}</h4>
                 <p className="text-sm leading-relaxed text-muted-foreground">
-                  {activity.description || 'Nenhuma descrição disponível.'}
+                  {activity.description || t('programs.noDescription')}
                 </p>
               </div>
               {activity.materials && (
                 <div>
                   <h4 className="mb-2 text-sm font-bold">
-                    Materiais Necessários
+                    {t('programs.materialsNeeded')}
                   </h4>
                   <p className="text-sm leading-relaxed text-muted-foreground">
                     {activity.materials}

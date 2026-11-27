@@ -3,12 +3,14 @@
 import { useEffect, useState } from 'react';
 import { useParams } from 'next/navigation';
 import { ActivityEditorForm } from '@/components/features/activities/ActivityEditorForm';
+import { useLocale } from '@/components/locale/LocaleProvider';
 
 function asStringArray(value: unknown, fallback: string[]): string[] {
   return Array.isArray(value) && value.length > 0 ? value.map(String) : fallback;
 }
 
 export default function EditAdminActivityPage() {
+  const { t } = useLocale();
   const params = useParams<{ id: string }>();
   const [activity, setActivity] = useState<Record<string, unknown> | null>(null);
 
@@ -18,14 +20,14 @@ export default function EditAdminActivityPage() {
       .then(setActivity);
   }, [params.id]);
 
-  if (!activity) return <div className="container mx-auto px-4 py-8">A carregar…</div>;
+  if (!activity) return <div className="container mx-auto px-4 py-8">{t('admin.loadingEllipsis')}</div>;
 
   return (
     <div className="container mx-auto px-4 py-8">
-      <h1 className="text-2xl font-bold mb-6">Editar atividade</h1>
+      <h1 className="text-2xl font-bold mb-6">{t('admin.editActivity')}</h1>
       <ActivityEditorForm
         action={`/api/admin/activities/${params.id}`}
-        submitLabel="Guardar"
+        submitLabel={t('common.save')}
         defaults={{
           name: String(activity.name ?? ''),
           description: String(activity.description ?? ''),

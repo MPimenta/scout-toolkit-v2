@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Badge } from '@/components/ui/badge';
+import { useLocale } from '@/components/locale/LocaleProvider';
 import { AGE_GROUP_VALUES } from '../../../../drizzle/schema/category-values';
 import { DIVISIONS } from '@/lib/design/tokens';
 
@@ -15,12 +16,13 @@ interface GeneralObjectiveOption {
 }
 
 const TABS = [
-  { id: 'educational-areas', label: 'Áreas', list: '/api/taxonomies/educational-areas', key: 'educational_areas' },
-  { id: 'educational-goals', label: 'Objetivos', list: '/api/taxonomies/educational-goals', key: 'educational_goals' },
-  { id: 'sdgs', label: 'ODS', list: '/api/taxonomies/sdgs', key: 'sdgs' },
+  { id: 'educational-areas', labelKey: 'admin.tabAreas', list: '/api/taxonomies/educational-areas', key: 'educational_areas' },
+  { id: 'educational-goals', labelKey: 'admin.tabObjectives', list: '/api/taxonomies/educational-goals', key: 'educational_goals' },
+  { id: 'sdgs', labelKey: 'admin.tabSdgs', list: '/api/taxonomies/sdgs', key: 'sdgs' },
 ] as const;
 
 export default function AdminTaxonomiesPage() {
+  const { t } = useLocale();
   const [tab, setTab] = useState<(typeof TABS)[number]['id']>('educational-areas');
   const [items, setItems] = useState<Array<Record<string, unknown>>>([]);
   const [generalObjectives, setGeneralObjectives] = useState<GeneralObjectiveOption[]>([]);
@@ -51,11 +53,11 @@ export default function AdminTaxonomiesPage() {
 
   return (
     <div className="container mx-auto px-4 py-8">
-      <h1 className="text-2xl font-bold mb-4">Taxonomias</h1>
+      <h1 className="text-2xl font-bold mb-4">{t('admin.taxonomies')}</h1>
       <div className="flex gap-2 mb-6">
         {TABS.map((item) => (
           <Button key={item.id} variant={tab === item.id ? 'default' : 'outline'} onClick={() => setTab(item.id)}>
-            {item.label}
+            {t(item.labelKey)}
           </Button>
         ))}
       </div>
@@ -79,16 +81,16 @@ export default function AdminTaxonomiesPage() {
           load();
         }}
       >
-        {tab !== 'educational-goals' ? <Input name="name" placeholder="Nome" required /> : null}
-        {tab === 'educational-goals' ? <Input name="title" placeholder="Título" required /> : null}
+        {tab !== 'educational-goals' ? <Input name="name" placeholder={t('admin.fName')} required /> : null}
+        {tab === 'educational-goals' ? <Input name="title" placeholder={t('admin.fTitle')} required /> : null}
         {tab === 'educational-goals' ? (
           <select
             name="general_objective_id"
             required
-            aria-label="Objetivo geral"
+            aria-label={t('admin.generalObjective')}
             className="h-10 rounded-md border border-input bg-background px-3 text-sm"
           >
-            <option value="">Objetivo geral</option>
+            <option value="">{t('admin.generalObjective')}</option>
             {generalObjectives.map((objective) => (
               <option key={objective.id} value={objective.id}>
                 {objective.code} {objective.title.slice(0, 60)}
@@ -98,7 +100,7 @@ export default function AdminTaxonomiesPage() {
         ) : null}
         {tab === 'educational-goals' ? (
           <fieldset className="flex flex-wrap items-center gap-3 text-sm">
-            <legend className="sr-only">Divisões</legend>
+            <legend className="sr-only">{t('admin.divisions')}</legend>
             {AGE_GROUP_VALUES.map((value) => (
               <label key={value} className="flex items-center gap-1">
                 <input type="checkbox" name="age_groups" value={value} />
@@ -107,9 +109,9 @@ export default function AdminTaxonomiesPage() {
             ))}
           </fieldset>
         ) : null}
-        {tab !== 'sdgs' ? <Input name="code" placeholder="Código" /> : <Input name="number" placeholder="Número" type="number" />}
-        <Input name="icon" placeholder="Ícone / URL" />
-        <Button type="submit">Adicionar</Button>
+        {tab !== 'sdgs' ? <Input name="code" placeholder={t('admin.fCode')} /> : <Input name="number" placeholder={t('admin.fNumber')} type="number" />}
+        <Input name="icon" placeholder={t('admin.fIcon')} />
+        <Button type="submit">{t('admin.add')}</Button>
       </form>
       <ul className="space-y-2">
         {items.map((item) => (
@@ -119,8 +121,8 @@ export default function AdminTaxonomiesPage() {
               {String(item.name ?? item.title)}
             </span>
             {item.is_managed ? (
-              <Badge variant="outline" title="Gerido pela Matriz Progresso Pessoal: só de leitura">
-                Matriz
+              <Badge variant="outline" title={t('admin.managedTitle')}>
+                {t('admin.managedBadge')}
               </Badge>
             ) : (
               <Button
@@ -130,7 +132,7 @@ export default function AdminTaxonomiesPage() {
                   load();
                 }}
               >
-                Eliminar
+                {t('common.delete')}
               </Button>
             )}
           </li>

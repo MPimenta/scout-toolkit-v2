@@ -23,10 +23,12 @@ import {
 import { toast } from 'sonner';
 import { defaultBeginDateTime, defaultEndDateTime } from '@/lib/orgo/map-event';
 import { useLocale } from '@/components/locale/LocaleProvider';
+import { formatDateTime, intlLocale } from '@/lib/locale/format';
 import type { OrgoCreateResult, OrgoOptions } from '@/types/orgo-options';
 import type { OrgoStepName, OrgoSteps } from '@/types/orgo-steps';
 import { OrgoParticipantsPicker } from './OrgoParticipantsPicker';
 import { OrgoStepsResult } from './OrgoStepsResult';
+import { apiErrorText, type ApiErrorBody } from '@/lib/errors/client-error';
 
 type ProgramForDialog = {
   id: string;
@@ -45,8 +47,8 @@ function toDateTimeLocal(value: string | null): string {
   return value.length === 19 ? value.slice(0, 16) : value;
 }
 
-/** "2026-11-14T09:30" -> "sábado, 14/11/2026, 09:30" (always pt-PT, whatever the browser language). */
-export function formatOrgoDateTime(value: string): string {
+/** "2026-11-14T09:30" -> "sábado, 14/11/2026, 09:30" in the active language, whatever the browser language. */
+export function formatOrgoDateTime(value: string, locale: string = 'pt'): string {
   const match = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})/.exec(value);
   if (!match) return '';
   const [, y, mo, d, h, mi] = match;
@@ -57,14 +59,7 @@ export function formatOrgoDateTime(value: string): string {
     Number(h),
     Number(mi)
   );
-  return date.toLocaleString('pt-PT', {
-    weekday: 'long',
-    day: '2-digit',
-    month: '2-digit',
-    year: 'numeric',
-    hour: '2-digit',
-    minute: '2-digit',
-  });
+  return formatDateTime(date, locale);
 }
 
 function fromDateTimeLocal(value: string): string {
@@ -93,7 +88,7 @@ export function CreateOrgoEventDialog({
   }>;
   onCreated?: () => void;
 }) {
-  const { t } = useLocale();
+  const { t, locale } = useLocale();
   const defaults = useMemo(() => {
     const mapped = {
       name: program.name,
@@ -202,10 +197,10 @@ export function CreateOrgoEventDialog({
         }),
       });
       const body = (await response.json()) as Partial<OrgoCreateResult> & {
-        error?: { message?: string };
+        error?: ApiErrorBody;
       };
       if (!response.ok) {
-        toast.error(body.error?.message || t('orgo.createError'));
+        toast.error(apiErrorText(body.error, t, 'orgo.createError'));
         return;
       }
       // Stay open on a result view; the page refreshes when it closes.
@@ -228,9 +223,9 @@ export function CreateOrgoEventDialog({
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ step, participants: step === 'invitations' ? [...selected] : [] }),
       });
-      const body = (await response.json()) as { steps?: OrgoSteps; error?: { message?: string } };
+      const body = (await response.json()) as { steps?: OrgoSteps; error?: ApiErrorBody };
       if (!response.ok || !body.steps) {
-        toast.error(body.error?.message || t('orgo.retryError'));
+        toast.error(apiErrorText(body.error, t, 'orgo.retryError'));
         return;
       }
       const steps = body.steps;
@@ -356,11 +351,11 @@ export function CreateOrgoEventDialog({
                     value={begin}
                     onChange={(event) => setBegin(event.target.value)}
                     required
-                    lang="pt-PT"
+                    lang={intlLocale(locale)}
                     aria-describedby="orgo-begin-text"
                   />
                   <p id="orgo-begin-text" className="mt-1 text-sm text-muted-foreground">
-                    {formatOrgoDateTime(begin)}
+                    {formatOrgoDateTime(begin, locale)}
                   </p>
                 </div>
                 <div>
@@ -371,11 +366,11 @@ export function CreateOrgoEventDialog({
                     value={end}
                     onChange={(event) => setEnd(event.target.value)}
                     required
-                    lang="pt-PT"
+                    lang={intlLocale(locale)}
                     aria-describedby="orgo-end-text"
                   />
                   <p id="orgo-end-text" className="mt-1 text-sm text-muted-foreground">
-                    {formatOrgoDateTime(end)}
+                    {formatOrgoDateTime(end, locale)}
                   </p>
                 </div>
                 <div>

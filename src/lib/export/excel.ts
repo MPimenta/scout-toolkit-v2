@@ -1,8 +1,10 @@
 import * as XLSX from 'xlsx';
+import type { Locale } from '@/lib/locale/catalog';
 import type { ProgramExportEntry, ProgramForExport } from './types';
 import {
   buildExportFilename,
-  exportLabels,
+  getExportLabels,
+  type ExportLabels,
   formatExportDate,
   formatGoalLabel,
   formatGoalsList,
@@ -14,11 +16,14 @@ import {
   translateList,
 } from './labels';
 
-function formatRisk(risk: { level: string | null; risk: string | null; mitigation: string | null } | undefined): string {
+function formatRisk(
+  risk: { level: string | null; risk: string | null; mitigation: string | null } | undefined,
+  labels: ExportLabels
+): string {
   if (!risk || (!risk.level && !risk.risk && !risk.mitigation)) return '';
-  const level = risk.level ? exportLabels.riskLevels[risk.level] ?? risk.level : '';
+  const level = risk.level ? labels.riskLevels[risk.level] ?? risk.level : '';
   const parts = [[level, risk.risk].filter(Boolean).join(': ')];
-  if (risk.mitigation) parts.push(`${exportLabels.mitigation}: ${risk.mitigation}`);
+  if (risk.mitigation) parts.push(`${labels.mitigation}: ${risk.mitigation}`);
   return parts.filter(Boolean).join('\n');
 }
 
@@ -29,58 +34,63 @@ function formatObjectives(objectives: Array<{ code: string; age_group: string; b
 }
 
 /**
- * Builds a Portuguese Excel workbook for a program: Resumo, Cronograma,
- * and Detalhes das Atividades (when the program includes activities).
+ * Builds an Excel workbook for a program in the given language (Portuguese by default): summary,
+ * schedule and activity details (when the program includes activities). Catalogue and user text
+ * stay as stored; only titles, sheet names and the translated enums follow the language.
  */
-export function buildProgramExcelWorkbook(program: ProgramForExport): {
+export function buildProgramExcelWorkbook(
+  program: ProgramForExport,
+  locale: Locale = 'pt'
+): {
   buffer: Buffer;
   filename: string;
 } {
+  const labels = getExportLabels(locale);
   const workbook = XLSX.utils.book_new();
   const uniqueGoals = getUniqueEducationalGoals(program.entries);
   const uniqueSdgs = getUniqueSdgs(program.entries);
 
   const summaryData: Array<Array<string | number>> = [
-    [exportLabels.programSummary, ''],
-    [exportLabels.programName, program.name],
-    [exportLabels.date, formatExportDate(program.date)],
-    [exportLabels.startTime, program.start_time],
-    [exportLabels.createdBy, program.user.name || exportLabels.none],
-    [exportLabels.createdAt, formatExportDate(program.created_at)],
-    [exportLabels.totalEntries, program.entries.length],
-    [exportLabels.totalDuration, calculateTotalDuration(program.entries)],
+    [labels.programSummary, ''],
+    [labels.programName, program.name],
+    [labels.date, formatExportDate(program.date, locale)],
+    [labels.startTime, program.start_time],
+    [labels.createdBy, program.user.name || labels.none],
+    [labels.createdAt, formatExportDate(program.created_at, locale)],
+    [labels.totalEntries, program.entries.length],
+    [labels.totalDuration, calculateTotalDuration(program.entries)],
     ['', ''],
-    [exportLabels.educationalGoals, ''],
+    [labels.educationalGoals, ''],
     ...(uniqueGoals.length > 0
       ? uniqueGoals.map((goal) => ['', formatGoalLabel(goal)])
-      : [['', exportLabels.none]]),
+      : [['', labels.none]]),
     ['', ''],
-    [exportLabels.sdgs, ''],
+    [labels.sdgs, ''],
     ...(uniqueSdgs.length > 0
-      ? uniqueSdgs.map((sdg) => ['', formatSdgLabel(sdg)])
-      : [['', exportLabels.none]]),
+      ? uniqueSdgs.map((sdg) => ['', formatSdgLabel(sdg, locale)])
+      : [['', labels.none]]),
   ];
 
   const summarySheet = XLSX.utils.aoa_to_sheet(summaryData);
   summarySheet['!cols'] = [{ wch: 24 }, { wch: 56 }];
-  XLSX.utils.book_append_sheet(workbook, summarySheet, exportLabels.summarySheet);
+  XLSX.utils.book_append_sheet(workbook, summarySheet, labels.summarySheet);
 
   const scheduleData: Array<Array<string>> = [
     [
-      exportLabels.position,
-      exportLabels.startTime,
-      'Hora de Fim',
-      exportLabels.type,
-      exportLabels.title,
-      exportLabels.durationMin,
-      exportLabels.groupSize,
-      exportLabels.effortLevel,
-      exportLabels.location,
-      exportLabels.format,
-      exportLabels.focus,
-      exportLabels.secondaryFocus,
-      exportLabels.educationalGoals,
-      exportLabels.sdgs,
+      labels.position,
+      labels.startTime,
+      labels.endTime,
+      labels.type,
+      labels.title,
+      labels.durationMin,
+      labels.groupSize,
+      labels.effortLevel,
+      labels.location,
+      labels.format,
+      labels.focus,
+      labels.secondaryFocus,
+      labels.educationalGoals,
+      labels.sdgs,
     ],
   ];
 
@@ -90,28 +100,28 @@ export function buildProgramExcelWorkbook(program: ProgramForExport): {
       (index + 1).toString(),
       entry.start_time,
       entry.end_time,
-      isActivity ? exportLabels.activity : exportLabels.customBlock,
+      isActivity ? labels.activity : labels.customBlock,
       isActivity
-        ? entry.activity?.name || exportLabels.unknownActivity
-        : entry.custom_title || exportLabels.untitled,
+        ? entry.activity?.name || labels.unknownActivity
+        : entry.custom_title || labels.untitled,
       (isActivity
         ? entry.activity?.approximate_duration_minutes || 0
         : entry.custom_duration_minutes || 0
       ).toString(),
-      isActivity ? translateList(entry.activity?.group_sizes, translateGroupSize) : '',
-      isActivity ? translateEffortLevel(entry.activity?.effort_level) : '',
-      isActivity ? translateList(entry.activity?.locations, translateLocation) : '',
+      isActivity ? translateList(entry.activity?.group_sizes, (value) => translateGroupSize(value, locale)) : '',
+      isActivity ? translateEffortLevel(entry.activity?.effort_level, locale) : '',
+      isActivity ? translateList(entry.activity?.locations, (value) => translateLocation(value, locale)) : '',
       isActivity ? entry.activity?.format ?? '' : '',
       isActivity ? entry.activity?.focus ?? '' : '',
       isActivity ? entry.activity?.secondaryFocus ?? '' : '',
-      isActivity ? formatGoalsList(entry.activity?.educationalGoals ?? []) : '',
-      isActivity ? formatSdgsList(entry.activity?.sdgs ?? []) : '',
+      isActivity ? formatGoalsList(entry.activity?.educationalGoals ?? [], locale) : '',
+      isActivity ? formatSdgsList(entry.activity?.sdgs ?? [], locale) : '',
     ]);
   });
 
   const scheduleSheet = XLSX.utils.aoa_to_sheet(scheduleData);
   scheduleSheet['!cols'] = Array(14).fill({ wch: 18 });
-  XLSX.utils.book_append_sheet(workbook, scheduleSheet, exportLabels.scheduleSheet);
+  XLSX.utils.book_append_sheet(workbook, scheduleSheet, labels.scheduleSheet);
 
   const activityEntries = program.entries
     .filter((entry) => entry.entry_type === 'activity' && entry.activity)
@@ -120,23 +130,23 @@ export function buildProgramExcelWorkbook(program: ProgramForExport): {
   if (activityEntries.length > 0) {
     const activityDetailsData: Array<Array<string>> = [
       [
-        exportLabels.activityName,
-        exportLabels.description,
-        exportLabels.materials,
-        exportLabels.instructions,
-        exportLabels.groupSize,
-        exportLabels.effortLevel,
-        exportLabels.location,
-        exportLabels.format,
-        exportLabels.focus,
-        exportLabels.secondaryFocus,
-        exportLabels.educationalGoals,
-        exportLabels.sdgs,
-        exportLabels.physicalRisk,
-        exportLabels.psychologicalRisk,
-        exportLabels.objectivesByDivision,
-        exportLabels.challenges,
-        exportLabels.source,
+        labels.activityName,
+        labels.description,
+        labels.materials,
+        labels.instructions,
+        labels.groupSize,
+        labels.effortLevel,
+        labels.location,
+        labels.format,
+        labels.focus,
+        labels.secondaryFocus,
+        labels.educationalGoals,
+        labels.sdgs,
+        labels.physicalRisk,
+        labels.psychologicalRisk,
+        labels.objectivesByDivision,
+        labels.challenges,
+        labels.source,
       ],
     ];
 
@@ -146,16 +156,16 @@ export function buildProgramExcelWorkbook(program: ProgramForExport): {
         activity.description || '',
         activity.materials || '',
         activity.instructions || '',
-        translateList(activity.group_sizes, translateGroupSize),
-        translateEffortLevel(activity.effort_level),
-        translateList(activity.locations, translateLocation),
+        translateList(activity.group_sizes, (value) => translateGroupSize(value, locale)),
+        translateEffortLevel(activity.effort_level, locale),
+        translateList(activity.locations, (value) => translateLocation(value, locale)),
         activity.format ?? '',
         activity.focus ?? '',
         activity.secondaryFocus ?? '',
-        formatGoalsList(activity.educationalGoals),
-        formatSdgsList(activity.sdgs),
-        formatRisk(activity.physicalRisk),
-        formatRisk(activity.psychologicalRisk),
+        formatGoalsList(activity.educationalGoals, locale),
+        formatSdgsList(activity.sdgs, locale),
+        formatRisk(activity.physicalRisk, labels),
+        formatRisk(activity.psychologicalRisk, labels),
         formatObjectives(activity.objectives ?? []),
         (activity.challenges ?? []).map((challenge) => `${challenge.code} - ${challenge.title}`).join('\n'),
         activity.source ? [activity.source.name, activity.source.license].filter(Boolean).join(' · ') : '',
@@ -164,7 +174,7 @@ export function buildProgramExcelWorkbook(program: ProgramForExport): {
 
     const activityDetailsSheet = XLSX.utils.aoa_to_sheet(activityDetailsData);
     activityDetailsSheet['!cols'] = Array(17).fill({ wch: 22 });
-    XLSX.utils.book_append_sheet(workbook, activityDetailsSheet, exportLabels.detailsSheet);
+    XLSX.utils.book_append_sheet(workbook, activityDetailsSheet, labels.detailsSheet);
   }
 
   const buffer = XLSX.write(workbook, { type: 'buffer', bookType: 'xlsx' }) as Buffer;

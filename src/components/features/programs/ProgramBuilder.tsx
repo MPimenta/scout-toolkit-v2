@@ -35,6 +35,7 @@ import { DeleteProgramModal } from './DeleteProgramModal';
 import { CreateOrgoEventDialog } from './CreateOrgoEventDialog';
 import { OrgoAttendanceNote } from './OrgoAttendanceNote';
 import { useLocale } from '@/components/locale/LocaleProvider';
+import { formatDate as formatLocaleDate } from '@/lib/locale/format';
 import { useProgramMutations } from '@/hooks/useProgramMutations';
 import { useActivitiesByIds } from '@/hooks/queries/useActivities';
 import { log } from '@/lib/errors';
@@ -95,7 +96,7 @@ export function ProgramBuilder({
   onDelete,
   canEdit = true,
 }: ProgramBuilderProps) {
-  const { t } = useLocale();
+  const { t, locale } = useLocale();
   const showPublicStatus = useFeature('public-programs');
   // Validate props in development
   if (process.env.NODE_ENV === 'development') {
@@ -357,15 +358,15 @@ export function ProgramBuilder({
       }
     } else {
       // For custom blocks, edit the title and duration; the change is saved right away.
-      const newTitle = prompt('Título do bloco:', entry.custom_title || '');
+      const newTitle = prompt(t('programs.blockTitleLabel'), entry.custom_title || '');
       if (newTitle === null) return;
       const durationInput = prompt(
-        'Duração (minutos):',
+        t('programs.blockDurationPrompt'),
         String(entry.custom_duration_minutes ?? 15)
       );
       if (durationInput === null) return;
       const newDuration = Number.parseInt(durationInput, 10);
-      const title = newTitle.trim() || entry.custom_title || 'Bloco';
+      const title = newTitle.trim() || entry.custom_title || t('programs.blockFallback');
       const duration =
         Number.isFinite(newDuration) && newDuration > 0
           ? newDuration
@@ -423,11 +424,11 @@ export function ProgramBuilder({
    * @returns Formatted date string or "Não especificada"
    */
   const formatDate = (dateString: string | null | undefined): string => {
-    if (!dateString) return 'Não especificada';
+    if (!dateString) return t('programs.notSpecified');
     try {
-      return new Date(dateString).toLocaleDateString('pt-PT');
+      return formatLocaleDate(dateString, locale, { day: 'numeric', month: 'numeric', year: 'numeric' });
     } catch {
-      return 'Data inválida';
+      return t('programs.invalidDate');
     }
   };
 
@@ -468,7 +469,7 @@ export function ProgramBuilder({
           <div>
             <h1 className="text-3xl font-bold">{program.name}</h1>
             <p className="text-muted-foreground">
-              Criado por {program.user?.name || 'Utilizador desconhecido'}
+              {t('programs.createdBy', { name: program.user?.name || t('programs.unknownUser') })}
             </p>
             {canEdit && program.orgo_event_url && !program.orgo_event_pending && (
               <OrgoAttendanceNote programId={program.id} />
@@ -510,7 +511,7 @@ export function ProgramBuilder({
                   }
                   title={
                     program.orgo_write_configured === false
-                      ? 'Integração Orgo não configurada'
+                      ? t('programs.orgoNotConfigured')
                       : undefined
                   }
                 >
@@ -550,22 +551,22 @@ export function ProgramBuilder({
         <dl className="flex flex-wrap gap-x-8 gap-y-2 rounded-lg border bg-card px-4 py-3 text-sm">
           <div className="flex items-center gap-2">
             <Calendar className="h-4 w-4 text-muted-foreground" aria-hidden />
-            <dt className="text-muted-foreground">Data</dt>
+            <dt className="text-muted-foreground">{t('programs.factDate')}</dt>
             <dd className="font-bold">{formatDate(program.date)}</dd>
           </div>
           <div className="flex items-center gap-2">
             <Clock className="h-4 w-4 text-muted-foreground" aria-hidden />
-            <dt className="text-muted-foreground">Início</dt>
+            <dt className="text-muted-foreground">{t('programs.factStart')}</dt>
             <dd className="font-bold">{formatTime(program.start_time)}</dd>
           </div>
           <div className="flex items-center gap-2">
             <Users className="h-4 w-4 text-muted-foreground" aria-hidden />
-            <dt className="text-muted-foreground">Entradas</dt>
+            <dt className="text-muted-foreground">{t('programs.factEntries')}</dt>
             <dd className="font-bold">{entries.length}</dd>
           </div>
           <div className="flex items-center gap-2">
             <Clock className="h-4 w-4 text-muted-foreground" aria-hidden />
-            <dt className="text-muted-foreground">Duração</dt>
+            <dt className="text-muted-foreground">{t('programs.factDuration')}</dt>
             <dd className="font-bold">
               {hours}h {minutes}min
             </dd>
@@ -582,7 +583,7 @@ export function ProgramBuilder({
                   variant="secondary"
                   className="bg-teal-tint text-teal-dark"
                 >
-                  Programa Público
+                  {t('programs.badgePublic')}
                 </Badge>
               </>
             ) : (
@@ -592,7 +593,7 @@ export function ProgramBuilder({
                   variant="secondary"
                   className="bg-muted text-muted-foreground"
                 >
-                  Programa Privado
+                  {t('programs.badgePrivate')}
                 </Badge>
               </>
             )}

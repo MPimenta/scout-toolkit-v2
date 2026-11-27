@@ -1,6 +1,9 @@
+import { LOCALE_OPTIONS, interpolate, type Locale } from '@/lib/locale/catalog';
+import { formatDate } from '@/lib/locale/format';
 import type { ProgramExportActivity, ProgramForExport } from './types';
 import {
-  exportLabels,
+  getExportLabels,
+  type ExportLabels,
   formatExportDate,
   formatGoalLabel,
   formatSdgLabel,
@@ -18,19 +21,19 @@ function activityKindHtml(activity: ProgramExportActivity): string {
   return line ? `<div class="activity-details">${escapeHtml(line)}</div>` : '';
 }
 
-function activityExtrasHtml(activity: ProgramExportActivity): string {
+function activityExtrasHtml(activity: ProgramExportActivity, labels: ExportLabels): string {
   const risk = (label: string, info?: { level: string | null; risk: string | null; mitigation: string | null }) => {
     if (!info || (!info.level && !info.risk && !info.mitigation)) return '';
-    const level = info.level ? exportLabels.riskLevels[info.level] ?? info.level : '';
+    const level = info.level ? labels.riskLevels[info.level] ?? info.level : '';
     return `<div class="activity-instructions"><strong>${label}${level ? ` (${escapeHtml(level)})` : ''}:</strong> ${escapeHtml(info.risk ?? '')}${
-      info.mitigation ? ` <em>${exportLabels.mitigation}:</em> ${escapeHtml(info.mitigation)}` : ''
+      info.mitigation ? ` <em>${labels.mitigation}:</em> ${escapeHtml(info.mitigation)}` : ''
     }</div>`;
   };
   const objectives = (activity.objectives ?? [])
     .map(
       (row) =>
         `<li><strong>${escapeHtml(row.age_group)} ${escapeHtml(row.code)}</strong> ${escapeHtml(row.title)}${
-          row.behaviour ? ` <em>${exportLabels.howToObserve}:</em> ${escapeHtml(row.behaviour)}` : ''
+          row.behaviour ? ` <em>${labels.howToObserve}:</em> ${escapeHtml(row.behaviour)}` : ''
         }</li>`
     )
     .join('');
@@ -38,15 +41,15 @@ function activityExtrasHtml(activity: ProgramExportActivity): string {
     .map((challenge) => `<li><strong>${escapeHtml(challenge.code)}</strong> ${escapeHtml(challenge.title)}</li>`)
     .join('');
   const source = activity.source
-    ? `<div class="activity-instructions"><strong>${exportLabels.source}:</strong> ${escapeHtml(activity.source.name)}${
+    ? `<div class="activity-instructions"><strong>${labels.source}:</strong> ${escapeHtml(activity.source.name)}${
         activity.source.license ? ` · ${escapeHtml(activity.source.license)}` : ''
       }</div>`
     : '';
   return [
-    risk(exportLabels.physicalRisk, activity.physicalRisk),
-    risk(exportLabels.psychologicalRisk, activity.psychologicalRisk),
-    objectives ? `<div class="activity-instructions"><strong>${exportLabels.objectivesByDivision}:</strong><ul>${objectives}</ul></div>` : '',
-    challenges ? `<div class="activity-instructions"><strong>${exportLabels.challenges}:</strong><ul>${challenges}</ul></div>` : '',
+    risk(labels.physicalRisk, activity.physicalRisk),
+    risk(labels.psychologicalRisk, activity.psychologicalRisk),
+    objectives ? `<div class="activity-instructions"><strong>${labels.objectivesByDivision}:</strong><ul>${objectives}</ul></div>` : '',
+    challenges ? `<div class="activity-instructions"><strong>${labels.challenges}:</strong><ul>${challenges}</ul></div>` : '',
     source,
   ].join('');
 }
@@ -78,7 +81,8 @@ function formatDuration(minutes: number): string {
 /**
  * Generates print-optimized HTML for a program PDF (summary + schedule).
  */
-export function generateProgramPDFHTML(program: ProgramForExport): string {
+export function generateProgramPDFHTML(program: ProgramForExport, locale: Locale = 'pt'): string {
+  const labels = getExportLabels(locale);
   const uniqueGoals = getUniqueEducationalGoals(program.entries);
   const uniqueSdgs = getUniqueSdgs(program.entries);
 
@@ -91,16 +95,16 @@ export function generateProgramPDFHTML(program: ProgramForExport): string {
     return total + (end.getTime() - start.getTime()) / (1000 * 60);
   }, 0);
 
-  const creatorName = escapeHtml(program.user?.name || 'Utilizador desconhecido');
+  const creatorName = escapeHtml(program.user?.name || labels.unknownUser);
   const programName = escapeHtml(program.name);
 
   return `
     <!DOCTYPE html>
-    <html lang="pt-PT">
+    <html lang="${LOCALE_OPTIONS[locale].intl}">
     <head>
       <meta charset="UTF-8">
       <meta name="viewport" content="width=device-width, initial-scale=1.0">
-      <title>Programa: ${programName}</title>
+      <title>${interpolate(labels.docTitle, { name: programName })}</title>
       <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body {
@@ -210,40 +214,40 @@ export function generateProgramPDFHTML(program: ProgramForExport): string {
       <div class="container">
         <div class="header">
           <h1>${programName}</h1>
-          <div class="subtitle">Criado por ${creatorName}</div>
-          <div class="subtitle">Gerado em ${escapeHtml(new Date().toLocaleDateString('pt-PT'))}</div>
+          <div class="subtitle">${interpolate(labels.createdByUser, { name: creatorName })}</div>
+          <div class="subtitle">${escapeHtml(interpolate(labels.generatedOn, { date: formatDate(new Date(), locale) }))}</div>
         </div>
 
         <div class="info-grid">
           <div class="info-card">
-            <div class="label">${exportLabels.date}</div>
-            <div class="value">${escapeHtml(formatExportDate(program.date))}</div>
+            <div class="label">${labels.date}</div>
+            <div class="value">${escapeHtml(formatExportDate(program.date, locale))}</div>
           </div>
           <div class="info-card">
-            <div class="label">${exportLabels.startTime}</div>
+            <div class="label">${labels.startTime}</div>
             <div class="value">${escapeHtml(formatTime(program.start_time))}</div>
           </div>
           <div class="info-card">
-            <div class="label">Entradas</div>
+            <div class="label">${labels.entries}</div>
             <div class="value">${program.entries.length}</div>
           </div>
           <div class="info-card">
-            <div class="label">${exportLabels.totalDuration}</div>
+            <div class="label">${labels.totalDuration}</div>
             <div class="value">${formatDuration(totalDuration)}</div>
           </div>
         </div>
 
         <div class="schedule-section">
-          <h2 class="section-title">Cronograma do Programa</h2>
+          <h2 class="section-title">${labels.scheduleTitle}</h2>
           <table class="schedule-table">
             <thead>
               <tr>
                 <th style="width: 5%;">#</th>
-                <th style="width: 15%;">Horário</th>
-                <th style="width: 35%;">Atividade/Bloco</th>
-                <th style="width: 15%;">Tipo</th>
-                <th style="width: 15%;">Duração</th>
-                <th style="width: 15%;">Detalhes</th>
+                <th style="width: 15%;">${labels.colTime}</th>
+                <th style="width: 35%;">${labels.colActivityBlock}</th>
+                <th style="width: 15%;">${labels.type}</th>
+                <th style="width: 15%;">${labels.colDuration}</th>
+                <th style="width: 15%;">${labels.colDetails}</th>
               </tr>
             </thead>
             <tbody>
@@ -254,21 +258,21 @@ export function generateProgramPDFHTML(program: ProgramForExport): string {
                   <td>
                     <strong>${escapeHtml(
                       entry.entry_type === 'activity' && entry.activity
-                        ? entry.activity.name || exportLabels.unknownActivity
-                        : entry.custom_title || 'Bloco Personalizado'
+                        ? entry.activity.name || labels.unknownActivity
+                        : entry.custom_title || labels.customBlockTitle
                     )}</strong>
                     ${entry.entry_type === 'activity' && entry.activity ? activityKindHtml(entry.activity) : ''}
                     ${entry.entry_type === 'activity' && entry.activity?.description ? `
                       <div class="activity-details">${escapeHtml(entry.activity.description)}</div>
                     ` : ''}
                     ${entry.entry_type === 'activity' && entry.activity?.instructions ? `
-                      <div class="activity-instructions"><strong>${exportLabels.instructions}:</strong> ${escapeHtml(entry.activity.instructions)}</div>
+                      <div class="activity-instructions"><strong>${labels.instructions}:</strong> ${escapeHtml(entry.activity.instructions)}</div>
                     ` : ''}
-                    ${entry.entry_type === 'activity' && entry.activity ? activityExtrasHtml(entry.activity) : ''}
+                    ${entry.entry_type === 'activity' && entry.activity ? activityExtrasHtml(entry.activity, labels) : ''}
                   </td>
                   <td>
                     <span class="entry-type ${entry.entry_type}">
-                      ${entry.entry_type === 'activity' ? exportLabels.activity : 'Personalizado'}
+                      ${entry.entry_type === 'activity' ? labels.activity : labels.customShort}
                     </span>
                   </td>
                   <td>
@@ -280,9 +284,9 @@ export function generateProgramPDFHTML(program: ProgramForExport): string {
                   <td>
                     ${entry.entry_type === 'activity' && entry.activity ? `
                       <div class="activity-details">
-                        ${entry.activity.group_sizes.length ? `Grupo: ${escapeHtml(translateList(entry.activity.group_sizes, translateGroupSize))}<br>` : ''}
-                        ${entry.activity.effort_level ? `Esforço: ${escapeHtml(translateEffortLevel(entry.activity.effort_level))}<br>` : ''}
-                        ${entry.activity.locations.length ? `Local: ${escapeHtml(translateList(entry.activity.locations, translateLocation))}` : ''}
+                        ${entry.activity.group_sizes.length ? `${labels.factGroup} ${escapeHtml(translateList(entry.activity.group_sizes, (value) => translateGroupSize(value, locale)))}<br>` : ''}
+                        ${entry.activity.effort_level ? `${labels.factEffort} ${escapeHtml(translateEffortLevel(entry.activity.effort_level, locale))}<br>` : ''}
+                        ${entry.activity.locations.length ? `${labels.factLocation} ${escapeHtml(translateList(entry.activity.locations, (value) => translateLocation(value, locale)))}` : ''}
                       </div>
                     ` : ''}
                   </td>
@@ -293,23 +297,23 @@ export function generateProgramPDFHTML(program: ProgramForExport): string {
         </div>
 
         <div class="summary-section">
-          <h2 class="section-title">${exportLabels.programSummary}</h2>
+          <h2 class="section-title">${labels.programSummary}</h2>
           <div class="summary-grid">
             <div class="summary-card">
-              <h4>Informações Gerais</h4>
-              <p><strong>Nome:</strong> ${programName}</p>
-              <p><strong>Data:</strong> ${escapeHtml(formatExportDate(program.date))}</p>
-              <p><strong>Hora de Início:</strong> ${escapeHtml(formatTime(program.start_time))}</p>
-              <p><strong>Total de Entradas:</strong> ${program.entries.length}</p>
-              <p><strong>Duração Total:</strong> ${formatDuration(totalDuration)}</p>
-              <p><strong>Criado por:</strong> ${creatorName}</p>
+              <h4>${labels.generalInfo}</h4>
+              <p><strong>${labels.factName}</strong> ${programName}</p>
+              <p><strong>${labels.factDate}</strong> ${escapeHtml(formatExportDate(program.date, locale))}</p>
+              <p><strong>${labels.factStart}</strong> ${escapeHtml(formatTime(program.start_time))}</p>
+              <p><strong>${labels.factEntries}</strong> ${program.entries.length}</p>
+              <p><strong>${labels.factDuration}</strong> ${formatDuration(totalDuration)}</p>
+              <p><strong>${labels.factCreatedBy}</strong> ${creatorName}</p>
             </div>
             <div class="summary-card">
-              <h4>Tipos de Atividades</h4>
-              <p><strong>Atividades:</strong> ${program.entries.filter((e) => e.entry_type === 'activity').length}</p>
-              <p><strong>Blocos Personalizados:</strong> ${program.entries.filter((e) => e.entry_type === 'custom').length}</p>
+              <h4>${labels.activityTypes}</h4>
+              <p><strong>${labels.factActivities}</strong> ${program.entries.filter((e) => e.entry_type === 'activity').length}</p>
+              <p><strong>${labels.factBlocks}</strong> ${program.entries.filter((e) => e.entry_type === 'custom').length}</p>
               ${program.entries.some((e) => e.activity?.materials) ? `
-                <p><strong>Materiais Necessários:</strong></p>
+                <p><strong>${labels.factMaterials}</strong></p>
                 <div style="margin-top: 5px;">
                   ${program.entries
                     .filter((e) => e.activity?.materials)
@@ -319,22 +323,22 @@ export function generateProgramPDFHTML(program: ProgramForExport): string {
               ` : ''}
             </div>
             <div class="summary-card">
-              <h4>${exportLabels.educationalGoals}</h4>
+              <h4>${labels.educationalGoals}</h4>
               ${uniqueGoals.length > 0
                 ? uniqueGoals.map((goal) => `<div class="badge">${escapeHtml(formatGoalLabel(goal))}</div>`).join('')
-                : `<p>${exportLabels.none}</p>`}
+                : `<p>${labels.none}</p>`}
             </div>
             <div class="summary-card">
-              <h4>${exportLabels.sdgs}</h4>
+              <h4>${labels.sdgs}</h4>
               ${uniqueSdgs.length > 0
-                ? uniqueSdgs.map((sdg) => `<div class="badge">${escapeHtml(formatSdgLabel(sdg))}</div>`).join('')
-                : `<p>${exportLabels.none}</p>`}
+                ? uniqueSdgs.map((sdg) => `<div class="badge">${escapeHtml(formatSdgLabel(sdg, locale))}</div>`).join('')
+                : `<p>${labels.none}</p>`}
             </div>
           </div>
         </div>
 
         <div class="footer">
-          <p>Este documento foi gerado automaticamente pelo Scout Activities Platform</p>
+          <p>${labels.footerGenerated}</p>
           <p>Escoteiros de Portugal - ${new Date().getFullYear()}</p>
         </div>
       </div>

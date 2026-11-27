@@ -7,7 +7,7 @@
  * data is never deleted.
  */
 export const FEATURE_FLAGS = [
-  'english-locale',
+  'english-locale', // the language menu and every non-default language (English, French); off = Portuguese only
   'public-programs',
   'activity-proposals',
   'edit-suggestions',

@@ -1,6 +1,7 @@
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useCallback } from 'react';
 import { queryKeys } from '@/lib/query-client';
+import { LocalizedError } from '@/lib/errors/client-error';
 
 /**
  * Interface for program entry data structure
@@ -108,12 +109,12 @@ async function fetchProgram(id: string): Promise<Program> {
   
   if (!response.ok) {
     if (response.status === 401) {
-      throw new Error('Unauthorized - please sign in');
+      throw new LocalizedError('errors.signInRequired', 'Unauthorized - please sign in');
     }
     if (response.status === 404) {
-      throw new Error('Program not found');
+      throw new LocalizedError('errors.programNotFound', 'Program not found');
     }
-    throw new Error(`Failed to fetch program: ${response.statusText}`);
+    throw new LocalizedError('errors.programLoad', `Failed to fetch program: ${response.statusText}`);
   }
   
   const data = await response.json();

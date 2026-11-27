@@ -1,6 +1,8 @@
 'use client';
 
 import { useState } from 'react';
+import { useLocale } from '@/components/locale/LocaleProvider';
+import { formatDate as formatLocaleDate } from '@/lib/locale/format';
 import Link from 'next/link';
 import { Calendar, Clock, Users, Edit, Trash2, Eye } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -24,6 +26,7 @@ interface ProgramCardProps {
  * @returns JSX element representing the program card
  */
 export function ProgramCard({ program, onDelete }: ProgramCardProps) {
+  const { t, locale } = useLocale();
   const [showDeleteModal, setShowDeleteModal] = useState(false);
 
   /**
@@ -47,14 +50,9 @@ export function ProgramCard({ program, onDelete }: ProgramCardProps) {
    * @returns Formatted date string or fallback message
    */
   const formatDate = (dateString: string | null) => {
-    if (!dateString) return 'Data não definida';
+    if (!dateString) return t('programs.noDate');
     
-    const date = new Date(dateString);
-    return date.toLocaleDateString('pt-PT', {
-      day: '2-digit',
-      month: '2-digit',
-      year: 'numeric'
-    });
+    return formatLocaleDate(dateString, locale);
   };
 
   const formatTime = (timeString: string) => {
@@ -87,7 +85,7 @@ export function ProgramCard({ program, onDelete }: ProgramCardProps) {
               >
                 <Link href={`/programs/${program.id}`}>
                   <Eye className="h-4 w-4" />
-                  <span className="sr-only">Ver programa</span>
+                  <span className="sr-only">{t('programs.srView')}</span>
                 </Link>
               </Button>
               <Button
@@ -98,7 +96,7 @@ export function ProgramCard({ program, onDelete }: ProgramCardProps) {
               >
                 <Link href={`/programs/${program.id}/edit`}>
                   <Edit className="h-4 w-4" />
-                  <span className="sr-only">Editar programa</span>
+                  <span className="sr-only">{t('programs.srEdit')}</span>
                 </Link>
               </Button>
               <Button
@@ -108,7 +106,7 @@ export function ProgramCard({ program, onDelete }: ProgramCardProps) {
                 className="h-8 w-8 p-0 text-destructive hover:text-destructive"
               >
                 <Trash2 className="h-4 w-4" />
-                <span className="sr-only">Eliminar programa</span>
+                <span className="sr-only">{t('programs.srDelete')}</span>
               </Button>
             </div>
           </div>
@@ -123,7 +121,7 @@ export function ProgramCard({ program, onDelete }: ProgramCardProps) {
             
             <div className="flex items-center gap-2 text-sm text-muted-foreground">
               <Clock className="h-4 w-4" />
-              <span>Início: {formatTime(program.start_time)}</span>
+              <span>{t('programs.startColon')} {formatTime(program.start_time)}</span>
             </div>
 
             <div className="flex items-center gap-2 text-sm text-muted-foreground">
@@ -134,7 +132,7 @@ export function ProgramCard({ program, onDelete }: ProgramCardProps) {
             {program.total_duration_minutes > 0 && (
               <div className="flex items-center gap-2 text-sm text-muted-foreground">
                 <Clock className="h-4 w-4" />
-                <span>Duração: {formatDuration(program.total_duration_minutes)}</span>
+                <span>{t('programs.durationColon')} {formatDuration(program.total_duration_minutes)}</span>
               </div>
             )}
           </div>
@@ -142,16 +140,16 @@ export function ProgramCard({ program, onDelete }: ProgramCardProps) {
           <div className="mt-4 flex items-center justify-between">
             <div className="flex gap-2">
               {program.is_public && (
-                <Badge variant="secondary">Público</Badge>
+                <Badge variant="secondary">{t('programs.public')}</Badge>
               )}
               <Badge variant="outline">
-                {program.entry_count > 0 ? 'Com atividades' : 'Vazio'}
+                {program.entry_count > 0 ? t('programs.withActivities') : t('programs.empty')}
               </Badge>
             </div>
             
             <Button asChild size="sm" className="ml-auto">
               <Link href={`/programs/${program.id}`}>
-                Ver Detalhes
+                {t('programs.viewDetails')}
               </Link>
             </Button>
           </div>

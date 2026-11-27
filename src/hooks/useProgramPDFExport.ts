@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { log } from '@/lib/errors';
 import { deliverFile } from '@/lib/export/deliver-file';
+import { LocalizedError } from '@/lib/errors/client-error';
 
 /**
  * Custom hook for exporting program data to PDF.
@@ -30,7 +31,7 @@ export function useProgramPDFExport() {
       if (!response.ok) {
         const errorData = await response.json();
         log.error('API PDF export error', errorData);
-        throw new Error(errorData.error?.message || 'Failed to export program to PDF');
+        throw new LocalizedError('errors.pdfExportFailed', errorData.error?.message || 'Failed to export program to PDF', errorData.error);
       }
 
       // Get the filename from the Content-Disposition header

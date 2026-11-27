@@ -7,6 +7,8 @@ import { Textarea } from '@/components/ui/textarea';
 import { mentionPrefix, type PublicReply, type ReactionKey } from '@/lib/ratings';
 import { ReactionPicker } from './ReactionPicker';
 import Link from 'next/link';
+import { useLocale } from '@/components/locale/LocaleProvider';
+import { formatDate } from '@/lib/locale/format';
 
 interface ReplyThreadProps {
   replies: PublicReply[];
@@ -29,6 +31,7 @@ export function ReplyThread({
   onDelete,
   onReact,
 }: ReplyThreadProps) {
+  const { t, locale } = useLocale();
   const [body, setBody] = useState('');
   const [mentionUserId, setMentionUserId] = useState<string | null>(null);
   const [editingId, setEditingId] = useState<string | null>(null);
@@ -59,7 +62,7 @@ export function ReplyThread({
             <div className="flex flex-wrap items-center gap-2">
               <span className="text-sm font-bold text-foreground">{reply.userName}</span>
               <span className="text-xs text-muted-foreground">
-                {new Date(reply.createdAt).toLocaleDateString('pt-PT')}
+                {formatDate(reply.createdAt, locale)}
               </span>
             </div>
 
@@ -78,10 +81,10 @@ export function ReplyThread({
                       setEditingId(null);
                     }}
                   >
-                    Guardar
+                    {t('ratings.replySave')}
                   </Button>
                   <Button size="sm" variant="outline" onClick={() => setEditingId(null)}>
-                    Cancelar
+                    {t('activities.addCancel')}
                   </Button>
                 </div>
               </div>
@@ -103,7 +106,7 @@ export function ReplyThread({
                   className="text-primary hover:underline"
                   onClick={() => startReplyTo(reply)}
                 >
-                  Responder
+                  {t('ratings.reply')}
                 </button>
               )}
               {currentUserId === reply.userId && (
@@ -116,14 +119,14 @@ export function ReplyThread({
                       setEditBody(reply.body);
                     }}
                   >
-                    Editar
+                    {t('ratings.replyEdit')}
                   </button>
                   <button
                     type="button"
                     className="text-destructive hover:underline"
                     onClick={() => onDelete(reply.id)}
                   >
-                    Apagar
+                    {t('ratings.replyDelete')}
                   </button>
                 </>
               )}
@@ -137,19 +140,19 @@ export function ReplyThread({
           <Textarea
             value={body}
             onChange={(event) => setBody(event.target.value)}
-            placeholder="Escreva uma resposta..."
+            placeholder={t('ratings.replyPlaceholder')}
             rows={2}
           />
           <Button size="sm" onClick={submit} disabled={!body.trim() || isPosting}>
-            {isPosting ? 'A enviar...' : 'Enviar resposta'}
+            {isPosting ? t('ratings.sendingDots') : t('ratings.replySend')}
           </Button>
         </div>
       ) : (
         <p className="text-sm text-muted-foreground">
           <Link href="/auth/signin" className="text-primary hover:underline">
-            Inicia sessão
+            {t('ratings.replySignIn')}
           </Link>{' '}
-          para responder
+          {t('ratings.replySignInTail')}
         </p>
       )}
     </div>

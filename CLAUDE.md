@@ -27,7 +27,7 @@ Playwright uses its own database (`scout_toolkit_e2e`) and port (3200); it never
 
 ## Conventions
 
-- UI defaults to Portuguese. English is chrome only, chosen by a cookie switcher (no URL prefix). Strings live in `src/messages/pt.json` and `en.json`; update both.
+- UI defaults to Portuguese. English and French are chrome only (labels, dates, number formats, export headings), chosen from the language menu in the header (cookie, no URL prefix, behind the `english-locale` flag). Strings live in `src/messages/pt.json`, `en.json` and `fr.json`; update all three (`messages-parity.test.ts` checks keys and placeholders). Wording follows `docs/translation-glossary.md`. Never hard-code visible text in a component: use `t()`, and `src/lib/locale/format.ts` for dates and numbers.
 - Catalogue and user-generated content are stored as plain Portuguese `text` columns and shown as authored; only the UI chrome is translated.
 - Shared types go in `src/types/`; avoid `any` (use `unknown` + type guards in `src/types/guards.ts`).
 - Errors: use `src/lib/errors/` (API handler, logger, messages). User-facing error messages are in Portuguese. No stray `console.log`.

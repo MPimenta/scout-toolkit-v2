@@ -1,6 +1,7 @@
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useCallback } from 'react';
 import { queryKeys } from '@/lib/query-client';
+import { LocalizedError } from '@/lib/errors/client-error';
 
 /**
  * Interface for individual activity data structure
@@ -47,9 +48,9 @@ async function fetchActivity(id: string): Promise<Activity> {
   
   if (!response.ok) {
     if (response.status === 404) {
-      throw new Error('Activity not found');
+      throw new LocalizedError('errors.activityNotFound', 'Activity not found');
     }
-    throw new Error(`Failed to fetch activity: ${response.statusText}`);
+    throw new LocalizedError('errors.activityLoad', `Failed to fetch activity: ${response.statusText}`);
   }
   
   return response.json();

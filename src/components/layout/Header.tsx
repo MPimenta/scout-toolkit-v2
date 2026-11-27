@@ -110,6 +110,11 @@ export function Header() {
                 ))}
                 <InstallEntry variant="menu" onActivate={() => setOpen(false)} />
               </nav>
+              {showLocaleSwitcher && (
+                <div className="mt-6 border-t pt-4">
+                  <LocaleSwitcher variant="list" />
+                </div>
+              )}
             </SheetContent>
           </Sheet>
         </div>

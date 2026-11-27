@@ -1,6 +1,7 @@
 'use client';
 
 import React from 'react';
+import { useLocale } from '@/components/locale/LocaleProvider';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Clock, Target, Globe, Users, Activity } from 'lucide-react';
@@ -33,6 +34,7 @@ export function ProgramSummary({
   programStartTime, 
   totalDuration 
 }: ProgramSummaryProps) {
+  const { t } = useLocale();
   // Calculate summary statistics
   const activityCount = entries.filter(entry => entry.entry_type === 'activity').length;
   const customBlockCount = entries.filter(entry => entry.entry_type === 'custom').length;
@@ -76,20 +78,20 @@ export function ProgramSummary({
         <CardHeader className="pb-3">
           <CardTitle className="text-sm font-bold flex items-center gap-2">
             <Activity className="h-4 w-4" />
-            Resumo do Programa
+            {t('programs.summaryTitle')}
           </CardTitle>
         </CardHeader>
         <CardContent className="space-y-2">
           <div className="flex items-center gap-2 text-sm">
             <Clock className="h-4 w-4 text-muted-foreground" />
-            <span>Duração Total: {hours}h {minutes}min</span>
+            <span>{t('programs.totalDuration', { hours, minutes })}</span>
           </div>
           <div className="flex items-center gap-2 text-sm">
             <Users className="h-4 w-4 text-muted-foreground" />
-            <span>{activityCount} Atividades, {customBlockCount} Blocos</span>
+            <span>{t('programs.summaryCounts', { activities: activityCount, blocks: customBlockCount })}</span>
           </div>
           <div className="flex items-center gap-2 text-sm">
-            <span className="text-muted-foreground">Início:</span>
+            <span className="text-muted-foreground">{t('programs.startColon')}</span>
             <span>{programStartTime}</span>
           </div>
         </CardContent>
@@ -100,7 +102,7 @@ export function ProgramSummary({
         <CardHeader className="pb-3">
           <CardTitle className="text-sm font-bold flex items-center gap-2">
             <Target className="h-4 w-4" />
-            Objetivos Educativos
+            {t('programs.goalsTitle')}
           </CardTitle>
         </CardHeader>
         <CardContent>
@@ -111,7 +113,7 @@ export function ProgramSummary({
               ))}
             </div>
           ) : (
-            <p className="text-sm text-muted-foreground">Nenhum objetivo educativo</p>
+            <p className="text-sm text-muted-foreground">{t('programs.noGoals')}</p>
           )}
         </CardContent>
       </Card>
@@ -121,7 +123,7 @@ export function ProgramSummary({
         <CardHeader className="pb-3">
           <CardTitle className="text-sm font-bold flex items-center gap-2">
             <Globe className="h-4 w-4" />
-            ODS (Objetivos de Desenvolvimento Sustentável)
+            {t('programs.sdgHeading')}
           </CardTitle>
         </CardHeader>
         <CardContent>
@@ -145,7 +147,7 @@ export function ProgramSummary({
               ))}
             </div>
           ) : (
-            <p className="text-sm text-muted-foreground">Nenhum ODS</p>
+            <p className="text-sm text-muted-foreground">{t('programs.noSdgs')}</p>
           )}
         </CardContent>
       </Card>
