@@ -818,6 +818,10 @@
     "attendanceCounts": "{attending} confirmed of {invited} invited"
   },
   "admin": {
+    "groupCatalogue": "Catalogue",
+    "groupStats": "Statistics",
+    "groupCommunity": "Community",
+    "groupPlatform": "Platform",
     "title": "Admin dashboard",
     "lead": "Manage platform content and settings",
     "activities": "Activities",

@@ -73,6 +73,7 @@ const SAME_IN_ENGLISH_AND_FRENCH_ALLOWED = new Set([
   'programs.cbMinutes',
   'orgo.tabParticipants',
   'admin.taxonomies',
+  'admin.groupCatalogue',
   'admin.suggestions',
   'admin.reportPath',
   'admin.reportContact',

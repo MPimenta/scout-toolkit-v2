@@ -818,6 +818,10 @@
     "attendanceCounts": "{attending} confirmés sur {invited} invités"
   },
   "admin": {
+    "groupCatalogue": "Catalogue",
+    "groupStats": "Statistiques",
+    "groupCommunity": "Communauté",
+    "groupPlatform": "Plateforme",
     "title": "Tableau de bord d’administration",
     "lead": "Gérez le contenu et les paramètres de la plateforme",
     "activities": "Activités",
