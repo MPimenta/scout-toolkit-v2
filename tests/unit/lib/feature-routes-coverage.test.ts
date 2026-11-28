@@ -40,6 +40,7 @@ const ALWAYS_ON = new Set([
   '/api/activities/x/ratings',
   '/api/admin/activities',
   '/api/admin/activities/x',
+  '/api/admin/activities/images',
   '/api/admin/stats',
   '/api/admin/users',
   '/api/admin/users/x',
