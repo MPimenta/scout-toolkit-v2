@@ -70,6 +70,7 @@ export default function ActivityReviewPage() {
   const [message, setMessage] = useState<string | null>(null);
   const [forbidden, setForbidden] = useState(false);
   const [starting, setStarting] = useState(false);
+  const [refreshing, setRefreshing] = useState(false);
   const tabRef = useRef<Tab>('open');
 
   const loadSummary = useCallback(async () => {
@@ -148,6 +149,24 @@ export default function ActivityReviewPage() {
     await Promise.all([loadSummary(), loadProposals(tabRef.current)]);
   };
 
+  const refreshChecks = async () => {
+    setRefreshing(true);
+    setMessage(null);
+    try {
+      const response = await fetch('/api/admin/review/refresh', { method: 'POST' });
+      if (response.ok) {
+        const result = (await response.json()) as { data: { added: number; reopened: number } };
+        setMessage(t('review.refreshDone', { added: result.data.added, reopened: result.data.reopened }));
+      } else {
+        setMessage(await readError(response, t('review.refreshError')));
+      }
+    } catch {
+      setMessage(t('review.refreshError'));
+    }
+    setRefreshing(false);
+    await Promise.all([loadSummary(), loadProposals(tabRef.current)]);
+  };
+
   const decide = async (finding: Finding, decision: 'accepted' | 'rejected', reason: string): Promise<string | null> => {
     const response = await fetch(`/api/admin/review/findings/${finding.id}`, {
       method: 'POST',
@@ -208,6 +227,9 @@ export default function ActivityReviewPage() {
           {t('review.importLabel')}
           <input type="file" accept="application/json,.json" className="text-sm" onChange={(event) => void importFile(event.target)} />
         </label>
+        <Button type="button" variant="outline" className="min-h-11 self-start" disabled={refreshing} onClick={refreshChecks}>
+          {t('review.refreshLabel')}
+        </Button>
         {message ? <p className="text-sm">{message}</p> : null}
       </div>
 

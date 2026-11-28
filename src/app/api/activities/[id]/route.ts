@@ -26,6 +26,7 @@ import {
 import { validateUUID } from '@/lib/errors/error-handler';
 import { loadActivityCategoriesFor } from '@/lib/activities/categories';
 import { loadGoalAgeGroups } from '@/lib/activities/goals';
+import { loadChallengeCoverage } from '@/lib/challenges/load-coverage';
 import { loadFormatFocus } from '@/lib/activities/format-focus';
 import { parseActivityWrite, updateActivity, verifyActivityExtras, verifyActivityGoals, verifyFormatAndFocus } from '@/lib/activities/write';
 
@@ -158,6 +159,11 @@ export const GET = withApiErrorHandler(async (
       .where(eq(activityChallenges.activity_id, id))
       .orderBy(asc(challengeTypes.position), asc(challenges.position));
 
+    const coverage = await loadChallengeCoverage(
+      linkedChallenges,
+      objectives.map((objective) => ({ code: objective.code, age_group: objective.age_group }))
+    );
+
     const [source] = activity.source_id
       ? await db
           .select({ id: activitySources.id, code: activitySources.code, name: activitySources.name, url: activitySources.url, license: activitySources.license })
@@ -188,7 +194,7 @@ export const GET = withApiErrorHandler(async (
       ...formatFocus,
       educational_goals: distinctGoals.map((goal) => ({ ...goal, age_groups: goal.id ? goalAgeGroups.get(goal.id) ?? [] : [] })),
       objectives,
-      challenges: linkedChallenges,
+      challenges: linkedChallenges.map((challenge) => ({ ...challenge, coverage: coverage.get(challenge.id) ?? null })),
       source: source ?? null,
       sdgs: sdgData,
     };

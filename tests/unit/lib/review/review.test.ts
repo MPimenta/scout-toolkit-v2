@@ -74,6 +74,71 @@ describe('rule checks', () => {
     expect(findings.some((finding) => finding.kind === 'remove' && finding.target === 'CC-B')).toBe(true);
   });
 
+  describe('partial challenge coverage', () => {
+    const partialReference: ReferenceData = {
+      goals: reference.goals,
+      challenges: [
+        { code: 'CC-P', title: 'Cooperar um pouco', age_group: 'cub_scouts', goal_codes: ['4C.2', '3S.1'] },
+        { code: 'CC-Q', title: 'Cooperar e comunicar mais', age_group: 'cub_scouts', goal_codes: ['4C.2', '3S.1', '5F.1', '4C.9'] },
+        { code: 'CC-R', title: 'Cooperar quase tudo', age_group: 'cub_scouts', goal_codes: ['4C.2', '3S.1', '5F.1'] },
+      ],
+    };
+
+    it('suggests the best partial challenge, with medium confidence, when nothing is complete', () => {
+      const findings = checkChallengeConsistency(context(), partialReference);
+      expect(findings.map((finding) => `${finding.kind} ${finding.target} ${finding.confidence}`)).toEqual(['add CC-P medium']);
+      expect(findings[0]?.rationale).toContain('contribui');
+      expect(findings[0]?.rationale).toContain('3S.1');
+    });
+
+    it('suggests every challenge tied for the best partial coverage', () => {
+      const tied: ReferenceData = {
+        goals: reference.goals,
+        challenges: [
+          { code: 'CC-P', title: 'P', age_group: 'cub_scouts', goal_codes: ['4C.2', '3S.1'] },
+          { code: 'CC-S', title: 'S', age_group: 'cub_scouts', goal_codes: ['4C.2', '5F.1'] },
+        ],
+      };
+      expect(checkChallengeConsistency(context(), tied).map((finding) => finding.target).sort()).toEqual(['CC-P', 'CC-S']);
+    });
+
+    it('does not suggest a partial challenge when the division already has a complete one', () => {
+      const withComplete: ReferenceData = {
+        goals: reference.goals,
+        challenges: [{ code: 'CC-A', title: 'Cooperar em grupo', age_group: 'cub_scouts', goal_codes: ['4C.2'] }, ...partialReference.challenges],
+      };
+      expect(checkChallengeConsistency(context(), withComplete).map((finding) => `${finding.target} ${finding.confidence}`)).toEqual(['CC-A high']);
+    });
+
+    it('treats a linked partial challenge as valid, with no finding', () => {
+      const findings = checkChallengeConsistency(
+        context({ challenges: [{ code: 'CC-P', title: 'Cooperar um pouco', age_group: 'cub_scouts' }] }),
+        partialReference
+      );
+      expect(findings).toEqual([]);
+    });
+
+    it('still suggests removing a linked challenge that is under half covered', () => {
+      const findings = checkChallengeConsistency(
+        context({ challenges: [{ code: 'CC-Q', title: 'Cooperar e comunicar mais', age_group: 'cub_scouts' }] }),
+        partialReference
+      );
+      expect(findings.some((finding) => finding.kind === 'remove' && finding.target === 'CC-Q')).toBe(true);
+    });
+
+    it('uses the objectives of the Clã for Dirigentes', () => {
+      const leaders: ReferenceData = {
+        goals: reference.goals,
+        challenges: [{ code: 'CC-L', title: 'Do Clã', age_group: 'rovers', goal_codes: ['5F.1'] }],
+      };
+      const findings = checkChallengeConsistency(
+        context({ age_groups: ['leaders'], goals: [{ code: '5F.1', title: 'Cuidar do corpo', age_group: 'leaders', behaviour: null }] }),
+        leaders
+      );
+      expect(findings.map((finding) => finding.target)).toEqual(['CC-L']);
+    });
+  });
+
   it('notes a level without a description and a description without a mitigation', () => {
     const findings = checkRiskFields(
       context({ physical_mitigation: null, psychological_risk_level: 'medium' }),

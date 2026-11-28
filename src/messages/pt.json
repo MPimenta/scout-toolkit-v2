@@ -158,7 +158,10 @@
     "byDimension": "Aceites / rejeitadas por tema",
     "importLabel": "Importar revisão (ficheiro JSON)",
     "importDone": "{count} atividades importadas, {skipped} ignoradas (já revistas, alteradas ou desconhecidas).",
-    "importError": "Não foi possível importar o ficheiro."
+    "importError": "Não foi possível importar o ficheiro.",
+    "refreshLabel": "Atualizar verificações automáticas",
+    "refreshDone": "{added} sugestões acrescentadas, {reopened} propostas reabertas.",
+    "refreshError": "Não foi possível atualizar as verificações."
   },
   "locale": {
     "label": "Idioma",
@@ -209,6 +212,8 @@
     "challenges": "Desafios",
     "challengesNote": "Formas opcionais de reconhecer progresso no Programa de Jovens.",
     "integrationMandatory": "Obrigatório para a integração: {divisions}",
+    "challengePartial": "Parcial: {covered} de {required} objetivos",
+    "challengeMissing": "Objetivos em falta",
     "fullText": "Texto completo",
     "source": "Fonte",
     "suggestEdit": "Sugerir alteração",

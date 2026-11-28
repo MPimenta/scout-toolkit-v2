@@ -1,3 +1,9 @@
+import {
+  challengeCoverage,
+  goalDivision,
+  linkedGoalsByDivision,
+  type ChallengeCoverage,
+} from '@/lib/challenges/coverage';
 import type {
   AgeGroup,
   DraftFinding,
@@ -40,59 +46,76 @@ export function checkObjectiveAgeFit(context: ReviewContext, reference: Referenc
 }
 
 /**
- * The challenges the matrix links to this activity's objectives. Per division: strict coverage means every
- * objective the challenge needs is linked; a stored challenge is questioned when it covers less than half.
+ * Challenges against the objectives the activity has for the challenge's division (see `challengeCoverage`).
+ * A complete or a partial coverage both count as a valid link; the activity fulfils the first and contributes to the second.
+ *
+ * - Linked and under half covered: suggest removing it.
+ * - Not linked and complete: suggest adding it (high confidence).
+ * - Not linked and partial: suggest adding it (medium confidence) only when the division has no complete challenge, and
+ *   only the best partial coverage. This is the relaxed rule the reference sheet uses, so the two agree.
+ * - Linked and partial: valid, no finding (the activity page shows it as partial).
  */
-export function challengeCoverage(
-  challenge: ReferenceChallenge,
-  goalCodesByDivision: Map<AgeGroup, Set<string>>
-): number {
-  if (challenge.goal_codes.length === 0) return 0;
-  const linked = goalCodesByDivision.get(challenge.age_group) ?? new Set<string>();
-  const covered = challenge.goal_codes.filter((code) => linked.has(code)).length;
-  return covered / challenge.goal_codes.length;
-}
-
 export function checkChallengeConsistency(context: ReviewContext, reference: ReferenceData): DraftFinding[] {
-  const goalCodesByDivision = new Map<AgeGroup, Set<string>>();
-  for (const link of context.goals) {
-    const division = effectiveAgeGroup(link.age_group);
-    const set = goalCodesByDivision.get(division) ?? new Set<string>();
-    set.add(link.code);
-    goalCodesByDivision.set(division, set);
-  }
+  const linkedByDivision = linkedGoalsByDivision(context.goals);
   const stored = new Set(context.challenges.map((challenge) => challenge.code));
   const findings: DraftFinding[] = [];
 
+  const byDivision = new Map<AgeGroup, { challenge: ReferenceChallenge; coverage: ChallengeCoverage }[]>();
   for (const challenge of reference.challenges) {
-    if (!goalCodesByDivision.has(challenge.age_group)) continue;
-    const coverage = challengeCoverage(challenge, goalCodesByDivision);
-    if (stored.has(challenge.code) && coverage < 0.5) {
-      findings.push({
-        dimension: 'challenges',
-        kind: 'remove',
-        source: 'rule',
-        target: challenge.code,
-        age_group: challenge.age_group,
-        current_value: `${challenge.code} ${challenge.title}`,
-        suggested_value: null,
-        rationale: `O desafio ${challenge.code} exige os objetivos ${challenge.goal_codes.join(', ')} e a atividade só cobre ${Math.round(coverage * 100)}% deles.`,
-        confidence: 'high',
-        severity: 'low',
-      });
-    } else if (!stored.has(challenge.code) && coverage === 1) {
-      findings.push({
-        dimension: 'challenges',
-        kind: 'add',
-        source: 'rule',
-        target: challenge.code,
-        age_group: challenge.age_group,
-        current_value: null,
-        suggested_value: `${challenge.code} ${challenge.title}`,
-        rationale: `A atividade tem todos os objetivos que o desafio ${challenge.code} exige (${challenge.goal_codes.join(', ')}).`,
-        confidence: 'high',
-        severity: 'low',
-      });
+    const linked = linkedByDivision.get(goalDivision(challenge.age_group));
+    if (!linked) continue;
+    const entries = byDivision.get(challenge.age_group) ?? [];
+    entries.push({ challenge, coverage: challengeCoverage(challenge.goal_codes, linked) });
+    byDivision.set(challenge.age_group, entries);
+  }
+
+  for (const entries of byDivision.values()) {
+    const hasComplete = entries.some((entry) => entry.coverage.band === 'complete');
+    const partials = entries.filter((entry) => entry.coverage.band === 'partial');
+    const bestRatio = Math.max(0, ...partials.map((entry) => entry.coverage.covered / entry.coverage.required));
+
+    for (const { challenge, coverage } of entries) {
+      const isStored = stored.has(challenge.code);
+      if (isStored && coverage.band === 'low') {
+        findings.push({
+          dimension: 'challenges',
+          kind: 'remove',
+          source: 'rule',
+          target: challenge.code,
+          age_group: challenge.age_group,
+          current_value: `${challenge.code} ${challenge.title}`,
+          suggested_value: null,
+          rationale: `O desafio ${challenge.code} exige os objetivos ${challenge.goal_codes.join(', ')} e a atividade só cobre ${coverage.covered} de ${coverage.required}.`,
+          confidence: 'high',
+          severity: 'low',
+        });
+      } else if (!isStored && coverage.band === 'complete') {
+        findings.push({
+          dimension: 'challenges',
+          kind: 'add',
+          source: 'rule',
+          target: challenge.code,
+          age_group: challenge.age_group,
+          current_value: null,
+          suggested_value: `${challenge.code} ${challenge.title}`,
+          rationale: `A atividade cumpre o desafio ${challenge.code}: tem todos os objetivos que ele exige (${challenge.goal_codes.join(', ')}).`,
+          confidence: 'high',
+          severity: 'low',
+        });
+      } else if (!isStored && coverage.band === 'partial' && !hasComplete && coverage.covered / coverage.required === bestRatio) {
+        findings.push({
+          dimension: 'challenges',
+          kind: 'add',
+          source: 'rule',
+          target: challenge.code,
+          age_group: challenge.age_group,
+          current_value: null,
+          suggested_value: `${challenge.code} ${challenge.title}`,
+          rationale: `A atividade contribui para o desafio ${challenge.code}: cobre ${coverage.covered} de ${coverage.required} objetivos e falta ${coverage.missing.join(', ')}.`,
+          confidence: 'medium',
+          severity: 'low',
+        });
+      }
     }
   }
   return findings;

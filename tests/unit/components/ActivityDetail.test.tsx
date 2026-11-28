@@ -274,6 +274,37 @@ describe('ActivityDetail', () => {
     expect(screen.getByText(/tenda ou abrigo/)).toBeInTheDocument();
   });
 
+  it('labels a partially covered desafio with the counts and lists the missing objectives', () => {
+    const challenge = {
+      id: 'c3',
+      code: 'CC-P',
+      title: 'Coopera com o grupo',
+      short_title: null,
+      integration_age_groups: [],
+      age_group: 'scouts',
+      type_code: 'CC',
+      type_name: 'Compromisso Comunitário',
+    };
+    mockUseActivity.mockReturnValue({
+      activity: {
+        ...mockActivity,
+        challenges: [
+          { ...challenge, coverage: { required: 3, covered: 2, band: 'partial', missing: [{ code: '4E.3.1', title: 'Objetivo C' }] } },
+          { ...challenge, id: 'c4', code: 'CC-Q', title: 'Outro desafio', coverage: { required: 2, covered: 2, band: 'complete', missing: [] } },
+        ],
+      },
+      loading: false,
+      error: null,
+    });
+
+    render(<ActivityDetail activityId="test-id" />);
+
+    expect(screen.getAllByTestId('coverage-partial')).toHaveLength(1);
+    expect(screen.getByText('Parcial: 2 de 3 objetivos')).toBeInTheDocument();
+    expect(screen.getByText('Objetivos em falta')).toBeInTheDocument();
+    expect(screen.getByText('4E.3.1 Objetivo C')).toBeInTheDocument();
+  });
+
   it('shows no integration highlight and no full-text toggle when there is nothing to add', () => {
     mockUseActivity.mockReturnValue({ activity: mockActivity, loading: false, error: null });
     render(<ActivityDetail activityId="test-id" />);

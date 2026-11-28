@@ -158,7 +158,10 @@
     "byDimension": "Accepted / rejected by topic",
     "importLabel": "Import a review (JSON file)",
     "importDone": "{count} activities imported, {skipped} skipped (already reviewed, changed or unknown).",
-    "importError": "The file could not be imported."
+    "importError": "The file could not be imported.",
+    "refreshLabel": "Refresh automatic checks",
+    "refreshDone": "{added} suggestions added, {reopened} proposals reopened.",
+    "refreshError": "The checks could not be refreshed."
   },
   "locale": {
     "label": "Language",
@@ -209,6 +212,8 @@
     "challenges": "Challenges",
     "challengesNote": "Optional ways to recognise progress in the Youth Programme.",
     "integrationMandatory": "Mandatory for joining: {divisions}",
+    "challengePartial": "Partial: {covered} of {required} objectives",
+    "challengeMissing": "Missing objectives",
     "fullText": "Full text",
     "source": "Source",
     "suggestEdit": "Suggest an edit",

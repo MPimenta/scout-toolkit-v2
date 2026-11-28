@@ -274,6 +274,13 @@ export interface ChallengeItem {
   integration_age_groups?: string[];
   age_group: string;
   type_name: string;
+  /** How much of the challenge the activity's objectives cover; only a partial coverage is labelled. */
+  coverage?: {
+    required: number;
+    covered: number;
+    band: 'complete' | 'partial' | 'low';
+    missing: { code: string; title: string }[];
+  } | null;
 }
 
 export function ChallengeList({ challenges }: { challenges: ChallengeItem[] }) {
@@ -303,6 +310,28 @@ export function ChallengeList({ challenges }: { challenges: ChallengeItem[] }) {
                           })}
                         </Badge>
                       </p>
+                    )}
+                    {challenge.coverage?.band === 'partial' && (
+                      <div className="mt-1" data-testid="coverage-partial">
+                        <Badge variant="secondary">
+                          {t('activityDetail.challengePartial', {
+                            covered: challenge.coverage.covered,
+                            required: challenge.coverage.required,
+                          })}
+                        </Badge>
+                        {challenge.coverage.missing.length > 0 && (
+                          <details className="mt-1 text-sm text-muted-foreground">
+                            <summary className="cursor-pointer">{t('activityDetail.challengeMissing')}</summary>
+                            <ul className="mt-1 list-disc pl-5">
+                              {challenge.coverage.missing.map((goal) => (
+                                <li key={goal.code}>
+                                  {goal.code} {goal.title}
+                                </li>
+                              ))}
+                            </ul>
+                          </details>
+                        )}
+                      </div>
                     )}
                     {challenge.short_title && challenge.short_title !== challenge.title && (
                       <details className="mt-1 text-sm text-muted-foreground">
