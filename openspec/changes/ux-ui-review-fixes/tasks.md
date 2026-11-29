@@ -27,8 +27,8 @@
 
 - [ ] 5.1 Check why "Criar evento no eAEP" is disabled for an empty program and add an explanation message — verify the message appears when disabled and the control works when enabled
 - [ ] 5.2 Use one loading pattern with a text label on the program page and edit page, and remove the duplicated title on the edit page — verify screenshots
-- [ ] 5.3 Make the dashboard "Atividades pendentes" count a link to the pending filter — verify it opens the filtered list
-- [ ] 5.4 Add search, status filter and pagination to `/admin/atividades` and show status as a badge — verify an integration test with 100+ seeded activities and Playwright as admin on desktop and phone
+- [x] 5.3 Make the dashboard "Atividades pendentes" count a link to the pending filter — verify it opens the filtered list
+- [x] 5.4 Add search, status filter and pagination to `/admin/atividades` and show status as a badge — verify an integration test with 100+ seeded activities and Playwright as admin on desktop and phone
 
 ## 6. Guard rail and follow-ups
 

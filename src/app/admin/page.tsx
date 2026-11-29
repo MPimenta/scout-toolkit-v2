@@ -65,9 +65,9 @@ export default function AdminPage() {
       {error ? <p className="text-destructive mb-6">{error}</p> : null}
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mb-8">
-        <StatCard title={t('admin.activities')} value={stats.activities} />
-        <StatCard title={t('admin.pending')} value={stats.pending_activities} />
-        <StatCard title={t('admin.users')} value={stats.users} />
+        <StatCard title={t('admin.activities')} value={stats.activities} href="/admin/atividades" />
+        <StatCard title={t('admin.pending')} value={stats.pending_activities} href="/admin/atividades?status=pending" />
+        <StatCard title={t('admin.users')} value={stats.users} href="/admin/utilizadores" />
         {showPublicPrograms && <StatCard title={t('nav.publicPrograms')} value={stats.public_programs} />}
         {showSuggestions && <StatCard title={t('admin.suggestions')} value={stats.pending_suggestions} />}
         {showReports && <StatCard title={t('admin.openReports')} value={stats.pending_reports} />}
@@ -129,9 +129,9 @@ function NavGroup({ title, children }: { title: string; children: React.ReactNod
   );
 }
 
-function StatCard({ title, value }: { title: string; value: number }) {
-  return (
-    <Card>
+function StatCard({ title, value, href }: { title: string; value: number; href?: string }) {
+  const card = (
+    <Card className={href ? 'transition-colors group-hover:border-primary' : undefined}>
       <CardHeader>
         <CardTitle className="text-base">{title}</CardTitle>
       </CardHeader>
@@ -139,5 +139,11 @@ function StatCard({ title, value }: { title: string; value: number }) {
         <p className="text-3xl font-bold">{value}</p>
       </CardContent>
     </Card>
+  );
+  if (!href) return card;
+  return (
+    <Link href={href} className="group block rounded-md outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50">
+      {card}
+    </Link>
   );
 }

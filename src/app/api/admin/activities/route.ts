@@ -1,20 +1,43 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { desc } from 'drizzle-orm';
+import { and, desc, eq, ilike, or, sql } from 'drizzle-orm';
 import { db } from '@/lib/db/server';
 import { activities } from '../../../../../drizzle/schema';
 import { requireAdminApi } from '@/lib/auth/utils';
 import { apiErrors, withApiErrorHandler } from '@/lib/errors';
+import { ADMIN_ACTIVITIES_PAGE_SIZE, likePattern, parseAdminActivityStatus } from '@/lib/activities/admin-list';
 import { createActivity, parseActivityWrite, verifyActivityExtras, verifyActivityGoals, verifyFormatAndFocus } from '@/lib/activities/write';
 
+/** Admin list: search by name or code, a status filter and pages. `pending=true` stays as a shortcut for status=pending. */
 export const GET = withApiErrorHandler(async (request: NextRequest) => {
   const gate = await requireAdminApi();
   if (gate.error) return gate.error;
 
-  const pending = new URL(request.url).searchParams.get('pending') === 'true';
-  const rows = await db.select().from(activities).orderBy(desc(activities.created_at));
-  return NextResponse.json({
-    activities: pending ? rows.filter((row) => !row.is_approved) : rows,
-  });
+  const params = new URL(request.url).searchParams;
+  const status = params.get('pending') === 'true' ? 'pending' : parseAdminActivityStatus(params.get('status'));
+  const term = (params.get('q') ?? '').trim().slice(0, 100);
+  const limit = Math.max(1, Math.min(100, Number.parseInt(params.get('limit') ?? '', 10) || ADMIN_ACTIVITIES_PAGE_SIZE));
+  const offset = Math.max(0, Number.parseInt(params.get('offset') ?? '', 10) || 0);
+
+  const conditions = [];
+  if (status === 'pending') conditions.push(eq(activities.is_approved, false));
+  if (status === 'published') conditions.push(eq(activities.is_approved, true));
+  if (term) {
+    const like = likePattern(term);
+    conditions.push(or(ilike(activities.name, like), ilike(activities.external_id, like))!);
+  }
+  const where = conditions.length > 0 ? and(...conditions) : undefined;
+
+  const [rows, [count]] = await Promise.all([
+    db
+      .select({ id: activities.id, name: activities.name, is_approved: activities.is_approved, external_id: activities.external_id })
+      .from(activities)
+      .where(where)
+      .orderBy(desc(activities.created_at), activities.name)
+      .limit(limit)
+      .offset(offset),
+    db.select({ total: sql<number>`count(*)::int` }).from(activities).where(where),
+  ]);
+  return NextResponse.json({ activities: rows, total: count?.total ?? 0, limit, offset });
 });
 
 export const POST = withApiErrorHandler(async (request: NextRequest) => {
