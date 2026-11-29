@@ -489,6 +489,12 @@ WHERE to_tsvector('portuguese', name || ' ' || description) @@ plainto_tsquery('
 ORDER BY rank DESC, name;
 ```
 
+## Challenge Coverage
+
+How much of a challenge an activity covers is **derived, never stored**. `src/lib/challenges/coverage.ts` compares the objectives a challenge requires (`challenge_goals`) with the objectives the activity has for the challenge's division (Dirigentes use the Clã objectives) and returns a band: **complete** (nothing missing), **partial** (at least half covered, so the activity contributes) or **low** (fewer than half, which does not count). `src/lib/challenges/load-coverage.ts` loads it for the activity page, which labels a partial match ("Parcial: 2 de 3 objetivos") and lists the missing objectives.
+
+The automatic review checks (`src/lib/review/rules.ts`) use the same bands: add a complete challenge (high confidence); where a division has no complete challenge, add the best partial ones (medium confidence, "contribui"); never flag a linked partial; remove a linked low. This matches the relaxed rule of the reference sheet (column T of `atividades_v2`). `POST /api/admin/review/refresh` (`src/lib/review/refresh.ts`) adds these challenge findings to proposals that already exist: append-only, idempotent, no model call. Spec: `openspec/specs/challenge-coverage`.
+
 ## File Storage Strategy
 
 ### Image Upload Flow

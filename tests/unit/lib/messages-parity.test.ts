@@ -28,7 +28,6 @@ const SAME_AS_PORTUGUESE_ALLOWED = new Set([
   'topBar.eaep',
   'topBar.association',
   'nav.menu',
-  'footer.github',
   'filters.durationUpTo',
   'filters.durationFrom',
   'filters.durationRange',

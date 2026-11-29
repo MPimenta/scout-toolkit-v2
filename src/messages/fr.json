@@ -311,8 +311,7 @@
   "footer": {
     "copyright": "© {year} Kit d’activités. Conçu pour les Escoteiros de Portugal.",
     "privacy": "Confidentialité",
-    "terms": "Conditions",
-    "github": "GitHub"
+    "terms": "Conditions"
   },
   "home": {
     "lead": "Parcourez des centaines d’activités, construisez des programmes personnalisés et aidez vos scouts à grandir grâce à des expériences enrichissantes.",
@@ -417,8 +416,7 @@
     "techBody": "Conçue avec des technologies modernes comme Next.js, TypeScript et PostgreSQL pour la performance, la sécurité et la facilité d’utilisation.",
     "dev": "Développement",
     "devLead": "Ce projet est développé de manière ouverte et collaborative",
-    "devBody": "Le Kit d’activités est un projet open source pour la communauté des Escoteiros de Portugal. Les contributions et les suggestions sont les bienvenues\u00a0!",
-    "github": "Voir sur GitHub →"
+    "devBody": "Le Kit d’activités est un projet open source pour la communauté des Escoteiros de Portugal. Les contributions et les suggestions sont les bienvenues\u00a0!"
   },
   "enums": {
     "groupSize": {

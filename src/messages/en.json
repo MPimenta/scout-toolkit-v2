@@ -317,8 +317,7 @@
   "footer": {
     "copyright": "© {year} Activity Kit. Built for Escoteiros de Portugal.",
     "privacy": "Privacy",
-    "terms": "Terms",
-    "github": "GitHub"
+    "terms": "Terms"
   },
   "home": {
     "lead": "Browse hundreds of activities, build personalised programmes, and help your scouts grow through meaningful experiences.",
@@ -423,8 +422,7 @@
     "techBody": "Built with modern technologies such as Next.js, TypeScript, and PostgreSQL for performance, security, and ease of use.",
     "dev": "Development",
     "devLead": "This project is developed in the open, collaboratively",
-    "devBody": "The Activity Kit is an open-source project for the Escoteiros de Portugal community. Contributions and suggestions are welcome!",
-    "github": "View on GitHub →"
+    "devBody": "The Activity Kit is an open-source project for the Escoteiros de Portugal community. Contributions and suggestions are welcome!"
   },
   "enums": {
     "groupSize": {

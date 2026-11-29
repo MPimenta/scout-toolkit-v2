@@ -12,7 +12,7 @@
 
 - [x] 3.1 Return `coverage` (required, covered, missing with code and title) for each linked challenge from the activity detail route — verify an integration test for complete and partial, in the existing response shape
 - [x] 3.2 Show the partial label and the missing objectives in `ChallengeList`, with `pt.json`, `en.json` and `fr.json` strings — verify a component test for partial and complete, and the messages parity test
-- [ ] 3.3 Check the layout at 360 px and 768 px with a long list of missing objectives — verify with Playwright screenshots
+- [x] 3.3 Check the layout at 360 px and 768 px with a long list of missing objectives — verify with Playwright screenshots
 
 ## 4. Existing proposals
 
@@ -21,6 +21,6 @@
 
 ## 5. Close
 
-- [ ] 5.1 Run typecheck, lint, the unit and integration suites and the review e2e — verify all pass
+- [x] 5.1 Run typecheck, lint, the unit and integration suites and the review e2e — verify all pass
 - [ ] 5.2 After deploy, run the refresh on Preview once and check one reviewed activity — verify the suggestion appears and earlier decisions are unchanged
-- [ ] 5.3 Sync the spec (`/opsx:sync`), note the change and the app/sheet rule match in `docs/architecture.md`, and run `openspec validate challenge-partial-match --strict` — verify it passes
+- [x] 5.3 Sync the spec (`/opsx:sync`), note the change and the app/sheet rule match in `docs/architecture.md`, and run `openspec validate challenge-partial-match --strict` — verify it passes

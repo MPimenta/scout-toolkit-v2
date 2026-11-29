@@ -27,14 +27,6 @@ export function Footer() {
           >
             {t('footer.terms')}
           </Link>
-          <Link
-            href="https://github.com/MPimenta/scout-toolkit-v2"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-sm font-bold text-primary-foreground underline-offset-4 hover:text-teal-light hover:underline"
-          >
-            {t('footer.github')}
-          </Link>
         </div>
       </div>
     </footer>

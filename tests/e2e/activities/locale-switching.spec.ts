@@ -44,7 +44,7 @@ test.describe('Language menu', () => {
     ).toBeVisible();
     await expect(
       page.getByText(
-        'Browse hundreds of activities for every age and educational goal.'
+        'Browse hundreds of activities for every age and educational objective.'
       )
     ).toBeVisible();
     await expect(page.locator('html')).toHaveAttribute('lang', 'en');

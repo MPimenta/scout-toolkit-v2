@@ -79,16 +79,6 @@ export default function AboutPage() {
         </CardHeader>
         <CardContent>
           <p>{t('about.devBody')}</p>
-          <div className="mt-4">
-            <a
-              href="https://github.com/MPimenta/scout-toolkit-v2"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-primary hover:underline"
-            >
-              {t('about.github')}
-            </a>
-          </div>
         </CardContent>
       </Card>
     </div>

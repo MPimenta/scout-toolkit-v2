@@ -317,8 +317,7 @@
   "footer": {
     "copyright": "© {year} Kit de Atividades. Desenvolvido para os Escoteiros de Portugal.",
     "privacy": "Privacidade",
-    "terms": "Termos",
-    "github": "GitHub"
+    "terms": "Termos"
   },
   "home": {
     "lead": "Navega por centenas de atividades, cria programas personalizados e ajuda os teus escoteiros a crescer com experiências significativas.",
@@ -423,8 +422,7 @@
     "techBody": "Desenvolvido com tecnologias modernas como Next.js, TypeScript e PostgreSQL, garantindo performance, segurança e facilidade de uso.",
     "dev": "Desenvolvimento",
     "devLead": "Este projeto é desenvolvido de forma aberta e colaborativa",
-    "devBody": "O Kit de Atividades é um projeto open-source desenvolvido para a comunidade dos Escoteiros de Portugal. Contribuições e sugestões são bem-vindas!",
-    "github": "Ver no GitHub →"
+    "devBody": "O Kit de Atividades é um projeto open-source desenvolvido para a comunidade dos Escoteiros de Portugal. Contribuições e sugestões são bem-vindas!"
   },
   "enums": {
     "groupSize": {
