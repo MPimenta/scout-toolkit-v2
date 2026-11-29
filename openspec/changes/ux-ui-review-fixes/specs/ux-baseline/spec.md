@@ -67,7 +67,7 @@ Objective codes, division indicators and status markers SHALL carry a text or ic
 
 ### Requirement: Forms are labelled, validated and translated
 
-Form fields SHALL have visible labels, mark required fields, use the shared input components, and take their labels from `pt.json` and `en.json`. Enumerated values SHALL be chosen from a select or choice group showing the translated label, never typed as free text. Multi-step forms SHALL validate the current step before moving on, SHALL show an error summary naming each invalid field, and SHALL move focus to the first invalid field, switching step if needed. Long text fields SHALL be multi-line.
+Form fields SHALL have visible labels, mark required fields, use the shared input components, and take their labels from `pt.json`, `en.json` and `fr.json`. Enumerated values SHALL be chosen from a select or choice group showing the translated label, never typed as free text. Multi-step forms SHALL validate the current step before moving on, SHALL show an error summary naming each invalid field, and SHALL move focus to the first invalid field, switching step if needed. Long text fields SHALL be multi-line.
 
 #### Scenario: Effort level is a choice
 

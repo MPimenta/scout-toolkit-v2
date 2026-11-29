@@ -78,6 +78,20 @@ for (const width of [360, 768]) {
       }
     });
 
+    test('admin home, activities and the review queue fit', async ({ page, context }) => {
+      const login = await signInE2E(page.request, { name: 'Admin Layout', role: 'admin' });
+      test.skip(login.status() === 404, 'E2E session helper is disabled (production)');
+      await context.addCookies([{ name: 'kit-locale', value: LOCALE, domain: 'localhost', path: '/' }]);
+      try {
+        for (const path of ['/admin', '/admin/atividades', '/admin/revisoes']) {
+          await page.goto(path);
+          await expectFits(page, `${path} at ${width}px`);
+        }
+      } finally {
+        await signOutE2E(page.request);
+      }
+    });
+
     test('language menu, mobile menu and the programme dialogs fit', async ({ page, context }) => {
       const login = await signInE2E(page.request, { name: 'Chefe Layout' });
       test.skip(login.status() === 404, 'E2E session helper is disabled (production)');

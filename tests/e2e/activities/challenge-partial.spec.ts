@@ -24,7 +24,7 @@ for (const width of [360, 768]) {
 
     test('shows the partial label and lists the missing objectives without overflowing', async ({ page }) => {
       const sql = postgres(E2E_DATABASE_URL, { max: 1 });
-      const suffix = `${Date.now()}${width}`;
+      const suffix = crypto.randomUUID().replace(/-/g, '').slice(0, 8);
       let activityId = '';
       let challengeId = '';
       let areaId = '';
@@ -37,7 +37,7 @@ for (const width of [360, 768]) {
         for (let i = 1; i <= 5; i += 1) {
           const [goal] = await sql<{ id: string }[]>`
             insert into educational_goals (area_id, title, code)
-            values (${areaId}, ${i <= 3 ? `Objetivo coberto ${i}` : `${LONG_TITLE} (${i})`}, ${`9Z.${i}.${suffix.slice(-4)}`}) returning id`;
+            values (${areaId}, ${i <= 3 ? `Objetivo coberto ${i}` : `${LONG_TITLE} (${i})`}, ${`9Z.${i}.${suffix.slice(0, 4)}`}) returning id`;
           goalIds.push(goal!.id);
         }
         const [type] = await sql<{ id: string }[]>`
@@ -52,7 +52,7 @@ for (const width of [360, 768]) {
         }
         const [activity] = await sql<{ id: string }[]>`
           insert into activities (name, description, materials, instructions, approximate_duration_minutes, effort_level)
-          values ('Atividade parcial E2E', 'Descrição', 'Nada', 'Preparação. Desenvolvimento. Fecho e debriefing.', 20, 'medium') returning id`;
+          values ('Atividade parcial E2E', 'Descrição', 'Nada', 'Montar o jogo, jogar e conversar no fim.', 20, 'medium') returning id`;
         activityId = activity!.id;
         await sql`insert into activity_age_groups (activity_id, age_group) values (${activityId}, 'scouts')`;
         for (const goalId of goalIds.slice(0, 3)) {

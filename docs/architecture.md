@@ -495,6 +495,10 @@ How much of a challenge an activity covers is **derived, never stored**. `src/li
 
 The automatic review checks (`src/lib/review/rules.ts`) use the same bands: add a complete challenge (high confidence); where a division has no complete challenge, add the best partial ones (medium confidence, "contribui"); never flag a linked partial; remove a linked low. This matches the relaxed rule of the reference sheet (column T of `atividades_v2`). `POST /api/admin/review/refresh` (`src/lib/review/refresh.ts`) adds these challenge findings to proposals that already exist: append-only, idempotent, no model call. Spec: `openspec/specs/challenge-coverage`.
 
+## Activity Review
+
+An AI reviewer proposes corrections to the objectives, challenges and risk assessment of existing activities; it never edits the catalogue. An admin starts a batch from `/admin/revisoes` (flag `activity-review`; `src/lib/review/run.ts`): the next 50 unreviewed approved activities, three at a time. For each one, code checks (`rules.ts`, source "rule") run first, then one structured model call (`reviewer.ts`, rubric and safeguarding text in `knowledge/`, activity text quoted as data and built from an allow-list with no user data). Results are stored as runs, proposals and findings (`activity_review_*` tables). An admin accepts or rejects each finding; accepting applies the change in the same transaction through the normal validation (`apply.ts`) and is refused when the activity changed after the review. Earlier decisions and their reasons are fed back into the next batch (`lessons.ts`). A review made outside the app can be imported (`import.ts`), and challenge findings can be refreshed on existing proposals (`refresh.ts`). Access: admins, narrowed by `REVIEWER_EMAILS`. Specs: `openspec/specs/activity-review-agent`, `activity-review-proposals`.
+
 ## File Storage Strategy
 
 ### Image Upload Flow

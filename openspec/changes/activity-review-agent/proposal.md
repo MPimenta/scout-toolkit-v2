@@ -1,3 +1,5 @@
+> **As built (2026-11-29).** The reviewer runs inside the app, not as a command-line agent: an admin starts a batch of fifty from `/admin/revisoes`, the server calls the model (`ANTHROPIC_API_KEY`, optional `REVIEW_MODEL`), and `REVIEWER_EMAILS` limits who may decide. There is no service token, no `agents/` folder, no cost cap in euros and no calibration or audit stage; a review made elsewhere can be imported as a file instead. The specs in this change describe what was built; the sections below keep the original plan for the record.
+
 ## Why
 
 The catalogue has about 1,080 activities, each linked to educational objectives and challenges and described with physical and psychological risk, risk level and mitigation. Those links and texts were produced over time from several sources and by several hands, and nobody has checked them end to end. We want an expert reviewer that reads every activity and says where the objectives, challenges or risk assessment look wrong, so a person can approve or reject each suggestion.

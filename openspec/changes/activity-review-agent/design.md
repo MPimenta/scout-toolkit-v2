@@ -1,3 +1,5 @@
+> **As built (2026-11-29).** The reviewer runs inside the app, not as a command-line agent: an admin starts a batch of fifty from `/admin/revisoes`, the server calls the model (`ANTHROPIC_API_KEY`, optional `REVIEW_MODEL`), and `REVIEWER_EMAILS` limits who may decide. There is no service token, no `agents/` folder, no cost cap in euros and no calibration or audit stage; a review made elsewhere can be imported as a file instead. The specs in this change describe what was built; the sections below keep the original plan for the record.
+
 ## Context
 
 - About 1,080 activities live in PostgreSQL (private endpoint on Azure for Preview and Production). Each activity links to educational objectives (`activity_educational_goals`), challenges (`activity_challenges`) and has physical and psychological risk level, description and mitigation (`activities`). Valid objectives per age group come from `educational_goal_age_groups`; the objectives a challenge needs come from `challenge_goals`.

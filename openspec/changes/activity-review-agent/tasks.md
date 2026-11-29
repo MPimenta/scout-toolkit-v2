@@ -25,7 +25,7 @@
 - [x] 4.2 Accept applies the change in the same transaction as the decision and refuses invalid results; reject takes an optional reason; verify with integration and e2e tests
 - [x] 4.3 Staleness: a proposal for an activity edited after the review cannot be accepted; verify with an integration test
 - [x] 4.4 Strings in `pt.json`, `en.json` and `fr.json`; verify the parity test
-- [ ] 4.5 Add `/admin/revisoes` to the language walk and the layout check at 360 px and 768 px
+- [x] 4.5 Add `/admin/revisoes` to the language walk and the layout check at 360 px and 768 px
 
 ## 5. First run
 
@@ -36,5 +36,5 @@
 ## 6. Finish
 
 - [x] 6.1 `npm run typecheck`, `npm run lint`
-- [ ] 6.2 `npm run test:run` and `npm run test:e2e` pass after the last change
-- [ ] 6.3 Sync the new specs, update `docs/architecture.md`, and run `openspec validate activity-review-agent --strict`
+- [x] 6.2 `npm run test:run` and `npm run test:e2e` pass after the last change
+- [x] 6.3 Sync the new specs, update `docs/architecture.md`, and run `openspec validate activity-review-agent --strict`

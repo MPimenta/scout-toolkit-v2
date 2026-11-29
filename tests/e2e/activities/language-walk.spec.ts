@@ -22,7 +22,8 @@ const catalogues = { pt: flatten(pt), en: flatten(en), fr: flatten(fr) } as cons
  * Portuguese chrome text that may legitimately show in another language: names, and text the
  * product keeps in Portuguese on purpose (catalogue headings quoted inside help text).
  */
-const PORTUGUESE_ALLOWED = new Set(['topBar.association', 'productName']);
+// 'about.dev' is also the heading of a step in every activity's instructions (catalogue content, kept in Portuguese).
+const PORTUGUESE_ALLOWED = new Set(['topBar.association', 'productName', 'about.dev']);
 
 /**
  * Portuguese interface strings (whole values, long enough not to clash with catalogue text) that

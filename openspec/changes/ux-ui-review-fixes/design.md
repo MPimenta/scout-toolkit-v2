@@ -1,3 +1,5 @@
+> **Revised 2026-11-29.** Written on 2026-11-07. Since then: the interface also exists in French (every new string goes to three files); the admin home groups its navigation; the catalogue holds about 1,080 activities, which makes the admin list (finding 11) the most valuable fix; the activity images are being replaced, so finding 7 matters less; the GitHub links are gone (finding 12). The pixel measurements in the table are from November and are measured again before each fix.
+
 ## Context
 
 The app has a feature-flag system (`src/lib/features.ts`). With `FEATURES` unset (the MVP), these are off: `english-locale`, `public-programs`, `activity-proposals`, `edit-suggestions`, `review-discussion`, `activities-table-view`, `admin-taxonomies`, `api-docs`, `issue-reports`, `usage-tracking`. The first review pass ran with `FEATURES=all` and so included screens users cannot reach. This revision re-ran everything on a server with `FEATURES` empty (port 3201, e2e database) and classifies each finding as **MVP** (fix now) or **Deferred** (belongs to a hidden feature).
@@ -37,7 +39,7 @@ Not covered: a populated program schedule (the entries API rejected my test payl
 | 9 | M | Home | Card "Colaboração" (share programs) describes the hidden `public-programs` feature; "Recursos" promises materials; the four cards look interactive but are not links | Make cards links; align copy with visible features (needs maintainer approval) |
 | 10 | M | Program page | "Criar evento no eAEP" is greyed out with no reason; loading is a bare spinner here but "Carregando programa..." on the edit page; edit page repeats "Editar Programa" as page and card title | Explain disabled state; one loading pattern; single title |
 | 11 | M | Admin | Dashboard has only three counts and two bare links; counts are not links; activities list is 39 unfiltered rows with no search, status filter or pagination; status is grey text | Count links, list search/filter/pagination, status badge |
-| 12 | L | Footer/About | "GitHub" and "Ver no GitHub" are hard-coded to one repository | Configurable or removed |
+| 12 | L | Footer/About | "GitHub" and "Ver no GitHub" were hard-coded to one repository | Removed (done 2026-11-29) |
 | 13 | L | Type scale | 11 px (detail) and 12 px used for meaningful text | Minimum 12 px secondary, 14–16 px form text |
 
 ### Deferred (hidden in the MVP)
@@ -64,10 +66,10 @@ A `touch` size on `Button` and equivalent padding for links and pills, applied b
 A visually hidden link that shows on focus, using existing tokens and the 3 px focus style. The top bar goes inside the header landmark; the footer is `contentinfo`. No visual change.
 
 ### Editor form
-One component, controlled step state, per-step validation using the existing Zod write schema, `Select`/`Textarea` and the enum label helpers already used by the checkbox groups. Strings go to `pt.json`/`en.json`. Step buttons keep `aria-current="step"` and gain Anterior/Seguinte.
+One component, controlled step state, per-step validation using the existing Zod write schema, `Select`/`Textarea` and the enum label helpers already used by the checkbox groups. Strings go to `pt.json`, `en.json` and `fr.json`. Step buttons keep `aria-current="step"` and gain Anterior/Seguinte.
 
 ### Admin without a new navigation yet
-Link the pending count to a filtered list and give the list search, status filter and pagination through query parameters. A shared `AdminNav` waits until more admin sections are switched on.
+Link the pending count to a filtered list and give the list search, status filter and pagination through query parameters. The admin home already groups its links by Catalogue, Community, Statistics and Users, so a separate `AdminNav` is still not needed: a back link on each admin page is enough.
 
 ### Home cards
 Make them links to existing destinations. Which cards stay, and their text, is a content decision for the maintainer.
@@ -87,6 +89,6 @@ Ship as separate PRs: (1) skip link, landmarks, headings; (2) touch targets; (3)
 ## Open Questions
 
 - Home cards: reword "Colaboração" and "Recursos", or hide them until the features exist?
-- Keep the GitHub links at all? If yes, from config.
+- GitHub links: removed, no longer an open question.
 - Is 44 px acceptable for admin tables on desktop, or keep admin compact?
 - Why is "Criar evento no eAEP" disabled for an empty program: intended, or a missing Orgo configuration? (Needs a code check before writing the explanation.)
