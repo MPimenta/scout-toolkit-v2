@@ -76,6 +76,15 @@ describe('POST /api/uploads/activity-image', () => {
     expect(uploadData).not.toHaveBeenCalled();
   });
 
+  it('rejects an SVG that carries a script, whatever its name or type', async () => {
+    const svg = Array.from(new TextEncoder().encode('<svg xmlns="http://www.w3.org/2000/svg"><script>alert(1)</script></svg>'));
+    for (const name of ['logo.svg', 'logo.png', 'logo.webp']) {
+      const response = await POST(uploadRequest([{ bytes: svg, name }]));
+      expect(response.status, name).toBe(400);
+    }
+    expect(uploadData).not.toHaveBeenCalled();
+  });
+
   it('rejects images over 5 MB', async () => {
     const big = [...PNG, ...new Array(5 * 1024 * 1024).fill(0)];
     const response = await POST(uploadRequest([{ bytes: big, name: 'big.png' }]));

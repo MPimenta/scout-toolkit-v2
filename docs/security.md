@@ -75,6 +75,7 @@ Names are those of `.env.example`; values live in the App Service settings (Prev
 | --- | --- | --- |
 | Access matrix | `tests/security/route-matrix.test.ts` | Every API route is classified; an admin route has an admin guard in every handler; a public route exports no write method; a new unlisted route fails the build |
 | Access over HTTP | `tests/e2e/security/access.spec.ts` | Guest gets 401 and member 403 on every admin read and the main admin writes; a cross-origin write is refused (403); another user cannot read, change, delete or export a private programme; `callbackUrl` is not an open redirect |
+| Hostile input | `tests/integration/api/payload-corpus.integration.test.ts` | 18 hostile strings (SQL, wildcards, script, template, path, NUL, very long) against the search endpoints: no 5xx, no stack trace, no SQL text, and a `%` is matched as text |
 | SQL guard | `tests/security/sql-guard.test.ts` | No `sql.raw`, no `db.execute` with a built string, no ILIKE pattern from a typed term without escaping (`src/lib/db/like.ts`) |
 | Secrets stay on the server | `tests/security/secrets-in-client.test.ts` | See above |
 | Headers | `tests/unit/lib/security-headers.test.ts`, `tests/e2e/mvp/security-headers.spec.ts` | `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`, HSTS in production, an enforced `frame-ancestors 'none'` policy, a report-only page policy that reports nothing on the main screens |
@@ -110,3 +111,4 @@ npm audit --omit=dev --audit-level=high
 | F-05 | Moderate | Production dependencies with advisories: `next` 15.5.28 (image optimisation SVG bypass, Edge-runtime cookie exposure, response injection), `swagger-jsdoc` and its `glob`/`minimatch` | See the status line in the commit that upgrades; `npm audit` is the source of truth |
 | F-06 | Info | Writes check `Origin` only when the browser sends it; non-browser clients are not affected by CSRF | Accepted |
 | F-07 | Info | `state` is off in the Orgo flow | Accepted, see the review table |
+| F-08 | Low | A NUL character in a search term made PostgreSQL fail and the four search endpoints answered 500 (found by the hostile-input corpus) | Fixed: `escapeLike` drops NUL characters |
