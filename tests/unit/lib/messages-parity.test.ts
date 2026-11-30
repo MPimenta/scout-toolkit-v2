@@ -23,6 +23,7 @@ const catalogues = { pt: flatten(pt), en: flatten(en), fr: flatten(fr) } as cons
  */
 const SAME_AS_PORTUGUESE_ALLOWED = new Set([
   'productName',
+  'stats.tabRanking',
   'exportDoc.none',
   'common.minutes',
   'topBar.eaep',
@@ -42,6 +43,14 @@ const SAME_IN_ENGLISH_AND_FRENCH_ALLOWED = new Set([
   'suggest.fDescription',
   'suggest.fInstructions',
   'suggest.fFormat',
+  'stats.colCatalogue',
+  'stats.colCode',
+  'stats.colPrograms',
+  'stats.colProgramsCount',
+  'stats.colType',
+  'stats.filterFormat',
+  'stats.lensCatalogue',
+  'stats.lensPrograms',
   'activityDetail.source',
   'activityEditor.format',
   'activityEditor.stepInstructions',

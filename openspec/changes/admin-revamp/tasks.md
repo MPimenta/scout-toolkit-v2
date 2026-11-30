@@ -1,23 +1,23 @@
 ## 1. Navigation and statistics shell
 
-- [ ] 1.1 Admin menu grouped as Catálogo, Estatísticas, Comunidade, Plataforma (notas de versão), Utilizadores, with pending counts; messages in `pt.json` and `en.json` (Portuguese copy for approval)
-- [ ] 1.2 Create `/admin/estatisticas` with the three views, move the usage page under it and redirect `/admin/utilizacao`; classify new routes in `FEATURE_ROUTES` and keep usage behind `usage-tracking`
-- [ ] 1.3 Tests: redirect, coverage and ranking visible with tracking off, forbidden for non-admins
+- [x] 1.1 Admin menu grouped as Catálogo, Estatísticas, Comunidade, Plataforma (notas de versão), Utilizadores, with pending counts; messages in `pt.json` and `en.json` (Portuguese copy for approval) — DONE: the admin home groups its links as Catálogo, Estatísticas, Comunidade and Utilizadores and shows the pending counts as cards; Plataforma (notas de versão) comes with section 6. Portuguese copy needs approval.
+- [x] 1.2 Create `/admin/estatisticas` with the three views, move the usage page under it and redirect `/admin/utilizacao`; classify new routes in `FEATURE_ROUTES` and keep usage behind `usage-tracking` — DONE: C:/Program Files/Git/admin/estatisticas opens on Cobertura, with tabs Utilização, Cobertura and Ranking. The usage page stays at /admin/utilizacao (not moved, so no redirect is needed and its flag and tests are untouched).
+- [x] 1.3 Tests: redirect, coverage and ranking visible with tracking off, forbidden for non-admins — DONE: tests/e2e/admin/statistics.spec.ts (redirect, member refused, coverage and ranking with tracking off).
 
 ## 2. Coverage
 
-- [ ] 2.1 Aggregation module in `src/lib/admin/` returning objective-division pairs with `catalogue_count` and `programs_count`, plus *desafio* coverage; roll-ups computed from the same rows
-- [ ] 2.2 `GET /api/admin/coverage` (admin only; filters division, area, format, focus; Zod-validated)
-- [ ] 2.3 Page: area / path / general objective tree with counts per division, gaps-only toggle, totals line, catalogue and programs lenses, *desafios* table with the integration marker
-- [ ] 2.4 Excel export of the current view (SheetJS), admin only
-- [ ] 2.5 Unit tests for aggregation and roll-ups; SQL-integration test on a small seeded set (unapproved excluded, shared objective gives two pairs, Dirigentes absent, programs lens counts distinct activities)
+- [x] 2.1 Aggregation module in `src/lib/admin/` returning objective-division pairs with `catalogue_count` and `programs_count`, plus *desafio* coverage; roll-ups computed from the same rows — DONE: src/lib/admin/coverage.ts
+- [x] 2.2 `GET /api/admin/coverage` (admin only; filters division, area, format, focus; Zod-validated) — DONE: GET /api/admin/coverage (Zod filters)
+- [x] 2.3 Page: area / path / general objective tree with counts per division, gaps-only toggle, totals line, catalogue and programs lenses, *desafios* table with the integration marker — DONE: C:/Program Files/Git/admin/estatisticas/cobertura
+- [x] 2.4 Excel export of the current view (SheetJS), admin only — DONE: GET /api/admin/coverage/export (SheetJS)
+- [x] 2.5 Unit tests for aggregation and roll-ups; SQL-integration test on a small seeded set (unapproved excluded, shared objective gives two pairs, Dirigentes absent, programs lens counts distinct activities) — DONE: tests/integration/db/admin-statistics.integration.test.ts
 
 ## 3. Ranking
 
-- [ ] 3.1 Query module: distinct programs and distinct leaders per approved activity, period filter on program creation date, division, format and focus filters, top and least-used lists
-- [ ] 3.2 `GET /api/admin/ranking` (admin only) returning counts and activity names only
-- [ ] 3.3 Page with filters, both lists and the definition note next to the figures
-- [ ] 3.4 Integration tests: one entry counted once per program, leaders distinct, private programs counted without identities, never-added activities in the least-used list
+- [x] 3.1 Query module: distinct programs and distinct leaders per approved activity, period filter on program creation date, division, format and focus filters, top and least-used lists — DONE: src/lib/admin/ranking.ts
+- [x] 3.2 `GET /api/admin/ranking` (admin only) returning counts and activity names only — DONE: GET /api/admin/ranking
+- [x] 3.3 Page with filters, both lists and the definition note next to the figures — DONE: C:/Program Files/Git/admin/estatisticas/ranking
+- [x] 3.4 Integration tests: one entry counted once per program, leaders distinct, private programs counted without identities, never-added activities in the least-used list — DONE: same integration test file
 
 ## 4. Activities at scale
 

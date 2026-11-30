@@ -111,7 +111,7 @@ for (const width of [1280, 390]) {
       const login = await signInE2E(page.request, { name: 'Admin Acessibilidade', role: 'admin' });
       test.skip(login.status() === 404, 'E2E session helper is disabled (production)');
       try {
-        for (const route of ['/admin', '/admin/atividades', '/admin/atividades/nova', '/admin/utilizadores']) {
+        for (const route of ['/admin', '/admin/atividades', '/admin/atividades/nova', '/admin/utilizadores', '/admin/estatisticas/cobertura', '/admin/estatisticas/ranking']) {
           await page.goto(route);
           check(route, width, await violationsOf(page));
         }

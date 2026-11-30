@@ -100,7 +100,7 @@ test.describe('Interface walk in English and French', () => {
       test.skip(login.status() === 404, 'E2E session helper is disabled (production)');
       await context.addCookies([{ name: 'kit-locale', value: locale, domain: 'localhost', path: '/' }]);
       try {
-        for (const path of ['/admin', '/admin/atividades', '/admin/atividades/nova', '/admin/utilizadores', '/admin/taxonomias', '/admin/sugestoes', '/admin/reportes', '/admin/utilizacao', '/admin/revisoes']) {
+        for (const path of ['/admin', '/admin/atividades', '/admin/atividades/nova', '/admin/utilizadores', '/admin/taxonomias', '/admin/sugestoes', '/admin/reportes', '/admin/utilizacao', '/admin/revisoes', '/admin/estatisticas/cobertura', '/admin/estatisticas/ranking']) {
           await page.goto(path);
           await expectNoPortugueseChrome(page, locale, path);
         }

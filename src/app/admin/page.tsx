@@ -103,13 +103,19 @@ export default function AdminPage() {
             )}
           </NavGroup>
         )}
-        {showUsage && (
-          <NavGroup title={t('admin.groupStats')}>
+        <NavGroup title={t('admin.groupStats')}>
+          <Link className="inline-flex min-h-11 items-center text-primary underline md:min-h-6" href="/admin/estatisticas/cobertura">
+            {t('stats.tabCoverage')}
+          </Link>
+          <Link className="inline-flex min-h-11 items-center text-primary underline md:min-h-6" href="/admin/estatisticas/ranking">
+            {t('stats.tabRanking')}
+          </Link>
+          {showUsage && (
             <Link className="inline-flex min-h-11 items-center text-primary underline md:min-h-6" href="/admin/utilizacao">
               {t('usageAnalytics.title')}
             </Link>
-          </NavGroup>
-        )}
+          )}
+        </NavGroup>
         <NavGroup title={t('admin.users')}>
           <Link className="inline-flex min-h-11 items-center text-primary underline md:min-h-6" href="/admin/utilizadores">
             {t('admin.users')}
