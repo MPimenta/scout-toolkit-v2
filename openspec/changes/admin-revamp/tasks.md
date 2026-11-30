@@ -21,12 +21,12 @@
 
 ## 4. Activities at scale
 
-- [ ] 4.1 Extend the list endpoint: pagination, search, filters (approval, format, focus, division, source, missing item), address-backed state; add indexes only if measurements on the full set need them
-- [ ] 4.2 Completeness computed in the query and shown per row with a "missing" filter
-- [ ] 4.3 `POST /api/admin/activities/bulk` (approve, unapprove, delete; max 200 ids; one transaction; 409 with blockers); selection UI and confirmation with the count
-- [ ] 4.4 Duplicate action (unapproved copy, no external id, no program references)
-- [ ] 4.5 Delete confirmation shows programs, reviews and suggestions that depend on the activity
-- [ ] 4.6 Tests: filters and pagination, bulk actions and 409, duplicate, delete dependencies
+- [x] 4.1 Extend the list endpoint: pagination, search, filters (approval, format, focus, division, source, missing item), address-backed state (only the status is read from the address); add indexes only if measurements on the full set need them — DONE: search, status and the format, focus, division, source and missing filters on GET /api/admin/activities, paging, and the page; no new indexes (see 7.1)
+- [x] 4.2 Completeness computed in the query and shown per row with a "missing" filter — DONE: completeness is computed in the same query (image, objectives, format, focus, risk; Dirigentes-only activities are not missing objectives) and shown per row, with a Falta filter
+- [x] 4.3 `POST /api/admin/activities/bulk` (approve, unapprove, delete; max 200 ids; one transaction; 409 with blockers); selection UI and confirmation with the count — DONE: POST /api/admin/activities/bulk (max 200 ids, one transaction, 409 with the blockers) and the selection toolbar with a confirmation showing the count
+- [x] 4.4 Duplicate action (unapproved copy, no external id, no program references) — DONE: POST /api/admin/activities/[id]/duplicate (unapproved copy with its relations, no external id, no program reference)
+- [x] 4.5 Delete confirmation shows programs, reviews and suggestions that depend on the activity — DONE: GET /api/admin/activities/[id]/dependencies, shown in the delete confirmation
+- [x] 4.6 Tests: filters and pagination, bulk actions and 409, duplicate, delete dependencies — DONE: tests/integration/db/admin-activities-scale.integration.test.ts and tests/e2e/admin/activities-bulk.spec.ts
 
 ## 5. Formats and focuses admin
 
