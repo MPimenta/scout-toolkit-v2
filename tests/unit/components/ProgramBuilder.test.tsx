@@ -287,4 +287,18 @@ describe('ProgramBuilder', () => {
     expect(screen.queryByRole('link', { name: /ver evento no eaep/i })).not.toBeInTheDocument();
     expect(screen.queryByRole('button', { name: 'Criar evento no eAEP' })).not.toBeInTheDocument();
   });
+
+it('says why creating the eAEP event is off, in text next to the button', () => {
+    render(<ProgramBuilder {...defaultProps} program={{ ...mockProgram, orgo_write_configured: false, orgo_event_uuid: null, orgo_event_url: null }} />);
+    const button = screen.getByRole('button', { name: 'Criar evento no eAEP' });
+    expect(button).toBeDisabled();
+    expect(button).toHaveAccessibleDescription('Integração Orgo não configurada');
+    expect(screen.getByText('Integração Orgo não configurada')).toBeVisible();
+  });
+
+  it('shows no explanation when the event can be created', () => {
+    render(<ProgramBuilder {...defaultProps} program={{ ...mockProgram, orgo_write_configured: true, orgo_event_uuid: null, orgo_event_url: null }} />);
+    expect(screen.getByRole('button', { name: 'Criar evento no eAEP' })).toBeEnabled();
+    expect(screen.queryByText('Integração Orgo não configurada')).not.toBeInTheDocument();
+  });
 });

@@ -153,7 +153,7 @@ describe('ActivityEditorForm', () => {
     expect(within(secondary).queryByRole('option', { name: 'Cooperação' })).not.toBeInTheDocument();
   });
 
-  it('blocks the save and says why when the format or the main focus is missing', async () => {
+  it('blocks the save and lists the missing format and main focus', async () => {
     render(
       <ActivityEditorForm
         action="/api/admin/activities"
@@ -162,7 +162,49 @@ describe('ActivityEditorForm', () => {
       />
     );
     fireEvent.submit(screen.getByRole('button', { name: 'Criar' }).closest('form')!);
-    expect(await screen.findByText('Escolha o formato e o foco principal da atividade.')).toBeInTheDocument();
+    const summary = await screen.findByRole('alert');
+    expect(within(summary).getByText('Corrige estes campos antes de guardar:')).toBeInTheDocument();
+    expect(within(summary).getByRole('button', { name: 'Formato: campo obrigatório.' })).toBeInTheDocument();
+    expect(within(summary).getByRole('button', { name: 'Foco principal: campo obrigatório.' })).toBeInTheDocument();
     expect(fetchMock.mock.calls.some(([, init]) => init?.method === 'POST' || init?.method === 'PATCH')).toBe(false);
+  });
+
+  it('chooses the effort from translated labels, never typed as free text', () => {
+    render(<ActivityEditorForm action="/api/admin/activities" submitLabel="Criar" defaults={{ effort_level: 'high' }} />);
+    const effort = screen.getByLabelText('Esforço') as HTMLSelectElement;
+    expect(effort.tagName).toBe('SELECT');
+    expect(Array.from(effort.options).map((option) => option.textContent)).toEqual(['Baixo', 'Médio', 'Alto']);
+    expect(effort.value).toBe('high');
+    expect(document.querySelector('input[name="effort_level"]')).toBeNull();
+  });
+
+  it('uses multi-line fields for long text and marks the required ones', () => {
+    render(<ActivityEditorForm action="/api/admin/activities" submitLabel="Criar" />);
+    expect(screen.getByLabelText(/^Descrição/).tagName).toBe('TEXTAREA');
+    expect(screen.getByLabelText(/^Nome/)).toBeRequired();
+    // The marking is announced to a screen reader, not only drawn.
+    expect(screen.getAllByText('(obrigatório)', { exact: false }).length).toBeGreaterThan(0);
+  });
+
+  it('does not move on from step 1 while a required field is empty, and focuses it', async () => {
+    render(<ActivityEditorForm action="/api/admin/activities" submitLabel="Criar" />);
+    fireEvent.click(screen.getByRole('button', { name: 'Seguinte' }));
+    const summary = await screen.findByRole('alert');
+    expect(within(summary).getByRole('button', { name: 'Nome: campo obrigatório.' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: '1. Essencial' })).toHaveAttribute('aria-current', 'step');
+    await waitFor(() => expect(screen.getByLabelText(/^Nome/)).toHaveFocus());
+  });
+
+  it('goes back to the step with the problem and focuses the field when saving from a later step', async () => {
+    render(<ActivityEditorForm action="/api/admin/activities" submitLabel="Criar" defaults={{ description: 'd', materials: 'm', approximate_duration_minutes: 30, format_id: 'fmt-jogo', focus_id: 'foc-coop' }} />);
+    // The first step is only checked when leaving it forward, so jump with the later step's own button once the name is filled.
+    fireEvent.change(screen.getByLabelText(/^Nome/), { target: { value: 'Jogo' } });
+    fireEvent.click(screen.getByRole('button', { name: '4. Objetivos' }));
+    expect(screen.getByRole('button', { name: '4. Objetivos' })).toHaveAttribute('aria-current', 'step');
+    fireEvent.change(screen.getByLabelText(/^Nome/), { target: { value: '' } });
+    fireEvent.submit(screen.getByRole('button', { name: 'Criar' }).closest('form')!);
+    expect(await screen.findByRole('button', { name: 'Nome: campo obrigatório.' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: '1. Essencial' })).toHaveAttribute('aria-current', 'step');
+    await waitFor(() => expect(screen.getByLabelText(/^Nome/)).toHaveFocus());
   });
 });

@@ -1,6 +1,6 @@
 'use client';
 
-import { ChangeEvent, FormEvent, useEffect, useState } from 'react';
+import { ChangeEvent, FormEvent, useEffect, useRef, useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -54,6 +54,15 @@ const STEP_LABEL_KEYS: Record<Step, string> = {
   sdgs: 'activityEditor.stepSdgs',
   challenges: 'activityEditor.stepChallenges',
 };
+
+const EFFORT_VALUES = ['low', 'medium', 'high'] as const;
+
+interface FieldProblem {
+  step: Step;
+  /** An element id, or a CSS selector for a group of checkboxes. */
+  target: string;
+  message: string;
+}
 
 const INSTRUCTIONS_TEMPLATE = 'Preparação\n…\n\nDesenvolvimento\n1. …\n2. …\n\nFecho e debriefing\n…';
 
@@ -120,7 +129,9 @@ export function ActivityEditorForm({
   submitLabel: string;
 }) {
   const [error, setError] = useState<string | null>(null);
+  const [problems, setProblems] = useState<FieldProblem[]>([]);
   const [busy, setBusy] = useState(false);
+  const formRef = useRef<HTMLFormElement>(null);
   const [step, setStep] = useState<Step>('basics');
   const [imageUrl, setImageUrl] = useState(defaults?.image_url ?? '');
   const [uploading, setUploading] = useState(false);
@@ -215,28 +226,72 @@ export function ActivityEditorForm({
     setSdgRows((rows) => (rows.some((row) => row.sdg_id === id) ? rows.filter((row) => row.sdg_id !== id) : [...rows, { sdg_id: id, justification: '' }]));
   }
 
+  /** Every required field of every step, so a problem in a hidden step is found too. */
+  function validate(form: FormData): FieldProblem[] {
+    const list: FieldProblem[] = [];
+    const text = (name: string) => String(form.get(name) ?? '').trim();
+    const required = (name: string, label: string) => {
+      if (!text(name)) list.push({ step: 'basics', target: name, message: t('activityEditor.requiredField', { field: label }) });
+    };
+    required('name', t('activityEditor.fName'));
+    required('description', t('activityEditor.fDescription'));
+    required('materials', t('activityEditor.fMaterials'));
+    if (!(Number(text('approximate_duration_minutes')) > 0)) {
+      list.push({ step: 'basics', target: 'approximate_duration_minutes', message: t('activityEditor.durationInvalid') });
+    }
+    if (!groupSizes.length) list.push({ step: 'basics', target: '[data-testid="field-group_sizes"] input', message: t('activityEditor.errChoose') });
+    if (!locations.length) list.push({ step: 'basics', target: '[data-testid="field-locations"] input', message: t('activityEditor.errChoose') });
+    if (!ageGroups.length) list.push({ step: 'basics', target: '[data-testid="field-age_groups"] input', message: t('activityEditor.errChoose') });
+    if (!formatId) list.push({ step: 'basics', target: 'format_id', message: t('activityEditor.requiredField', { field: t('activityEditor.format') }) });
+    if (!focusId) list.push({ step: 'basics', target: 'focus_id', message: t('activityEditor.requiredField', { field: t('activityEditor.focus') }) });
+    if (secondaryFocusId && secondaryFocusId === focusId) {
+      list.push({ step: 'basics', target: 'secondary_focus_id', message: t('activityEditor.secondaryDiffers') });
+    }
+    return list;
+  }
+
+  /** Shows the summary, opens the step of the first problem and puts the focus on its field. */
+  function showProblems(found: FieldProblem[]) {
+    setProblems(found);
+    setError(null);
+    focusProblem(found[0]!);
+  }
+
+  function focusProblem(problem: FieldProblem) {
+    setStep(problem.step);
+    // The step is hidden until React has rendered it.
+    requestAnimationFrame(() => {
+      const element = problem.target.startsWith('[')
+        ? document.querySelector<HTMLElement>(problem.target)
+        : document.getElementById(problem.target);
+      element?.focus();
+    });
+  }
+
+  /** Moving forward checks the step being left; moving back is always allowed. */
+  function goTo(next: Step) {
+    if (STEPS.indexOf(next) > STEPS.indexOf(step) && formRef.current) {
+      const found = validate(new FormData(formRef.current)).filter((problem) => problem.step === step);
+      if (found.length > 0) {
+        showProblems(found);
+        return;
+      }
+    }
+    setProblems([]);
+    setStep(next);
+  }
+
   async function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setBusy(true);
     setError(null);
-    if (!groupSizes.length || !locations.length || !ageGroups.length) {
-      setError(t('activityEditor.errChoose'));
-      setStep('basics');
+    const found = validate(new FormData(event.currentTarget));
+    if (found.length > 0) {
+      showProblems(found);
       setBusy(false);
       return;
     }
-    if (!formatId || !focusId) {
-      setError(t('activityEditor.formatFocusRequired'));
-      setStep('basics');
-      setBusy(false);
-      return;
-    }
-    if (secondaryFocusId && secondaryFocusId === focusId) {
-      setError(t('activityEditor.secondaryDiffers'));
-      setStep('basics');
-      setBusy(false);
-      return;
-    }
+    setProblems([]);
     const form = new FormData(event.currentTarget);
     const body: Record<string, unknown> = Object.fromEntries(form.entries());
     body.approximate_duration_minutes = Number(body.approximate_duration_minutes);
@@ -269,7 +324,7 @@ export function ActivityEditorForm({
   const hidden = (name: Step) => name !== step;
 
   return (
-    <form className="max-w-2xl space-y-6" onSubmit={onSubmit}>
+    <form ref={formRef} className="max-w-2xl space-y-6" onSubmit={onSubmit} noValidate>
       <nav aria-label={t('activityEditor.stepsNav')} className="flex flex-wrap gap-2">
         {STEPS.map((name) => (
           <Button
@@ -278,7 +333,7 @@ export function ActivityEditorForm({
             variant={name === step ? 'default' : 'outline'}
             size="sm"
             aria-current={name === step ? 'step' : undefined}
-            onClick={() => setStep(name)}
+            onClick={() => goTo(name)}
           >
             {t(STEP_LABEL_KEYS[name])}
           </Button>
@@ -288,7 +343,7 @@ export function ActivityEditorForm({
       {/* All steps stay in the DOM (hidden) so the browser keeps every field value. */}
       <section hidden={hidden('basics')} className="space-y-4" aria-label={t(STEP_LABEL_KEYS.basics)}>
         <Field name="name" label={t('activityEditor.fName')} defaultValue={defaults?.name} />
-        <Field name="description" label={t('activityEditor.fDescription')} defaultValue={defaults?.description} />
+        <Field name="description" label={t('activityEditor.fDescription')} defaultValue={defaults?.description} multiline />
         <Field name="materials" label={t('activityEditor.fMaterials')} defaultValue={defaults?.materials} />
         <Field name="approximate_duration_minutes" label={t('activityEditor.fDuration')} type="number" defaultValue={defaults?.approximate_duration_minutes} />
         <div className="grid gap-4 sm:grid-cols-2">
@@ -302,7 +357,21 @@ export function ActivityEditorForm({
           selected={groupSizes}
           onChange={setGroupSizes}
         />
-        <Field name="effort_level" label={t('activityEditor.fEffort')} defaultValue={defaults?.effort_level ?? 'medium'} />
+        <div className="space-y-1">
+          <Label htmlFor="effort_level">{t('activityEditor.fEffort')}</Label>
+          <select
+            id="effort_level"
+            name="effort_level"
+            defaultValue={defaults?.effort_level ?? 'medium'}
+            className="h-11 w-full rounded-md border border-input bg-background px-3 text-sm md:h-10"
+          >
+            {EFFORT_VALUES.map((value) => (
+              <option key={value} value={value}>
+                {enumLabel(t, 'effort', value)}
+              </option>
+            ))}
+          </select>
+        </div>
         <CheckboxGroup
           legend={t('activityEditor.fLocation')}
           name="locations"
@@ -405,7 +474,7 @@ export function ActivityEditorForm({
                 return (
                   <div key={row.goal_id} className="space-y-1">
                     <Label htmlFor={`behaviour-${division}-${row.goal_id}`}>
-                      Como observar {goal?.code ?? ''}
+                      {t('activityEditor.observe', { code: goal?.code ?? '' })}
                     </Label>
                     <Textarea
                       id={`behaviour-${division}-${row.goal_id}`}
@@ -483,12 +552,26 @@ export function ActivityEditorForm({
         ))}
       </section>
 
-      {error ? <p className="text-destructive">{error}</p> : null}
+      {problems.length > 0 ? (
+        <div role="alert" className="rounded-md border border-destructive p-4 text-destructive">
+          <p className="font-bold">{t('activityEditor.errorSummary')}</p>
+          <ul className="mt-2 list-disc space-y-1 pl-5">
+            {problems.map((problem, index) => (
+              <li key={`${problem.target}-${index}`}>
+                <button type="button" className="min-h-11 text-left underline md:min-h-0" onClick={() => focusProblem(problem)}>
+                  {problem.message}
+                </button>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ) : null}
+      {error ? <p role="alert" className="text-destructive">{error}</p> : null}
       <div className="flex flex-wrap gap-3">
         <Button type="button" variant="outline" disabled={stepIndex === 0} onClick={() => setStep(STEPS[stepIndex - 1]!)}>
           {t('activityEditor.prevStep')}
         </Button>
-        <Button type="button" variant="outline" disabled={stepIndex === STEPS.length - 1} onClick={() => setStep(STEPS[stepIndex + 1]!)}>
+        <Button type="button" variant="outline" disabled={stepIndex === STEPS.length - 1} onClick={() => goTo(STEPS[stepIndex + 1]!)}>
           {t('activityEditor.nextStep')}
         </Button>
         <Button type="submit" disabled={busy}>
@@ -603,9 +686,18 @@ function Field({
   required?: boolean;
   multiline?: boolean;
 }) {
+  const { t } = useLocale();
   return (
     <div className="space-y-1">
-      <Label htmlFor={name}>{label}</Label>
+      <Label htmlFor={name}>
+        {label}
+        {required ? (
+          <>
+            <span aria-hidden="true"> *</span>
+            <span className="sr-only"> ({t('activityEditor.requiredMark')})</span>
+          </>
+        ) : null}
+      </Label>
       {multiline ? (
         <Textarea id={name} name={name} rows={6} defaultValue={defaultValue} required={required} />
       ) : (

@@ -6,9 +6,18 @@ import { Card, CardDescription, CardHeader, CardTitle } from '@/components/ui/ca
 import { Search, Calendar, Users, BookOpen } from 'lucide-react';
 import { Ring, Rhombus } from '@/components/ui/motifs';
 import { useLocale } from '@/components/locale/LocaleProvider';
+import { useFeature } from '@/components/providers/FeaturesProvider';
 
 export default function HomePage() {
   const { t } = useLocale();
+  const showPublicPrograms = useFeature('public-programs');
+  // Each card leads somewhere. The collaboration card describes public programmes, so it only exists when they do.
+  const cards = [
+    { href: '/activities', icon: Search, title: t('home.activitiesTitle'), body: t('home.activitiesBody') },
+    { href: '/programs', icon: Calendar, title: t('home.programsTitle'), body: t('home.programsBody') },
+    ...(showPublicPrograms ? [{ href: '/programs/public', icon: Users, title: t('home.collabTitle'), body: t('home.collabBody') }] : []),
+    { href: '/activities', icon: BookOpen, title: t('home.resourcesTitle'), body: t('home.resourcesBody') },
+  ];
 
   return (
     <div className="flex flex-col gap-8">
@@ -38,35 +47,22 @@ export default function HomePage() {
           <h2 className="text-3xl font-bold text-center mb-12">
             {t('home.featuresTitle')}
           </h2>
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-            <Card>
-              <CardHeader>
-                <Search className="h-8 w-8 text-primary mb-2" />
-                <CardTitle>{t('home.activitiesTitle')}</CardTitle>
-                <CardDescription>{t('home.activitiesBody')}</CardDescription>
-              </CardHeader>
-            </Card>
-            <Card>
-              <CardHeader>
-                <Calendar className="h-8 w-8 text-primary mb-2" />
-                <CardTitle>{t('home.programsTitle')}</CardTitle>
-                <CardDescription>{t('home.programsBody')}</CardDescription>
-              </CardHeader>
-            </Card>
-            <Card>
-              <CardHeader>
-                <Users className="h-8 w-8 text-primary mb-2" />
-                <CardTitle>{t('home.collabTitle')}</CardTitle>
-                <CardDescription>{t('home.collabBody')}</CardDescription>
-              </CardHeader>
-            </Card>
-            <Card>
-              <CardHeader>
-                <BookOpen className="h-8 w-8 text-primary mb-2" />
-                <CardTitle>{t('home.resourcesTitle')}</CardTitle>
-                <CardDescription>{t('home.resourcesBody')}</CardDescription>
-              </CardHeader>
-            </Card>
+          <div className={`grid md:grid-cols-2 gap-6 ${cards.length === 4 ? 'lg:grid-cols-4' : 'lg:grid-cols-3'}`}>
+            {cards.map((card) => (
+              <Link
+                key={card.href}
+                href={card.href}
+                className="group block rounded-lg outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
+              >
+                <Card className="h-full transition-colors group-hover:border-primary">
+                  <CardHeader>
+                    <card.icon className="h-8 w-8 text-primary mb-2" />
+                    <CardTitle>{card.title}</CardTitle>
+                    <CardDescription>{card.body}</CardDescription>
+                  </CardHeader>
+                </Card>
+              </Link>
+            ))}
           </div>
         </div>
       </section>

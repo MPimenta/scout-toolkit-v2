@@ -5,6 +5,7 @@ import { useParams, useRouter } from 'next/navigation';
 import { useSession } from 'next-auth/react';
 import { ArrowLeft } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { PageLoading } from '@/components/ui/PageLoading';
 import { Card, CardContent } from '@/components/ui/card';
 import { useProgram } from '@/hooks/useProgram';
 import { ProgramForm } from '@/components/features/programs/ProgramForm';
@@ -25,16 +26,7 @@ export default function EditProgramPage() {
 
   // Wait for both session and program to load
   if (status === 'loading' || loading) {
-    return (
-      <div className="container mx-auto px-4 py-4">
-        <div className="flex items-center justify-center h-64">
-          <div className="h-8 w-8 animate-spin rounded-full border-2 border-primary border-t-transparent" />
-        </div>
-        <div className="text-center text-sm text-muted-foreground mt-4">
-          {status === 'loading' ? t('programs.loadingSession') : t('programs.loadingProgram')}
-        </div>
-      </div>
-    );
+    return <PageLoading />;
   }
 
   // Check if user is authenticated
@@ -143,9 +135,6 @@ export default function EditProgramPage() {
             <p className="text-muted-foreground mb-4">
               {t('programs.onlyOwn')}
             </p>
-            <p className="text-xs text-muted-foreground mb-4">
-              Debug: Session ID: {session?.user?.id} | Program User ID: {program.user?.id}
-            </p>
             <Button onClick={() => router.push('/programs')}>
               <ArrowLeft className="h-4 w-4 mr-2" />
               {t('programs.backToPrograms')}
@@ -176,6 +165,7 @@ export default function EditProgramPage() {
 
       <ProgramForm
         mode="edit"
+        showTitle={false}
         initialData={{
           id: program.id,
           name: program.name,

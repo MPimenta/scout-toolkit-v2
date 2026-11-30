@@ -160,8 +160,10 @@ describe('ActivityDetail', () => {
     render(<ActivityDetail activityId="test-id" />);
 
     expect(screen.getByText('Objetivos e como observar')).toBeInTheDocument();
-    expect(screen.getByText('Objetivo 1')).toBeInTheDocument();
-    expect(screen.getByLabelText('Tribo de Escoteiros: GOAL_1')).toBeInTheDocument();
+    // The objective's text is shown next to the pill and is also the pill's description.
+    expect(screen.getAllByText('Objetivo 1').length).toBeGreaterThan(0);
+    const pill = screen.getByLabelText('Tribo de Escoteiros: GOAL_1');
+    expect(pill).toHaveAccessibleDescription('Objetivo 1');
     expect(screen.getByText('Partilha o material sem insistir.')).toBeInTheDocument();
   });
 

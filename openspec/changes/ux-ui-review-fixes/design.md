@@ -44,15 +44,17 @@ Not covered: a populated program schedule (the entries API rejected my test payl
 
 ### Deferred (hidden in the MVP)
 
-| Flag | Finding |
-|---|---|
-| `issue-reports` | Fixed "Reportar" button covers card text, checkboxes and footer links on phones; 36–40 px high |
-| `review-discussion` | Reaction pills 22 px high; "Haha"/"Wow" tone |
-| `edit-suggestions` | "Sugerir alteração" wraps alone onto a second row on phone |
-| `activity-proposals` | Member "Propor atividade" shows the same editor defects (resolved by findings 2–3) |
-| `activities-table-view` | Title links 17–20 px in table rows |
-| `admin-taxonomies`, `edit-suggestions`, `issue-reports`, `usage-tracking` | Admin sub-navigation with many sections; status filters for these queues |
-| `english-locale` | English parity per screen |
+| Flag | Finding | Tracked in |
+|---|---|---|
+| `issue-reports` | Fixed "Reportar" button covers card text, checkboxes and footer links on phones; 36–40 px high. Now also covered by the 44 px touch size, which the report button must meet when the flag is on | `openspec/specs/issue-reports`, `ux-baseline` |
+| `review-discussion` | Reaction pills 22 px high; "Haha"/"Wow" tone | `openspec/specs/review-discussion` |
+| `edit-suggestions` | "Sugerir alteração" wraps alone onto a second row on phone | `openspec/specs/edit-suggestions` |
+| `activity-proposals` | Member "Propor atividade" shows the same editor defects (resolved by findings 2–3, done 2026-11-30) | `openspec/specs/user-generated-activities` |
+| `activities-table-view` | Title links 17–20 px in table rows | `openspec/specs/admin-activities`, `mobile-layout` |
+| `admin-taxonomies`, `edit-suggestions`, `issue-reports`, `usage-tracking` | Admin sub-navigation with many sections; status filters for these queues (the admin home groups its links since 2026-11) | `openspec/specs/admin-taxonomies`, `admin-usage-analytics` |
+| `english-locale` | English parity per screen (now covered by the language walk and layout checks in the full e2e project) | `openspec/specs/locale` |
+
+When one of these flags is switched on, run `tests/e2e/mvp/accessibility.spec.ts` with that flag on and fix what it reports before release.
 
 ## Decisions
 

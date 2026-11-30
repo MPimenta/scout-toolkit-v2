@@ -42,12 +42,15 @@ export function DivisionPill({ ageGroup, code, title, labelOnly, accessibleName:
   const name = divisionName(ageGroup)
   const colour = name ? DIVISION_CLASSES[ageGroup] : NEUTRAL_CLASSES
   const accessibleName = nameOverride ?? (name && !labelOnly ? `${name}: ${code}` : code)
+  // The name stays short (division and code); the objective's own text is its description, read after the name.
+  const descriptionId = React.useId()
 
   return (
     <span
       data-slot="division-pill"
       data-age-group={name ? ageGroup : undefined}
       aria-label={accessibleName}
+      aria-describedby={title ? descriptionId : undefined}
       title={title ? `${accessibleName} — ${title}` : accessibleName}
       className={cn(
         'inline-flex max-w-full items-center rounded-lg border px-2 py-0.5 text-xs font-bold',
@@ -57,6 +60,11 @@ export function DivisionPill({ ageGroup, code, title, labelOnly, accessibleName:
       {...props}
     >
       <span className="truncate">{code}</span>
+      {title ? (
+        <span id={descriptionId} hidden>
+          {title}
+        </span>
+      ) : null}
     </span>
   )
 }

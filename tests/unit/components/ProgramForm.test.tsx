@@ -177,4 +177,13 @@ describe('ProgramForm', () => {
       expect(screen.queryByLabelText(/programa público/i)).not.toBeInTheDocument();
     });
   });
+
+  describe('Title', () => {
+    it('shows the card title by default and hides it when the page already has the same heading', () => {
+      const { rerender } = render(<ProgramForm mode="edit" initialData={mockInitialData} onSuccess={vi.fn()} />);
+      expect(screen.getByText('Editar Programa')).toBeInTheDocument();
+      rerender(<ProgramForm mode="edit" showTitle={false} initialData={mockInitialData} onSuccess={vi.fn()} />);
+      expect(screen.queryByText('Editar Programa')).not.toBeInTheDocument();
+    });
+  });
 });

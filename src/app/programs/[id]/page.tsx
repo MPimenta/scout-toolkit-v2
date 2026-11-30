@@ -5,6 +5,7 @@ import { useParams, useRouter } from 'next/navigation';
 import { useSession } from 'next-auth/react';
 import { ArrowLeft } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { PageLoading } from '@/components/ui/PageLoading';
 import { useProgram } from '@/hooks/useProgram';
 import { ProgramBuilder } from '@/components/features/programs/ProgramBuilder';
 
@@ -26,13 +27,7 @@ export default function ProgramDetailPage() {
   };
 
   if (loading) {
-    return (
-      <div className="container mx-auto px-4 py-8">
-        <div className="flex items-center justify-center h-64">
-          <div className="h-8 w-8 animate-spin rounded-full border-2 border-primary border-t-transparent" />
-        </div>
-      </div>
-    );
+    return <PageLoading />;
   }
 
   if (error) {

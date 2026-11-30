@@ -78,9 +78,10 @@ export function ActivityDetail({ activityId }: ActivityDetailProps) {
             className="aspect-[4/3] w-full rounded-lg object-cover"
           />
         ) : (
-          <div className="flex aspect-[4/3] w-full items-center justify-center rounded-lg bg-muted">
-            <div className="text-center text-muted-foreground">
-              <BookOpen className="mx-auto mb-2 h-12 w-12" />
+          // Compact on a phone, so the title and the actions stay on the first screen.
+          <div className="flex h-24 w-full items-center justify-center rounded-lg bg-muted md:aspect-[4/3] md:h-auto">
+            <div className="flex items-center gap-3 text-muted-foreground md:flex-col md:gap-2 md:text-center">
+              <BookOpen className="h-8 w-8 md:h-12 md:w-12" />
               <p>{t('activities.noImage')}</p>
             </div>
           </div>

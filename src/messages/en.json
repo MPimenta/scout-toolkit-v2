@@ -278,7 +278,12 @@
     "prevStep": "Previous",
     "nextStep": "Next",
     "fSource": "Source",
-    "noSource": "No source"
+    "noSource": "No source",
+    "observe": "How to observe {code}",
+    "requiredField": "{field}: required field.",
+    "errorSummary": "Fix these fields before saving:",
+    "requiredMark": "required",
+    "durationInvalid": "Enter a duration in minutes greater than zero."
   },
   "topBar": {
     "label": "Other Scout sites",

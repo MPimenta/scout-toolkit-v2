@@ -165,7 +165,7 @@
   },
   "locale": {
     "label": "Langue",
-    "changed": "Langue changée : {name}"
+    "changed": "Langue changée\u00a0: {name}"
   },
   "common": {
     "loading": "Chargement…",
@@ -206,7 +206,7 @@
     "challenges": "Défis",
     "challengesNote": "Des façons facultatives de reconnaître la progression dans le Programme des jeunes.",
     "integrationMandatory": "Obligatoire pour l’intégration\u00a0: {divisions}",
-    "challengePartial": "Partiel : {covered} sur {required} objectifs",
+    "challengePartial": "Partiel\u00a0: {covered} sur {required} objectifs",
     "challengeMissing": "Objectifs manquants",
     "fullText": "Texte complet",
     "source": "Source",
@@ -272,7 +272,12 @@
     "prevStep": "Précédent",
     "nextStep": "Suivant",
     "fSource": "Source",
-    "noSource": "Aucune source"
+    "noSource": "Aucune source",
+    "observe": "Comment observer {code}",
+    "requiredField": "{field}\u00a0: champ obligatoire.",
+    "errorSummary": "Corrigez ces champs avant d’enregistrer\u00a0:",
+    "requiredMark": "obligatoire",
+    "durationInvalid": "Indiquez une durée en minutes supérieure à zéro."
   },
   "topBar": {
     "label": "Autres sites scouts",
@@ -778,7 +783,7 @@
     "whoSees": "Qui voit cet événement\u00a0: les responsables de «\u00a0{unit}\u00a0», dans eAEP.",
     "publishWarning": "La publication avertit les membres de «\u00a0{unit}\u00a0». Les participants ne peuvent être invités qu’une fois l’événement publié.",
     "publishOff": "L’événement reste un brouillon. Pour inviter des participants d’ici, activez «\u00a0Publier maintenant\u00a0».",
-    "noPublishRight": "Votre rôle ne permet pas de publier des événements dans cette unité. L’événement est créé comme brouillon ; vous pourrez le publier dans eAEP.",
+    "noPublishRight": "Votre rôle ne permet pas de publier des événements dans cette unité. L’événement est créé comme brouillon\u00a0; vous pourrez le publier dans eAEP.",
     "participantsNeedPublish": "Les participants ne peuvent être invités qu’à un événement publié. Activez «\u00a0Publier maintenant\u00a0» dans l’onglet Événement.",
     "participantsNoRight": "Vous ne pouvez pas inviter de participants d’ici. Ajoutez-les dans eAEP une fois l’événement publié.",
     "participantsUnavailable": "Votre groupe n’a pas pu être déterminé dans eAEP\u00a0; les participants ne peuvent donc pas être choisis ici.",

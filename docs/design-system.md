@@ -143,6 +143,10 @@ The Brand Book (pp. 29–30) calls white on `#00A5A5` AAA; it measures 3.03:1, s
 | Fact icons | `Fact`/`FactIcon` — Clock duration, Users group size, Target effort, MapPin location; same icon everywhere the fact appears (detail, card, table, filters, chips, programs) | — |
 | Division toggle | `DivisionToggle` — 44 px pill, `aria-pressed`; selected = division fill + check + ring, unselected = outline with bordered swatch | — |
 | Card divisions | One `DivisionPill` per division, fixed order, compact label (`ageGroupShort`), full wording and ages as accessible name | — |
+| Touch size | Buttons and standalone controls are 44 px high below `md` (`h-11 md:h-10`; icon buttons `size-11 md:size-9`); checkbox and radio labels are 44 px high on a phone; links inside a sentence are exempt | WCAG 2.5.8 (24 px floor), project target 44 px |
+| Skip link | `SkipLink` — first focusable element, visually hidden until focused, then Azul AEP with a white Bold label; moves focus to `main#main` | WCAG 2.4.1 |
+| Status badge | `Badge` with a text label (Publicada, Pendente); status is never colour alone | WCAG 1.4.1 |
+| Page loading | `PageLoading` — spinner with a text label in a `role="status"` region, one pattern for whole pages | — |
 
 ## Adding a component
 

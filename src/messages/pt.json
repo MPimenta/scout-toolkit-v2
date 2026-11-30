@@ -278,7 +278,12 @@
     "prevStep": "Anterior",
     "nextStep": "Seguinte",
     "fSource": "Fonte",
-    "noSource": "Sem fonte"
+    "noSource": "Sem fonte",
+    "observe": "Como observar {code}",
+    "requiredField": "{field}: campo obrigatório.",
+    "errorSummary": "Corrige estes campos antes de guardar:",
+    "requiredMark": "obrigatório",
+    "durationInvalid": "Indica uma duração em minutos maior que zero."
   },
   "topBar": {
     "label": "Outros sites dos Escoteiros",

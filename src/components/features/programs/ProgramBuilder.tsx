@@ -461,6 +461,9 @@ export function ProgramBuilder({
     }
   };
 
+  // Creating the event needs the Orgo write token on the server; without it the button is off and says why.
+  const orgoUnavailable = program.orgo_write_configured === false && !program.orgo_event_uuid;
+
   return (
     <ErrorBoundary>
       <div className="space-y-6">
@@ -503,20 +506,20 @@ export function ProgramBuilder({
                   )}
                 </>
               ) : (
-                <Button
-                  onClick={() => setShowOrgoEvent(true)}
-                  disabled={
-                    program.orgo_write_configured === false &&
-                    !program.orgo_event_uuid
-                  }
-                  title={
-                    program.orgo_write_configured === false
-                      ? t('programs.orgoNotConfigured')
-                      : undefined
-                  }
-                >
-                  {t('programs.createOrgo')}
-                </Button>
+                <div className="flex flex-col items-start gap-1">
+                  <Button
+                    onClick={() => setShowOrgoEvent(true)}
+                    disabled={orgoUnavailable}
+                    aria-describedby={orgoUnavailable ? 'orgo-unavailable' : undefined}
+                  >
+                    {t('programs.createOrgo')}
+                  </Button>
+                  {orgoUnavailable ? (
+                    <p id="orgo-unavailable" className="text-sm text-muted-foreground">
+                      {t('programs.orgoNotConfigured')}
+                    </p>
+                  ) : null}
+                </div>
               )}
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>

@@ -139,7 +139,7 @@ export function ActivityCard({ activity }: ActivityCardProps) {
           )}
           {sdgBadges && <div className="absolute bottom-3 right-3">{sdgBadges}</div>}
         </div>
-      ) : (
+      ) : kindLabel || sdgBadges ? (
         <div className="flex items-center justify-between gap-2 rounded-t-lg border-b bg-muted px-4 py-3 min-h-14">
           {kindLabel ? (
             <Badge variant="outline" className="bg-background text-foreground">
@@ -150,7 +150,7 @@ export function ActivityCard({ activity }: ActivityCardProps) {
           )}
           {sdgBadges}
         </div>
-      )}
+      ) : null}
 
       <CardHeader className="pb-3">
         <CardTitle className="text-lg overflow-hidden text-ellipsis display-webkit-box [-webkit-line-clamp:2] [-webkit-box-orient:vertical]">
