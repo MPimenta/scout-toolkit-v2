@@ -1,5 +1,6 @@
 import { and, asc, desc, eq, ilike, sql, count } from 'drizzle-orm';
 import { db } from '@/lib/db/server';
+import { likePattern } from '@/lib/db/like';
 import { activities, programEntries, programs, user } from '../../../drizzle/schema';
 
 export const DURATION_BANDS = {
@@ -35,7 +36,7 @@ export async function listPublicPrograms(options: {
 }) {
   const conditions = [eq(programs.is_public, true)];
   if (options.search) {
-    conditions.push(ilike(programs.name, `%${options.search}%`));
+    conditions.push(ilike(programs.name, likePattern(options.search)));
   }
   if (options.hasDate === true) {
     conditions.push(sql`${programs.date} IS NOT NULL`);

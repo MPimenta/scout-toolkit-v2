@@ -27,7 +27,7 @@ export const authConfig: NextAuthConfig = {
     },
   },
   callbacks: {
-    async signIn({ user, account }) {
+    async signIn({ user, account, profile }) {
       if (account?.provider !== 'orgo') {
         log.warn('Rejected sign-in from unexpected provider', {
           provider: account?.provider,
@@ -40,7 +40,9 @@ export const authConfig: NextAuthConfig = {
         return false;
       }
 
-      if (user.id) {
+      // The admin email list only applies to an email Orgo has not said is unverified.
+      const emailUnverified = (profile as { email_verified?: boolean } | undefined)?.email_verified === false;
+      if (user.id && !emailUnverified) {
         await promoteAdminEmail(user.id, user.email);
       }
 

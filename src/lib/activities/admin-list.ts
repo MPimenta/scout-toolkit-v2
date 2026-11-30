@@ -6,7 +6,4 @@ export function parseAdminActivityStatus(value: string | null | undefined): Admi
   return value === 'pending' || value === 'published' ? value : 'all';
 }
 
-/** Escapes % and _ so a typed search term is matched as plain text by ILIKE. */
-export function likePattern(term: string): string {
-  return `%${term.replace(/[\\%_]/g, '\\$&')}%`;
-}
+export { likePattern } from '@/lib/db/like';

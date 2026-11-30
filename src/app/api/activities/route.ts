@@ -11,6 +11,7 @@ import { createActivity, parseActivityWrite, verifyActivityExtras, verifyActivit
 import { categoryConditions, loadActivityCategories } from '@/lib/activities/categories';
 import { AGE_GROUP_VALUES, GROUP_SIZE_VALUES, LOCATION_VALUES } from '@/lib/activities/category-values';
 import { featureOffResponse } from '@/lib/feature-gate';
+import { escapeLike } from '@/lib/db/like';
 
 /**
  * @swagger
@@ -250,11 +251,6 @@ function parseCatalogueQuery(searchParams: URLSearchParams) {
     if (value !== null && value !== '') raw[key] = value;
   }
   return catalogueQuerySchema.safeParse(raw);
-}
-
-/** Escapes LIKE wildcards so "50%" searches for the literal text. */
-function escapeLike(value: string): string {
-  return value.replace(/[\\%_]/g, (char) => '\\' + char);
 }
 
 export async function GET(request: NextRequest) {

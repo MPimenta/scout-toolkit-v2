@@ -9,12 +9,17 @@ A green `npm run test:run` means the same thing every time: unit tests passed, S
 | **Unit** | Logic, components, and route status codes with mocks | None | `tests/unit/**/*.test.ts` |
 | **SQL-integration** | Route + real Postgres (insert, FK 409, truncate) | `scout_toolkit_test` only | `tests/integration/**/*.integration.test.ts` or other files that call `requireLocalTestDatabase` |
 | **E2E** | A browser can finish a user path | App `DATABASE_URL` (`scout_toolkit_dev` locally) | `tests/e2e/**/*.spec.ts` |
+| **Security (static)** | Route access matrix, SQL guard, secrets stay on the server; they read the sources and need no server or database | None | `tests/security/*.test.ts` |
+| **Security (HTTP)** | Admin routes refuse guests and members, cross-origin writes are refused, ownership holds, headers are sent | The e2e database | `tests/e2e/security/*.spec.ts`, `tests/e2e/mvp/security-headers.spec.ts` |
+| **Accessibility** | axe (WCAG 2.x A/AA, target size, best practice) and a 44 px check on a phone over the MVP routes; `a11y-baseline.json` lists known violations and is empty | The e2e database | `tests/e2e/mvp/accessibility.spec.ts` |
 
 A test that mocks `@/lib/db/server` is a unit test, even if it imports a route handler. A test that inserts or truncates is SQL-integration and must use:
 
 `postgresql://test_user:test_password@localhost:5432/scout_toolkit_test`
 
 Never point those tests at a hosted database or `.env.local`.
+
+The security layers, what each proves and what is not covered yet are described in [security.md](security.md). Playwright projects share fixed ports and the e2e database, so run only one Playwright command at a time.
 
 ## Environments
 
