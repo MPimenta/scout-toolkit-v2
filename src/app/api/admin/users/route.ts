@@ -4,6 +4,7 @@ import { db } from '@/lib/db/server';
 import { programs, reviews, activities, user } from '../../../../../drizzle/schema';
 import { requireAdminApi } from '@/lib/auth/utils';
 import { withApiErrorHandler } from '@/lib/errors';
+import { likePattern } from '@/lib/db/like';
 
 export const GET = withApiErrorHandler(async (request: NextRequest) => {
   const gate = await requireAdminApi();
@@ -15,7 +16,7 @@ export const GET = withApiErrorHandler(async (request: NextRequest) => {
   const limit = Math.min(parseInt(searchParams.get('limit') || '20', 10), 100);
 
   const where = q
-    ? or(ilike(user.name, `%${q}%`), ilike(user.email, `%${q}%`))
+    ? or(ilike(user.name, likePattern(q)), ilike(user.email, likePattern(q)))
     : undefined;
 
   const rows = await db

@@ -14,6 +14,7 @@ import {
 import { LogIn, LogOut, User } from 'lucide-react';
 import { useLocale } from '@/components/locale/LocaleProvider';
 import { useViewAs } from '@/components/auth/ViewAsProvider';
+import { clearPwaCaches } from '@/lib/pwa/clear-caches';
 
 export function SignInButton() {
   const { data: session, status } = useSession();
@@ -34,7 +35,7 @@ export function SignInButton() {
         <DropdownMenuTrigger asChild>
           <Button
             variant="ghost"
-            className="relative h-8 w-8 rounded-full"
+            className="relative size-11 rounded-full md:size-8"
             aria-label={session.user.name || session.user.email}
           >
             <Avatar className="h-8 w-8">
@@ -48,7 +49,7 @@ export function SignInButton() {
         <DropdownMenuContent className="w-56" align="end" forceMount>
           <DropdownMenuLabel className="font-normal">
             <div className="flex flex-col space-y-1">
-              <p className="text-sm font-medium leading-none">{session.user.name}</p>
+              <p className="text-sm font-bold leading-none">{session.user.name}</p>
               <p className="text-xs leading-none text-muted-foreground">
                 {session.user.email}
               </p>
@@ -62,7 +63,11 @@ export function SignInButton() {
               <span>{viewingAsMember ? t('admin.backToAdmin') : t('admin.viewAsMember')}</span>
             </DropdownMenuItem>
           ) : null}
-          <DropdownMenuItem onClick={() => signOut()}>
+          <DropdownMenuItem onClick={async () => {
+            // Shared phones: nothing the worker stored outlives the session.
+            await clearPwaCaches();
+            await signOut();
+          }}>
             <LogOut className="mr-2 h-4 w-4" />
             <span>{t('auth.signOut')}</span>
           </DropdownMenuItem>
@@ -73,7 +78,7 @@ export function SignInButton() {
 
   return (
     <Button onClick={() => signIn('orgo')} size="sm">
-      <LogIn className="mr-2 h-4 w-4" />
+      <LogIn className="mr-2 hidden h-4 w-4 min-[400px]:block" />
       {t('auth.enter')}
     </Button>
   );

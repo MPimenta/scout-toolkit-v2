@@ -1,16 +1,28 @@
 import en from '@/messages/en.json';
+import fr from '@/messages/fr.json';
 import pt from '@/messages/pt.json';
 
 export const LOCALE_COOKIE = 'kit-locale';
-export const LOCALES = ['pt', 'en'] as const;
+export const LOCALES = ['pt', 'en', 'fr'] as const;
 export type Locale = (typeof LOCALES)[number];
+
+/**
+ * The languages of the interface, in the order the language menu lists them.
+ * `name` is written in the language itself, `tag` goes on `<html lang>` and on the menu
+ * item, `intl` is the locale used to format dates and numbers.
+ */
+export const LOCALE_OPTIONS: Record<Locale, { name: string; tag: string; intl: string }> = {
+  pt: { name: 'Português', tag: 'pt', intl: 'pt-PT' },
+  en: { name: 'English', tag: 'en', intl: 'en-GB' },
+  fr: { name: 'Français', tag: 'fr', intl: 'fr-FR' },
+};
 
 export type Messages = typeof pt;
 
-const catalogs: Record<Locale, Messages> = { pt, en };
+const catalogs: Record<Locale, Messages> = { pt, en, fr };
 
 export function isLocale(value: string | undefined | null): value is Locale {
-  return value === 'pt' || value === 'en';
+  return typeof value === 'string' && (LOCALES as readonly string[]).includes(value);
 }
 
 export function resolveLocale(value?: string | null): Locale {

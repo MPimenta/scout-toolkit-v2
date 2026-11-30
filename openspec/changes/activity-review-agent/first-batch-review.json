@@ -1,0 +1,856 @@
+{
+ "version": 1,
+ "model": "claude-code (manual review)",
+ "rubric_version": "1.0",
+ "proposals": [
+  {
+   "external_id": "ATV-0002",
+   "name": "1,2,3 Gesto",
+   "fingerprint": "fa4d17dce362fcd51bdb23d959acb31f8e735ca0495120cb35cef49690da5896",
+   "summary": "Objetivos e riscos coerentes com o jogo; sem alterações além da verificação automática dos desafios.",
+   "findings": [
+    {
+     "dimension": "challenges",
+     "kind": "add",
+     "source": "rule",
+     "target": "TU-A",
+     "age_group": "cub_scouts",
+     "current_value": null,
+     "suggested_value": "TU-A Avalia em divisão uma grande atividade.",
+     "rationale": "A atividade tem todos os objetivos que o desafio TU-A exige (1S.1).",
+     "confidence": "high",
+     "severity": "low"
+    }
+   ]
+  },
+  {
+   "external_id": "ATV-0003",
+   "name": "Family Feud",
+   "fingerprint": "cc90569379ee29419d6e947bcd3e08958a43e590136e641821a1402b3aa6b28a",
+   "summary": "Ligações e riscos adequados a um jogo de perguntas por equipas; sem alterações.",
+   "findings": []
+  },
+  {
+   "external_id": "ATV-0004",
+   "name": "Corrida de Carroças",
+   "fingerprint": "e56f7f1836d55bef673abc924b19e234e5e2676a90a6343df4d3f20f66a608d4",
+   "summary": "Riscos bem descritos. O objetivo de liderança de equipas em projetos não é exercitado: os papéis rodam, mas ninguém lidera.",
+   "findings": [
+    {
+     "dimension": "objectives",
+     "kind": "remove",
+     "source": "model",
+     "target": "4S.2.2-3",
+     "age_group": "scouts",
+     "suggested_value": null,
+     "rationale": "A atividade é uma estafeta com papéis rotativos (piloto/cavalos) e não pede a ninguém que lidere a equipa nem um projeto. O objetivo 4S.2.2-3 («Liderar equipas em projetos») não tem suporte no texto.",
+     "confidence": "medium",
+     "severity": "low"
+    },
+    {
+     "dimension": "objectives",
+     "kind": "remove",
+     "source": "model",
+     "target": "4S.2.2-3",
+     "age_group": "adventurers",
+     "suggested_value": null,
+     "rationale": "Mesma razão que na Tribo de Escoteiros: a rotação de papéis não é liderança de um projeto. Se se quiser manter, o debriefing teria de pedir a um elemento que coordene a estratégia.",
+     "confidence": "medium",
+     "severity": "low"
+    }
+   ]
+  },
+  {
+   "external_id": "ATV-0005",
+   "name": "Vara Antigravidade",
+   "fingerprint": "567a7a0c4e46c6e3e6ee21eb54c6beae17109d4efa5894c0b7d7f3405cdaadb7",
+   "summary": "Boa mitigação e riscos específicos. O objetivo 4A.1 (ouvir críticas) para a Alcateia não é exercitado.",
+   "findings": [
+    {
+     "dimension": "challenges",
+     "kind": "remove",
+     "source": "rule",
+     "target": "TU-J",
+     "age_group": "adventurers",
+     "current_value": "TU-J Participa numa avaliação de uma atividade de pelo menos 4 dias, dando e recebendo feedback sobre o trabalho das varias equipas envolvidas, de forma assertiva e empática e identificando ações de melhoria para o futuro.",
+     "suggested_value": null,
+     "rationale": "O desafio TU-J exige os objetivos 1S.2, 1S.3, 1S.4, 4A.1 e a atividade só cobre 25% deles.",
+     "confidence": "high",
+     "severity": "low"
+    },
+    {
+     "dimension": "objectives",
+     "kind": "remove",
+     "source": "model",
+     "target": "4A.1",
+     "age_group": "cub_scouts",
+     "suggested_value": null,
+     "rationale": "O jogo trabalha cooperação e comunicação; não há momento em que os Lobitos recebam críticas. Quem fala e ouve (1S.1) e a frustração já estão cobertos por outros objetivos.",
+     "confidence": "medium",
+     "severity": "low"
+    }
+   ]
+  },
+  {
+   "external_id": "ATV-0006",
+   "name": "Jogo do Kim",
+   "fingerprint": "4aaa4406eb7d7f359b00fa300c765b2d77ecac6008a4e88f03bd929ccf17eaa8",
+   "summary": "A mitigação física diz para não usar objetos cortantes, mas a lista de materiais sugere canivete e fósforos: o texto contradiz-se.",
+   "findings": [
+    {
+     "dimension": "risks",
+     "kind": "change",
+     "source": "model",
+     "target": "physical_mitigation",
+     "age_group": null,
+     "suggested_value": "Não usar objetos cortantes, frágeis ou perigosos (por exemplo canivete ou fósforos); usar réplicas ou objetos inofensivos (bússola, apito, corda, colher). Os objetos ficam sobre a mesa e só o dirigente os manuseia ao tapar e destapar. Contar os objetos no fim.",
+     "rationale": "A lista de materiais dá como exemplo «canivete» e «fósforos» e a mitigação diz para não usar objetos cortantes. É preciso uma regra única e concreta (COD-10, ORI-3). Sugere-se manter a mitigação mas tornar explícito o que fazer com objetos potencialmente perigosos. O texto dos materiais deve ser ajustado à parte.",
+     "confidence": "high",
+     "severity": "medium"
+    }
+   ]
+  },
+  {
+   "external_id": "ATV-0008",
+   "name": "O Urso Adormecido",
+   "fingerprint": "46d94c26276e9a13cbf7991fdc9ff58d79945a11f7dcedf66e42f3ffab57fb4d",
+   "summary": "Vendar é opcional e há troca de papéis (boa mitigação). O objetivo 4A.1 (ouvir críticas) não é exercitado.",
+   "findings": [
+    {
+     "dimension": "objectives",
+     "kind": "remove",
+     "source": "model",
+     "target": "4A.1",
+     "age_group": "cub_scouts",
+     "suggested_value": null,
+     "rationale": "Não há críticas nem feedback no jogo; o que se pratica é silêncio, escuta e controlo do movimento. 5F.1 (sentidos e competências motoras) e 8S.2.1 (regras) já o cobrem.",
+     "confidence": "medium",
+     "severity": "low"
+    }
+   ]
+  },
+  {
+   "external_id": "ATV-0009",
+   "name": "Barra do Lenço",
+   "fingerprint": "0a3737adf0b7a95aac61785a74e3b5990ed3491479c5cdb0c41cdcbef0f4be8e",
+   "summary": "Risco físico alto-médio bem mitigado (toque no ombro, emparelhar por idade e altura); sem alterações.",
+   "findings": [
+    {
+     "dimension": "challenges",
+     "kind": "add",
+     "source": "rule",
+     "target": "EVAS-B",
+     "age_group": "cub_scouts",
+     "current_value": null,
+     "suggested_value": "EVAS-B Participa com sucesso em 3 jogos do KIM que estimulem os sentidos e competências motoras.\n\nPor exemplo, jogos de camuflagem/aproximação, notas musicais com vários instrumentos, memória visual com vários objetos numa sala, identificar objetos pelo tacto, cheiros de alimentos ou produtos não tóxicos, detetar diferentes sabores de ingredientes).",
+     "rationale": "A atividade tem todos os objetivos que o desafio EVAS-B exige (5F.1).",
+     "confidence": "high",
+     "severity": "low"
+    }
+   ]
+  },
+  {
+   "external_id": "ATV-0010",
+   "name": "Corrida de Centopeias",
+   "fingerprint": "a4b5865832660952f8719a89fffb7f0dc20289bd95de27ce26d665903ce5ccd8",
+   "summary": "Riscos e objetivos adequados; sem alterações além da verificação automática dos desafios.",
+   "findings": [
+    {
+     "dimension": "challenges",
+     "kind": "add",
+     "source": "rule",
+     "target": "EVAS-B",
+     "age_group": "cub_scouts",
+     "current_value": null,
+     "suggested_value": "EVAS-B Participa com sucesso em 3 jogos do KIM que estimulem os sentidos e competências motoras.\n\nPor exemplo, jogos de camuflagem/aproximação, notas musicais com vários instrumentos, memória visual com vários objetos numa sala, identificar objetos pelo tacto, cheiros de alimentos ou produtos não tóxicos, detetar diferentes sabores de ingredientes).",
+     "rationale": "A atividade tem todos os objetivos que o desafio EVAS-B exige (5F.1).",
+     "confidence": "high",
+     "severity": "low"
+    },
+    {
+     "dimension": "challenges",
+     "kind": "add",
+     "source": "rule",
+     "target": "TU-A",
+     "age_group": "cub_scouts",
+     "current_value": null,
+     "suggested_value": "TU-A Avalia em divisão uma grande atividade.",
+     "rationale": "A atividade tem todos os objetivos que o desafio TU-A exige (1S.1).",
+     "confidence": "high",
+     "severity": "low"
+    }
+   ]
+  },
+  {
+   "external_id": "ATV-0011",
+   "name": "Calculadora",
+   "fingerprint": "36bafe7ad5cf1e0c87c3ab4755e280fe040faca6bca5860fa036c823c1da1837",
+   "summary": "Objetivos e riscos adequados a um desafio de planeamento e tempo; sem alterações além da verificação automática dos desafios.",
+   "findings": [
+    {
+     "dimension": "challenges",
+     "kind": "add",
+     "source": "rule",
+     "target": "CC-A",
+     "age_group": "cub_scouts",
+     "current_value": null,
+     "suggested_value": "CC-A Partilha algo com a tua divisão.\n\nPodes, por exemplo, trazer um lanche saudável para todos, ensinar um jogo novo que tenhas aprendido, etc.",
+     "rationale": "A atividade tem todos os objetivos que o desafio CC-A exige (4E.1.1, 4S.2.1).",
+     "confidence": "high",
+     "severity": "low"
+    }
+   ]
+  },
+  {
+   "external_id": "ATV-0013",
+   "name": "A bola de golfe",
+   "fingerprint": "85fa3afb856845c7322eada7bc7aa8133c1bd8a9ef11e7381016da7bab266109",
+   "summary": "Risco psicológico alto-médio bem identificado e com mitigação concreta (voluntários, paragem a pedido, debriefing); sem alterações.",
+   "findings": []
+  },
+  {
+   "external_id": "ATV-0014",
+   "name": "Aviões de papel",
+   "fingerprint": "298e53fb59bdf1d48aa3fb2fea8d6c1378118e997036a58adc011c9114308f92",
+   "summary": "O desafio EVAS-M está ligado à divisão do Clã, mas a atividade não é para o Clã e não tem objetivos para essa divisão.",
+   "findings": [
+    {
+     "dimension": "challenges",
+     "kind": "remove",
+     "source": "model",
+     "target": "EVAS-M",
+     "age_group": "rovers",
+     "suggested_value": null,
+     "rationale": "A atividade só tem objetivos e divisões Alcateia, Escoteiros e Exploradores, mas guarda o desafio EVAS-M do Clã. Sem objetivos do Clã, o desafio não tem suporte.",
+     "confidence": "high",
+     "severity": "low"
+    }
+   ]
+  },
+  {
+   "external_id": "ATV-0015",
+   "name": "Bola ao centro",
+   "fingerprint": "810ea9ad288779e24fd9b7dedc7f776cee934f5df74c8746de7115007ca5063f",
+   "summary": "Risco físico médio bem mitigado (piso, bolas macias, sem empurrar); sem alterações.",
+   "findings": []
+  },
+  {
+   "external_id": "ATV-0017",
+   "name": "Quebrar o gelo com dança",
+   "fingerprint": "d80f634fa6896b571d2cdab1be798892db1e82c9ca1836d52cb4205b767244b0",
+   "summary": "Riscos coerentes e sem eliminação; o objetivo 4A.1 (ouvir críticas) não é exercitado na Alcateia.",
+   "findings": [
+    {
+     "dimension": "challenges",
+     "kind": "add",
+     "source": "rule",
+     "target": "CR-D",
+     "age_group": "cub_scouts",
+     "current_value": null,
+     "suggested_value": "CR-D Faz um trabalho manual à tua escolha para ajudar a decorar o espaço da tua divisão ou pequeno grupo.",
+     "rationale": "A atividade tem todos os objetivos que o desafio CR-D exige (2A.1).",
+     "confidence": "high",
+     "severity": "low"
+    },
+    {
+     "dimension": "objectives",
+     "kind": "remove",
+     "source": "model",
+     "target": "4A.1",
+     "age_group": "cub_scouts",
+     "suggested_value": null,
+     "rationale": "Os Lobitos criam e repetem passos de dança; ninguém lhes faz críticas. Lidar com erros com riso é gestão emocional, que já aparece noutros objetivos, e não «ouvir críticas».",
+     "confidence": "medium",
+     "severity": "low"
+    }
+   ]
+  },
+  {
+   "external_id": "ATV-0018",
+   "name": "Roda dos superpoderes (elogios)",
+   "fingerprint": "fb36f4b9a297b73edfe916a93863ac67df917b1aa5d64205859b9e4690cdfe17",
+   "summary": "Risco psicológico identificado e mitigação concreta (ordem fixa, passar a vez); sem alterações.",
+   "findings": []
+  },
+  {
+   "external_id": "ATV-0019",
+   "name": "Carpe diem - Gestão de ansiedade com o futuro",
+   "fingerprint": "c66ad0333ccedf4e213b5b11cdbd4d80e9b350dc5b3979c536808cbe4567072b",
+   "summary": "Objetivos adequados e risco psicológico bem mitigado; sem alterações.",
+   "findings": [
+    {
+     "dimension": "risks",
+     "kind": "note",
+     "source": "rule",
+     "target": "physical_mitigation",
+     "age_group": null,
+     "current_value": null,
+     "suggested_value": null,
+     "rationale": "Esta mitigação do risco físico repete-se igual em 6 atividades; provavelmente é genérica.",
+     "confidence": "high",
+     "severity": "low"
+    }
+   ]
+  },
+  {
+   "external_id": "ATV-0020",
+   "name": "O Círculo Envenenado",
+   "fingerprint": "8bba56ac7d9c9b758d7c85efa38ef9913997c0e1814c74f06a93e5f27bbd96dc",
+   "summary": "Risco físico e psicológico coerentes com o jogo; sem alterações.",
+   "findings": []
+  },
+  {
+   "external_id": "ATV-0021",
+   "name": "Estafeta do Salva-Vidas",
+   "fingerprint": "fd3b5fc263478b594b7495b0055c90018ea40a16ed5fcf4a09d217bd640cd4d3",
+   "summary": "Risco da corda bem tratado (zona livre, sem pesos, sem enrolar ao corpo); sem alterações.",
+   "findings": []
+  },
+  {
+   "external_id": "ATV-0022",
+   "name": "A Teia de Aranha",
+   "fingerprint": "582f0c04feb874029ef4ff44474e903136957d1c317ee9b6ff0a0e1ef288ce86",
+   "summary": "Contacto físico e levantamento bem tratados (apoiantes, consentimento, altura máxima); sem alterações.",
+   "findings": []
+  },
+  {
+   "external_id": "ATV-0023",
+   "name": "Estafeta do Saco de Cama",
+   "fingerprint": "59a3b11ead2b19c10ab6214f55d9ebdfc75b8c629ec706d7dd9b21a0034c9ccf",
+   "summary": "Os desafios do Clã estão ligados mas a atividade não é para o Clã e não tem objetivos para essa divisão.",
+   "findings": [
+    {
+     "dimension": "challenges",
+     "kind": "remove",
+     "source": "model",
+     "target": "TU-O",
+     "age_group": "rovers",
+     "suggested_value": null,
+     "rationale": "A atividade só tem objetivos para Alcateia, Escoteiros e Exploradores; o desafio TU-O do Clã não tem suporte.",
+     "confidence": "high",
+     "severity": "low"
+    },
+    {
+     "dimension": "challenges",
+     "kind": "remove",
+     "source": "model",
+     "target": "EVAS-M",
+     "age_group": "rovers",
+     "suggested_value": null,
+     "rationale": "A atividade só tem objetivos para Alcateia, Escoteiros e Exploradores; o desafio EVAS-M do Clã não tem suporte.",
+     "confidence": "high",
+     "severity": "low"
+    }
+   ]
+  },
+  {
+   "external_id": "ATV-0024",
+   "name": "Jogo do Nó Rápido",
+   "fingerprint": "940676633faa0bbb674fe786494272e8081d5ae74f45f60afd33826a86d49a08",
+   "summary": "Objetivos de técnica e riscos coerentes; sem alterações.",
+   "findings": []
+  },
+  {
+   "external_id": "ATV-0025",
+   "name": "Navegador Cego",
+   "fingerprint": "7c09131d2c09d96aa078714e79d7b0ffae1ee0a1e4230448d56736506a737e98",
+   "summary": "Vendar é opcional, há adulto no percurso e papéis rodados (COD-1, POL-3); sem alterações.",
+   "findings": [
+    {
+     "dimension": "challenges",
+     "kind": "add",
+     "source": "rule",
+     "target": "CC-A",
+     "age_group": "cub_scouts",
+     "current_value": null,
+     "suggested_value": "CC-A Partilha algo com a tua divisão.\n\nPodes, por exemplo, trazer um lanche saudável para todos, ensinar um jogo novo que tenhas aprendido, etc.",
+     "rationale": "A atividade tem todos os objetivos que o desafio CC-A exige (4E.1.1, 4S.2.1).",
+     "confidence": "high",
+     "severity": "low"
+    },
+    {
+     "dimension": "challenges",
+     "kind": "add",
+     "source": "rule",
+     "target": "TU-A",
+     "age_group": "cub_scouts",
+     "current_value": null,
+     "suggested_value": "TU-A Avalia em divisão uma grande atividade.",
+     "rationale": "A atividade tem todos os objetivos que o desafio TU-A exige (1S.1).",
+     "confidence": "high",
+     "severity": "low"
+    }
+   ]
+  },
+  {
+   "external_id": "ATV-0026",
+   "name": "Fogo Sem Fósforos",
+   "fingerprint": "852451d6f169149fd1330b2a4bf8426020d97d9671a6ca2a7b796de26d22ffbf",
+   "summary": "Risco de fogo alto, bem mitigado (idade mínima, um dirigente por equipa, água, vigilância). Dois objetivos ambientais têm pouco suporte no texto.",
+   "findings": [
+    {
+     "dimension": "challenges",
+     "kind": "remove",
+     "source": "rule",
+     "target": "TU-M",
+     "age_group": "rovers",
+     "current_value": "TU-M Define um plano pessoal de desenvolvimento, com duração minima de 3 meses, que te permita desenvolver ou melhorar uma competência ou habilidade. Ajusta o plano de forma a obteres sucesso.",
+     "suggested_value": null,
+     "rationale": "O desafio TU-M exige os objetivos 3I.3-4, 4I.4, 6C.4 e a atividade só cobre 33% deles.",
+     "confidence": "high",
+     "severity": "low"
+    },
+    {
+     "dimension": "challenges",
+     "kind": "remove",
+     "source": "rule",
+     "target": "TU-O",
+     "age_group": "rovers",
+     "current_value": "TU-O Prepara e realiza uma atividade, com duração minima de 4 noites, a uma distância superior a 100 km da sede em que tu garantas a tua autonomia pessoal, de recursos materiais e financeiros.",
+     "suggested_value": null,
+     "rationale": "O desafio TU-O exige os objetivos 4C.1, 4C.2, 4C.3 e a atividade só cobre 0% deles.",
+     "confidence": "high",
+     "severity": "low"
+    },
+    {
+     "dimension": "challenges",
+     "kind": "remove",
+     "source": "rule",
+     "target": "VAL-G",
+     "age_group": "scouts",
+     "current_value": "VAL-G Acumula 18 noites de campo (tenda ou abrigo) em atividade na tua divisão atual, cumprindo o Código de Campo da AEP.",
+     "suggested_value": null,
+     "rationale": "O desafio VAL-G exige os objetivos 1E.2, 4C.2, 4C.3 e a atividade só cobre 33% deles.",
+     "confidence": "high",
+     "severity": "low"
+    },
+    {
+     "dimension": "objectives",
+     "kind": "remove",
+     "source": "model",
+     "target": "7S.1.2",
+     "age_group": "scouts",
+     "suggested_value": null,
+     "rationale": "O texto só menciona «deixar o local como o encontrámos» no fecho. Identificar os impactos do estilo de vida no ambiente não é trabalhado; o foco é técnica de fogo, paciência e segurança.",
+     "confidence": "medium",
+     "severity": "low"
+    },
+    {
+     "dimension": "objectives",
+     "kind": "remove",
+     "source": "model",
+     "target": "7S.1.3",
+     "age_group": "adventurers",
+     "suggested_value": null,
+     "rationale": "Analisar o estilo de vida e implementar ações de desenvolvimento sustentável não é exercitado numa atividade de acender fogo com pederneira; no máximo há uma referência final a deixar o local limpo.",
+     "confidence": "medium",
+     "severity": "low"
+    }
+   ]
+  },
+  {
+   "external_id": "ATV-0027",
+   "name": "Todos a Bordo",
+   "fingerprint": "7659471de80c0e5c18c2f3b4901ebd7bd1675ec21f43c45af66eb4a5fe807db3",
+   "summary": "Contacto próximo com mitigação concreta (sem obrigar a tocar, parar se escorregar); sem alterações além da verificação automática dos desafios.",
+   "findings": [
+    {
+     "dimension": "challenges",
+     "kind": "remove",
+     "source": "rule",
+     "target": "TU-H",
+     "age_group": "scouts",
+     "current_value": "TU-H Identifica um assunto com o qual sintas dificuldade e define ações para ultrapassar a dificuldade, ajusta as ações de forma a obter sucesso.",
+     "suggested_value": null,
+     "rationale": "O desafio TU-H exige os objetivos 3I.2, 4I.2, 4I.3 e a atividade só cobre 33% deles.",
+     "confidence": "high",
+     "severity": "low"
+    }
+   ]
+  },
+  {
+   "external_id": "ATV-0028",
+   "name": "A Cauda do Dragão",
+   "fingerprint": "c5e5e994c1af81aeb7cb9b0371836615375f6c02ea833ac0cfffdd927b0ea10b",
+   "summary": "A mitigação é boa (andar depressa, sem agarrar o corpo, parar se alguém cair), o que não corresponde ao nível «alto»; o desafio do Clã não tem objetivos do Clã.",
+   "findings": [
+    {
+     "dimension": "risks",
+     "kind": "change",
+     "source": "model",
+     "target": "physical_risk_level",
+     "age_group": null,
+     "suggested_value": "medium_high",
+     "rationale": "O nível «alto» da escala é para risco de lesão grave mesmo com cuidados. Aqui o risco são colisões e quedas em cadeia a andar depressa em piso plano, que a mitigação cobre; é comparável à Barra do Lenço (médio a alto).",
+     "confidence": "medium",
+     "severity": "low"
+    },
+    {
+     "dimension": "challenges",
+     "kind": "remove",
+     "source": "model",
+     "target": "EVAS-M",
+     "age_group": "rovers",
+     "suggested_value": null,
+     "rationale": "A atividade só tem objetivos para Alcateia, Escoteiros e Exploradores; o desafio EVAS-M do Clã não tem suporte.",
+     "confidence": "high",
+     "severity": "low"
+    }
+   ]
+  },
+  {
+   "external_id": "ATV-0029",
+   "name": "Corrida de Macas",
+   "fingerprint": "a5a4082e1d2eb70b54c198d7b1733011650cc1f422513ca712a5320808b3fdc1",
+   "summary": "Risco físico alto (transporte de uma pessoa) com ferido voluntário e leve, andar sem correr e dirigentes ao lado; sem alterações.",
+   "findings": []
+  },
+  {
+   "external_id": "ATV-0030",
+   "name": "Transporte da Haste de Bandeira",
+   "fingerprint": "55f26f1b45c951c3392cd154066d77ea6b13d6cfb09d958bdf6f55860804f000",
+   "summary": "Riscos e objetivos coerentes; sem alterações.",
+   "findings": []
+  },
+  {
+   "external_id": "ATV-0031",
+   "name": "Estafeta de Sinalética",
+   "fingerprint": "eb64bb4d63399888926f975320e0c29f4e84e1e4ee70a17a841eb2da85ab7c4d",
+   "summary": "Objetivos de comunicação e códigos coerentes; riscos baixos e adequados; sem alterações.",
+   "findings": []
+  },
+  {
+   "external_id": "ATV-0032",
+   "name": "Corrida de Troncos",
+   "fingerprint": "d4bd9937f908e9083179101194873fdcee66b6cb92bc0fe444df3a8761432382",
+   "summary": "Mitigação física forte (troncos leves, calçado, parar se rolar). O nível «alto» parece exagerado para esta mitigação.",
+   "findings": [
+    {
+     "dimension": "risks",
+     "kind": "change",
+     "source": "model",
+     "target": "physical_risk_level",
+     "age_group": null,
+     "suggested_value": "medium_high",
+     "rationale": "Com troncos limitados a 10 kg por pessoa, calçado fechado, terreno plano, equipas de 4 a 6 e dirigente ao lado, o risco residual é de pés esmagados ou tropeções, o que corresponde ao nível médio a alto. «Alto» fica para risco de lesão grave mesmo com cuidados.",
+     "confidence": "medium",
+     "severity": "low"
+    }
+   ]
+  },
+  {
+   "external_id": "ATV-0033",
+   "name": "Caminhada por Rumo de Bússola",
+   "fingerprint": "651bb814cfe349cbd71b522fd2c8eabd370ddaa941261d20a184c9f08f600ea0",
+   "summary": "Objetivos e riscos adequados; sem alterações.",
+   "findings": []
+  },
+  {
+   "external_id": "ATV-0034",
+   "name": "Jogo do Kim Tátil",
+   "fingerprint": "498361e7429667fc433cead7d368cdd6e49eb01acbb6a12f439b61718270042e",
+   "summary": "Riscos específicos e mitigação concreta (objetos seguros, poder recusar); sem alterações além da verificação automática dos desafios.",
+   "findings": [
+    {
+     "dimension": "challenges",
+     "kind": "add",
+     "source": "rule",
+     "target": "EVAS-B",
+     "age_group": "cub_scouts",
+     "current_value": null,
+     "suggested_value": "EVAS-B Participa com sucesso em 3 jogos do KIM que estimulem os sentidos e competências motoras.\n\nPor exemplo, jogos de camuflagem/aproximação, notas musicais com vários instrumentos, memória visual com vários objetos numa sala, identificar objetos pelo tacto, cheiros de alimentos ou produtos não tóxicos, detetar diferentes sabores de ingredientes).",
+     "rationale": "A atividade tem todos os objetivos que o desafio EVAS-B exige (5F.1).",
+     "confidence": "high",
+     "severity": "low"
+    }
+   ]
+  },
+  {
+   "external_id": "ATV-0035",
+   "name": "Triângulo Cego",
+   "fingerprint": "c0287b0b6e9a1e2e9a273d280b528f301355138ed58a6a2de60b1e7cb5663201",
+   "summary": "Venda opcional, adulto atento e papéis rodados; sem alterações.",
+   "findings": []
+  },
+  {
+   "external_id": "ATV-0036",
+   "name": "Corrida de Quadrigas Romanas",
+   "fingerprint": "62d2ca7fb48dc6219898a4edbd33d3ab963e8f062ef761a9a05119c20909ea9a",
+   "summary": "Risco físico alto com verificação das amarras, capacete e condutor voluntário; sem alterações.",
+   "findings": []
+  },
+  {
+   "external_id": "ATV-0037",
+   "name": "Pista de Memória",
+   "fingerprint": "72cea1f72b487f50bbf055741b21e3ed8fc1b01a80e4d4ef69b33626511c5cde",
+   "summary": "Atividade para a Alcateia e Tribo em percurso exterior: a mitigação física não refere adultos nem supervisão.",
+   "findings": [
+    {
+     "dimension": "risks",
+     "kind": "change",
+     "source": "model",
+     "target": "physical_mitigation",
+     "age_group": null,
+     "suggested_value": "Percurso reconhecido e sem buracos; ir em passo normal. Pelo menos dois adultos: um acompanha cada patrulha a distância e outro fica no ponto de partida e de chegada. Nenhuma patrulha da Alcateia fica sem adulto por perto; contar as patrulhas à saída e à chegada.",
+     "rationale": "A atividade é para a Alcateia e a Tribo de Escoteiros, num percurso exterior em que as patrulhas andam sem tirar notas e em terreno irregular. A mitigação não indica quem supervisiona (COD-10, PPJ-1, PPJ-3), apesar de o risco físico ser médio.",
+     "confidence": "medium",
+     "severity": "medium"
+    }
+   ]
+  },
+  {
+   "external_id": "ATV-0038",
+   "name": "Nós Gigantes",
+   "fingerprint": "d81560a3dec6c1ba737481babb02014049658530158d92dc2549634ba967fc1a",
+   "summary": "Riscos coerentes com o material pesado; sem alterações.",
+   "findings": []
+  },
+  {
+   "external_id": "ATV-0039",
+   "name": "Estafeta de Baldes",
+   "fingerprint": "b14669c805eaab4a64da1c9ffc5095a0f3995c7694ab3d73871245f46628799a",
+   "summary": "Riscos e mitigação coerentes com um jogo de água; sem alterações além da verificação automática dos desafios.",
+   "findings": [
+    {
+     "dimension": "challenges",
+     "kind": "add",
+     "source": "rule",
+     "target": "EVAS-B",
+     "age_group": "cub_scouts",
+     "current_value": null,
+     "suggested_value": "EVAS-B Participa com sucesso em 3 jogos do KIM que estimulem os sentidos e competências motoras.\n\nPor exemplo, jogos de camuflagem/aproximação, notas musicais com vários instrumentos, memória visual com vários objetos numa sala, identificar objetos pelo tacto, cheiros de alimentos ou produtos não tóxicos, detetar diferentes sabores de ingredientes).",
+     "rationale": "A atividade tem todos os objetivos que o desafio EVAS-B exige (5F.1).",
+     "confidence": "high",
+     "severity": "low"
+    }
+   ]
+  },
+  {
+   "external_id": "ATV-0040",
+   "name": "Travessia do Poço dos Jacarés",
+   "fingerprint": "9c1a10a8d41235d50ddb7b5dc935a96a5a5b64a85ea1d991a6b44317135c3c8a",
+   "summary": "Risco físico bem mitigado (altura máxima, cepos fixos, apoio). A mitigação psicológica é uma frase só, para um risco que o texto considera médio.",
+   "findings": [
+    {
+     "dimension": "risks",
+     "kind": "change",
+     "source": "model",
+     "target": "psychological_mitigation",
+     "age_group": null,
+     "suggested_value": "Quem tem medo pode ter outro papel (guia, vigia de tábuas, quem dá instruções) e ninguém é obrigado a atravessar de uma forma específica; a patrulha decide em conjunto a ordem, sem pressão sobre quem hesita; o dirigente observa quem parece inseguro e oferece uma alternativa mais fácil (menos distância ou apoio); no debriefing valoriza-se quem ajudou, não quem foi mais rápido.",
+     "rationale": "O risco descrito inclui «medo de cair» e «pressão do grupo», e a mitigação só diz que quem tem medo pode ter outro papel. Faltam regras concretas de inclusão e de pressão (ORI-1, ORI-2, POL-3).",
+     "confidence": "medium",
+     "severity": "low"
+    }
+   ]
+  },
+  {
+   "external_id": "ATV-0041",
+   "name": "Pistas de Animais",
+   "fingerprint": "ab8ba6daac8af8617de9da766a32d635278231e8d20bf3a922765171e17f4579",
+   "summary": "Objetivos e riscos coerentes com uma atividade de observação; sem alterações.",
+   "findings": []
+  },
+  {
+   "external_id": "ATV-0042",
+   "name": "Braço de ferro Cooperativo",
+   "fingerprint": "1cf3312511feac313d496e14d94c033ab979460c2f9a15f800c6193137092ada",
+   "summary": "Riscos coerentes com a dinâmica (sem vencidos, parar se doer); sem alterações.",
+   "findings": []
+  },
+  {
+   "external_id": "ATV-0043",
+   "name": "Malabarismo com Balões",
+   "fingerprint": "277c15340389866f0e80e897e813934674de76e5a0613e2f4f06b5b2b0d8900a",
+   "summary": "Risco de látex tratado e mitigação concreta; sem alterações.",
+   "findings": []
+  },
+  {
+   "external_id": "ATV-0044",
+   "name": "Corrida do Nó de Lais de Guia",
+   "fingerprint": "b89d045f723aeb9b7555a9055fcd78fb58886246587382450f1ab1bd574f3dde",
+   "summary": "Mitigação concreta e adequada ao uso do nó; sem alterações.",
+   "findings": []
+  },
+  {
+   "external_id": "ATV-0045",
+   "name": "Equilíbrio de Cabo de Vassoura",
+   "fingerprint": "40ccb0649bd8d140dace6fbfbc6854f9d272910785549069bb040e77a1128251",
+   "summary": "O jogo elimina quem deixa cair o cabo, mas a mitigação diz «sem eliminação humilhante» sem dizer o que fazem os eliminados. O objetivo 4A.1 não é exercitado na Alcateia.",
+   "findings": [
+    {
+     "dimension": "risks",
+     "kind": "change",
+     "source": "model",
+     "target": "psychological_mitigation",
+     "age_group": null,
+     "suggested_value": "Quem deixa cair o cabo não fica parado: passa a observador ou ajudante (por exemplo, verifica quem mantém o equilíbrio ou conta o tempo) e pode voltar a tentar na ronda seguinte; valorizar o progresso pessoal e não só o último a ficar; não comparar publicamente quem caiu primeiro (COD-8, POL-3).",
+     "rationale": "As instruções eliminam quem deixa cair o cabo e o jogo termina com «o último» a ganhar. A mitigação «sem eliminação humilhante» não diz como se evita a exclusão dos primeiros a sair (COD-8, POL-3, ORI-3).",
+     "confidence": "medium",
+     "severity": "low"
+    },
+    {
+     "dimension": "objectives",
+     "kind": "remove",
+     "source": "model",
+     "target": "4A.1",
+     "age_group": "cub_scouts",
+     "suggested_value": null,
+     "rationale": "Ninguém faz críticas aos Lobitos neste jogo; o que se trabalha é equilíbrio, concentração e lidar com a queda do cabo, já cobertos por 5F.1 e 6C.1.",
+     "confidence": "medium",
+     "severity": "low"
+    }
+   ]
+  },
+  {
+   "external_id": "ATV-0046",
+   "name": "Montagem de Tenda Vendada",
+   "fingerprint": "b4d21cd8a19d9eb61ce33ad00838264ddf8e59982737f0eefd9472fe52a49e7f",
+   "summary": "Venda opcional, martelos só com quem vê e adulto atento; sem alterações.",
+   "findings": []
+  },
+  {
+   "external_id": "ATV-0047",
+   "name": "Corrida de Lagartas",
+   "fingerprint": "d4aba646c2d6c1b94a57087143a92c7c041dce1e69e6a373926ea60de3d705a2",
+   "summary": "Risco físico e psicológico coerentes; sem alterações.",
+   "findings": []
+  },
+  {
+   "external_id": "ATV-0048",
+   "name": "Estafeta dos Pontos Cardeais",
+   "fingerprint": "e331b29b85140e16b4f0a14029a1a72d3c126a950e515ddfe736156cb8a20d43",
+   "summary": "Riscos coerentes com o jogo; sem alterações.",
+   "findings": []
+  },
+  {
+   "external_id": "ATV-0049",
+   "name": "Volta Tonta (Dizzy Izzy)",
+   "fingerprint": "c38b51aa23987c7d339a97f7f1b1fbe44028cf8c9637d7eb49c564f2004d7aed",
+   "summary": "Risco de tonturas bem identificado, 3 voltas, relva e adulto; o desafio do Clã não tem objetivos do Clã.",
+   "findings": [
+    {
+     "dimension": "challenges",
+     "kind": "remove",
+     "source": "model",
+     "target": "EVAS-M",
+     "age_group": "rovers",
+     "suggested_value": null,
+     "rationale": "A atividade só tem objetivos para Alcateia, Escoteiros e Exploradores; o desafio EVAS-M do Clã não tem suporte.",
+     "confidence": "high",
+     "severity": "low"
+    }
+   ]
+  },
+  {
+   "external_id": "ATV-0050",
+   "name": "Nó Humano",
+   "fingerprint": "572ffbd8122f4731d9cc3f44dec95c30b983c24cf68a03294469e1e92da90226",
+   "summary": "Contacto físico com saída alternativa (lenço ou corda) e paragem a pedido; sem alterações além da verificação automática dos desafios.",
+   "findings": [
+    {
+     "dimension": "challenges",
+     "kind": "add",
+     "source": "rule",
+     "target": "TU-A",
+     "age_group": "cub_scouts",
+     "current_value": null,
+     "suggested_value": "TU-A Avalia em divisão uma grande atividade.",
+     "rationale": "A atividade tem todos os objetivos que o desafio TU-A exige (1S.1).",
+     "confidence": "high",
+     "severity": "low"
+    }
+   ]
+  },
+  {
+   "external_id": "ATV-0051",
+   "name": "Jogo de Kim Olfativo",
+   "fingerprint": "c42e387680d0b823c0ffd859a8c00e62292df34287e9dcd16b29da18e5006ae1",
+   "summary": "Alergias, frascos opacos e venda opcional; sem alterações.",
+   "findings": []
+  },
+  {
+   "external_id": "ATV-0052",
+   "name": "Estafeta de Amarrações",
+   "fingerprint": "5ad898f8e6a6bf8b404bf36d873637a3be92353b03d0610d3594947559f94d59",
+   "summary": "Riscos coerentes; o desafio do Clã não tem objetivos do Clã.",
+   "findings": [
+    {
+     "dimension": "challenges",
+     "kind": "remove",
+     "source": "model",
+     "target": "EVAS-M",
+     "age_group": "rovers",
+     "suggested_value": null,
+     "rationale": "A atividade só tem objetivos para Escoteiros e Exploradores; o desafio EVAS-M do Clã não tem suporte.",
+     "confidence": "high",
+     "severity": "low"
+    }
+   ]
+  },
+  {
+   "external_id": "ATV-0053",
+   "name": "20-20: Desenhar em 20 segundos",
+   "fingerprint": "476534ebb3264a2e60b669499d62599c0d5944f0d3d588f2f92017b7514fb1eb",
+   "summary": "Atividade criativa sem risco relevante, com mitigação psicológica concreta; sem alterações além da verificação automática dos desafios.",
+   "findings": [
+    {
+     "dimension": "challenges",
+     "kind": "remove",
+     "source": "rule",
+     "target": "CR-F",
+     "age_group": "scouts",
+     "current_value": "CR-F Assiste a uma apresentação artística sobre a qual tenhas interesse. Cria uma apresentação para o teu pequeno grupo ou divisão sobre a tua experiência.\n\nEsta apresentação artística pode ser, por exemplo, uma dança, teatro, cinema, música, artes plásticas, etc.",
+     "suggested_value": null,
+     "rationale": "O desafio CR-F exige os objetivos 2A.3 e a atividade só cobre 0% deles.",
+     "confidence": "high",
+     "severity": "low"
+    },
+    {
+     "dimension": "risks",
+     "kind": "note",
+     "source": "rule",
+     "target": "physical_mitigation",
+     "age_group": null,
+     "current_value": null,
+     "suggested_value": null,
+     "rationale": "Esta mitigação do risco físico repete-se igual em 6 atividades; provavelmente é genérica.",
+     "confidence": "high",
+     "severity": "low"
+    }
+   ]
+  },
+  {
+   "external_id": "ATV-0054",
+   "name": "3 Latas",
+   "fingerprint": "f5e0c0026a31330f9bf0fa241aec014d0936081b640a234865ebe083f1a2b402",
+   "summary": "Objetivos e riscos coerentes; sem alterações além da verificação automática dos desafios.",
+   "findings": [
+    {
+     "dimension": "challenges",
+     "kind": "remove",
+     "source": "rule",
+     "target": "CC-O",
+     "age_group": "rovers",
+     "current_value": "CC-O Coordena 6 equipas ou Grupos de Trabalho, ao longo do teu percurso escotista.",
+     "suggested_value": null,
+     "rationale": "O desafio CC-O exige os objetivos 4S.2.4 e a atividade só cobre 0% deles.",
+     "confidence": "high",
+     "severity": "low"
+    },
+    {
+     "dimension": "challenges",
+     "kind": "remove",
+     "source": "rule",
+     "target": "CR-N",
+     "age_group": "rovers",
+     "current_value": "CR-N Coordena um Grupo de Trabalho ou Projeto com duração minima de 6 meses.",
+     "suggested_value": null,
+     "rationale": "O desafio CR-N exige os objetivos 4I.4 e a atividade só cobre 0% deles.",
+     "confidence": "high",
+     "severity": "low"
+    }
+   ]
+  }
+ ]
+}

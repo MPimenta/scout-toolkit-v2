@@ -1,6 +1,7 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { queryKeys } from '@/lib/query-client';
 import { Program, ProgramEntry, toProgramDetail } from '../queries/useProgram';
+import { LocalizedError } from '@/lib/errors/client-error';
 
 /**
  * Interface for creating a new program
@@ -62,7 +63,7 @@ async function createProgram(data: CreateProgramData): Promise<Program> {
   });
 
   if (!response.ok) {
-    throw new Error(`Failed to create program: ${response.statusText}`);
+    throw new LocalizedError('errors.programCreate', `Failed to create program: ${response.statusText}`);
   }
 
   const result = await response.json();
@@ -84,7 +85,7 @@ async function updateProgram(id: string, data: UpdateProgramData): Promise<Progr
   });
 
   if (!response.ok) {
-    throw new Error(`Failed to update program: ${response.statusText}`);
+    throw new LocalizedError('errors.programUpdate', `Failed to update program: ${response.statusText}`);
   }
 
   const result = await response.json();
@@ -103,7 +104,7 @@ async function deleteProgram(id: string): Promise<void> {
   });
 
   if (!response.ok) {
-    throw new Error(`Failed to delete program: ${response.statusText}`);
+    throw new LocalizedError('errors.programDelete', `Failed to delete program: ${response.statusText}`);
   }
 }
 
@@ -122,7 +123,7 @@ async function createProgramEntry(programId: string, data: CreateProgramEntryDat
   });
 
   if (!response.ok) {
-    throw new Error(`Failed to create program entry: ${response.statusText}`);
+    throw new LocalizedError('errors.entryCreate', `Failed to create program entry: ${response.statusText}`);
   }
 
   return response.json();
@@ -144,7 +145,7 @@ async function updateProgramEntry(programId: string, entryId: string, data: Upda
   });
 
   if (!response.ok) {
-    throw new Error(`Failed to update program entry: ${response.statusText}`);
+    throw new LocalizedError('errors.entryUpdate', `Failed to update program entry: ${response.statusText}`);
   }
 
   return response.json();
@@ -163,7 +164,7 @@ async function deleteProgramEntry(programId: string, entryId: string): Promise<v
   });
 
   if (!response.ok) {
-    throw new Error(`Failed to delete program entry: ${response.statusText}`);
+    throw new LocalizedError('errors.entryDelete', `Failed to delete program entry: ${response.statusText}`);
   }
 }
 

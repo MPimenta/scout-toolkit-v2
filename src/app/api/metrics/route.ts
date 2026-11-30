@@ -7,6 +7,8 @@
 
 import { NextResponse } from 'next/server';
 import { db } from '@/lib/db/server';
+import { handleApiError } from '@/lib/errors';
+import { requireAdminApi } from '@/lib/auth/utils';
 
 /**
  * @swagger
@@ -94,6 +96,10 @@ const startTime = Date.now();
  * @returns {Promise<NextResponse>} Metrics response
  */
 export async function GET() {
+  // Process and system details are for admins only.
+  const gate = await requireAdminApi();
+  if (gate.error) return gate.error;
+
   try {
     const timestamp = new Date().toISOString();
     const uptime = Math.floor((Date.now() - startTime) / 1000);
@@ -158,20 +164,6 @@ export async function GET() {
     });
     
   } catch (error) {
-    console.error('Metrics collection failed:', error);
-    
-    return NextResponse.json(
-      {
-        error: 'Failed to collect metrics',
-        timestamp: new Date().toISOString(),
-      },
-      {
-        status: 500,
-        headers: {
-          'Content-Type': 'application/json',
-          'Cache-Control': 'no-cache, no-store, must-revalidate',
-        },
-      }
-    );
+    return handleApiError(error, 'Metrics collection failed:');
   }
 }

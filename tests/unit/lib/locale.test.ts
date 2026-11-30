@@ -5,16 +5,19 @@ describe('locale catalog', () => {
   it('defaults a missing cookie to pt', () => {
     expect(resolveLocale(undefined)).toBe('pt');
     expect(resolveLocale(null)).toBe('pt');
-    expect(resolveLocale('fr')).toBe('pt');
+    expect(resolveLocale('de')).toBe('pt');
+    expect(resolveLocale('')).toBe('pt');
   });
 
-  it('resolves kit-locale=en to en', () => {
+  it('resolves kit-locale=en to en and kit-locale=fr to fr', () => {
     expect(resolveLocale('en')).toBe('en');
+    expect(resolveLocale('fr')).toBe('fr');
   });
 
-  it('keeps Kit de Atividades identical in both catalogs', () => {
+  it('translates the product name in English and French', () => {
     expect(getMessages('pt').productName).toBe('Kit de Atividades');
-    expect(getMessages('en').productName).toBe('Kit de Atividades');
+    expect(getMessages('en').productName).toBe('Activity Kit');
+    expect(getMessages('fr').productName).toBe('Kit d’activités');
   });
 
   it('interpolates catalog placeholders', () => {

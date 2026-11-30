@@ -1,6 +1,7 @@
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useCallback } from 'react';
 import { queryKeys } from '@/lib/query-client';
+import { LocalizedError } from '@/lib/errors/client-error';
 
 /**
  * Interface for individual activity data structure
@@ -10,21 +11,22 @@ export interface Activity {
   name: string;
   description: string;
   materials: string;
+  instructions?: string | null;
   approximate_duration_minutes: number;
-  group_size: string;
+  group_sizes: string[];
   effort_level: string;
-  location: string;
-  age_group: string;
+  locations: string[];
+  age_groups: string[];
   image_url?: string;
   created_at: string;
-  activity_type: {
-    id: string;
-    name: string;
-  };
+  format?: { id: string; code: string; name: string } | null;
+  focus?: { id: string; code: string; name: string } | null;
+  secondary_focus?: { id: string; code: string; name: string } | null;
   educational_goals: Array<{
     id: string;
     title: string;
     code: string;
+    age_groups?: string[];
   }>;
   sdgs: Array<{
     id: string;
@@ -46,9 +48,9 @@ async function fetchActivity(id: string): Promise<Activity> {
   
   if (!response.ok) {
     if (response.status === 404) {
-      throw new Error('Activity not found');
+      throw new LocalizedError('errors.activityNotFound', 'Activity not found');
     }
-    throw new Error(`Failed to fetch activity: ${response.statusText}`);
+    throw new LocalizedError('errors.activityLoad', `Failed to fetch activity: ${response.statusText}`);
   }
   
   return response.json();

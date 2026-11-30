@@ -5,6 +5,8 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Switch } from '@/components/ui/switch';
+import { useFeature } from '@/components/providers/FeaturesProvider';
+import { useLocale } from '@/components/locale/LocaleProvider';
 import {
   Dialog,
   DialogContent,
@@ -18,6 +20,7 @@ import { toast } from 'sonner';
 import { log } from '@/lib/errors';
 import { validateProps } from '@/lib/validation';
 import { specificSchemas } from '@/lib/validation/component-schemas';
+import { errorText } from '@/lib/errors/client-error';
 
 /**
  * Form data type for editing program metadata
@@ -55,11 +58,13 @@ interface EditProgramModalProps {
  * @returns JSX element representing the edit program modal
  */
 export function EditProgramModal({ isOpen, onClose, program, onSuccess }: EditProgramModalProps) {
+  const showPublicToggle = useFeature('public-programs');
   // Validate props in development
   if (process.env.NODE_ENV === 'development') {
     validateProps({ isOpen, onClose, program, onSuccess }, specificSchemas.editProgramModal, 'EditProgramModal');
   }
 
+  const { t } = useLocale();
   const [isLoading, setIsLoading] = useState(false);
   const [formData, setFormData] = useState<EditProgramFormData>({
     name: program.name,
@@ -79,13 +84,13 @@ export function EditProgramModal({ isOpen, onClose, program, onSuccess }: EditPr
     const newErrors: Partial<EditProgramFormData> = {};
     
     if (!data.name.trim()) {
-      newErrors.name = 'Nome do programa é obrigatório';
+      newErrors.name = t('programs.editNameRequired');
     } else if (data.name.length > 100) {
-      newErrors.name = 'Nome muito longo';
+      newErrors.name = t('programs.editNameTooLong');
     }
     
     if (!data.start_time) {
-      newErrors.start_time = 'Hora de início é obrigatória';
+      newErrors.start_time = t('programs.editStartRequired');
     }
     
     return newErrors;
@@ -113,16 +118,16 @@ export function EditProgramModal({ isOpen, onClose, program, onSuccess }: EditPr
         is_public: formData.is_public,
       });
 
-      toast.success('Programa atualizado com sucesso!', {
-        description: 'As alterações foram salvas.',
+      toast.success(t('programs.editUpdated'), {
+        description: t('programs.editUpdatedDetail'),
       });
 
       onSuccess?.();
       onClose();
     } catch (error) {
       log.error('Error updating program', error instanceof Error ? error : new Error(String(error)));
-      toast.error('Erro ao atualizar programa', {
-        description: error instanceof Error ? error.message : 'Ocorreu um erro inesperado.',
+      toast.error(t('programs.editError'), {
+        description: errorText(error, t, 'programs.editUnexpected'),
       });
     } finally {
       setIsLoading(false);
@@ -160,20 +165,20 @@ export function EditProgramModal({ isOpen, onClose, program, onSuccess }: EditPr
     <Dialog open={isOpen} onOpenChange={handleClose}>
       <DialogContent className="sm:max-w-[425px]">
         <DialogHeader>
-          <DialogTitle>Editar Programa</DialogTitle>
+          <DialogTitle>{t('programs.editTitle')}</DialogTitle>
           <DialogDescription>
-            Atualize as informações básicas do programa.
+            {t('programs.editLead')}
           </DialogDescription>
         </DialogHeader>
 
         <div className="space-y-4">
           <div className="space-y-2">
-            <Label htmlFor="name">Nome do Programa</Label>
+            <Label htmlFor="name">{t('programs.editNameLabel')}</Label>
             <Input
               id="name"
               value={formData.name}
               onChange={(e) => handleInputChange('name', e.target.value)}
-              placeholder="Digite o nome do programa"
+              placeholder={t('programs.editNamePlaceholder')}
               disabled={isLoading}
             />
             {errors.name && (
@@ -182,7 +187,7 @@ export function EditProgramModal({ isOpen, onClose, program, onSuccess }: EditPr
           </div>
 
           <div className="space-y-2">
-            <Label htmlFor="date">Data (opcional)</Label>
+            <Label htmlFor="date">{t('programs.dateOptional')}</Label>
             <Input
               id="date"
               type="date"
@@ -196,7 +201,7 @@ export function EditProgramModal({ isOpen, onClose, program, onSuccess }: EditPr
           </div>
 
           <div className="space-y-2">
-            <Label htmlFor="start_time">Hora de Início</Label>
+            <Label htmlFor="start_time">{t('programs.editStartLabel')}</Label>
             <Input
               id="start_time"
               type="time"
@@ -209,18 +214,22 @@ export function EditProgramModal({ isOpen, onClose, program, onSuccess }: EditPr
             )}
           </div>
 
-          <div className="flex items-center space-x-2">
-            <Switch
-              id="is_public"
-              checked={formData.is_public}
-              onCheckedChange={(checked) => handleInputChange('is_public', checked)}
-              disabled={isLoading}
-            />
-            <Label htmlFor="is_public">Programa público</Label>
-          </div>
-          <p className="text-sm text-muted-foreground">
-            Programas públicos podem ser visualizados e usados como modelo por outros utilizadores.
-          </p>
+          {showPublicToggle && (
+            <>
+              <div className="flex items-center space-x-2">
+                <Switch
+                  id="is_public"
+                  checked={formData.is_public}
+                  onCheckedChange={(checked) => handleInputChange('is_public', checked)}
+                  disabled={isLoading}
+                />
+                <Label htmlFor="is_public">{t('programs.editPublicLabel')}</Label>
+              </div>
+              <p className="text-sm text-muted-foreground">
+                {t('programs.editPublicHint')}
+              </p>
+            </>
+          )}
 
           <DialogFooter>
             <Button
@@ -229,10 +238,10 @@ export function EditProgramModal({ isOpen, onClose, program, onSuccess }: EditPr
               onClick={handleClose}
               disabled={isLoading}
             >
-              Cancelar
+              {t('programs.cancel')}
             </Button>
             <Button onClick={onSubmit} disabled={isLoading}>
-              {isLoading ? 'A guardar...' : 'Guardar Alterações'}
+              {isLoading ? t('programs.saving') : t('programs.save')}
             </Button>
           </DialogFooter>
         </div>

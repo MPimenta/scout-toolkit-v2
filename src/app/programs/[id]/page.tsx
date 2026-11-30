@@ -1,13 +1,16 @@
 'use client';
 
+import { useLocale } from '@/components/locale/LocaleProvider';
 import { useParams, useRouter } from 'next/navigation';
 import { useSession } from 'next-auth/react';
 import { ArrowLeft } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { PageLoading } from '@/components/ui/PageLoading';
 import { useProgram } from '@/hooks/useProgram';
 import { ProgramBuilder } from '@/components/features/programs/ProgramBuilder';
 
 export default function ProgramDetailPage() {
+  const { t } = useLocale();
   const params = useParams();
   const router = useRouter();
   const { data: session } = useSession();
@@ -24,24 +27,18 @@ export default function ProgramDetailPage() {
   };
 
   if (loading) {
-    return (
-      <div className="container mx-auto px-4 py-8">
-        <div className="flex items-center justify-center h-64">
-          <div className="h-8 w-8 animate-spin rounded-full border-2 border-primary border-t-transparent" />
-        </div>
-      </div>
-    );
+    return <PageLoading />;
   }
 
   if (error) {
     return (
       <div className="container mx-auto px-4 py-8">
         <div className="text-center">
-          <h2 className="text-xl font-semibold mb-2">Erro ao carregar programa</h2>
+          <h2 className="text-xl font-bold mb-2">{t('errors.programLoad')}</h2>
           <p className="text-muted-foreground mb-4">{error}</p>
           <Button onClick={handleBack}>
             <ArrowLeft className="h-4 w-4 mr-2" />
-            Voltar aos Programas
+            {t('programs.backToPrograms')}
           </Button>
         </div>
       </div>
@@ -52,13 +49,13 @@ export default function ProgramDetailPage() {
     return (
       <div className="container mx-auto px-4 py-8">
         <div className="text-center">
-          <h2 className="text-xl font-semibold mb-2">Programa não encontrado</h2>
+          <h2 className="text-xl font-bold mb-2">{t('errors.programNotFound')}</h2>
           <p className="text-muted-foreground mb-4">
-            O programa que está a procurar não existe ou não tem acesso.
+            {t('programs.notFoundBody')}
           </p>
           <Button onClick={handleBack}>
             <ArrowLeft className="h-4 w-4 mr-2" />
-            Voltar aos Programas
+            {t('programs.backToPrograms')}
           </Button>
         </div>
       </div>
@@ -77,11 +74,11 @@ export default function ProgramDetailPage() {
           className="mb-4"
         >
           <ArrowLeft className="h-4 w-4 mr-2" />
-          Voltar aos Programas
+          {t('programs.backToPrograms')}
         </Button>
       </div>
 
-      {/* Program Builder */}
+      {/* Schedule builder */}
       <ProgramBuilder
         programId={programId}
         program={program}

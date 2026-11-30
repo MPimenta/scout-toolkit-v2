@@ -1,6 +1,7 @@
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useCallback } from 'react';
 import { queryKeys } from '@/lib/query-client';
+import { LocalizedError } from '@/lib/errors/client-error';
 
 /**
  * Interface for program entry data structure
@@ -17,12 +18,13 @@ export interface ProgramEntry {
     id: string;
     name: string;
     approximate_duration_minutes: number;
-    group_size: string;
+    group_sizes: string[];
     effort_level: string;
-    location: string;
-    activity_type: {
-      name: string;
-    };
+    locations: string[];
+    age_groups?: string[];
+    format?: { id: string; code: string; name: string } | null;
+    focus?: { id: string; code: string; name: string } | null;
+    secondary_focus?: { id: string; code: string; name: string } | null;
   } | null;
 }
 
@@ -54,6 +56,7 @@ export interface Program {
   is_public: boolean;
   orgo_event_uuid?: string | null;
   orgo_event_url?: string | null;
+  orgo_event_attendance_url?: string | null;
   orgo_write_configured?: boolean;
   created_at: string;
   updated_at: string;
@@ -85,6 +88,7 @@ export function toProgramDetail(
     is_public: Boolean(program.is_public),
     orgo_event_uuid: program.orgo_event_uuid ?? null,
     orgo_event_url: program.orgo_event_url ?? null,
+    orgo_event_attendance_url: program.orgo_event_attendance_url ?? null,
     orgo_write_configured: Boolean(program.orgo_write_configured),
     created_at: program.created_at ?? '',
     updated_at: program.updated_at ?? '',
@@ -105,12 +109,12 @@ async function fetchProgram(id: string): Promise<Program> {
   
   if (!response.ok) {
     if (response.status === 401) {
-      throw new Error('Unauthorized - please sign in');
+      throw new LocalizedError('errors.signInRequired', 'Unauthorized - please sign in');
     }
     if (response.status === 404) {
-      throw new Error('Program not found');
+      throw new LocalizedError('errors.programNotFound', 'Program not found');
     }
-    throw new Error(`Failed to fetch program: ${response.statusText}`);
+    throw new LocalizedError('errors.programLoad', `Failed to fetch program: ${response.statusText}`);
   }
   
   const data = await response.json();

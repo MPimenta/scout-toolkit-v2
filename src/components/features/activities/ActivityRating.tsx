@@ -11,6 +11,9 @@ import { toast } from 'sonner';
 import Link from 'next/link';
 import type { PublicReply, ReactionKey, VoteValue } from '@/lib/ratings';
 import { ReviewPost } from './ReviewPost';
+import { useFeature } from '@/components/providers/FeaturesProvider';
+import { useLocale } from '@/components/locale/LocaleProvider';
+import { formatNumber } from '@/lib/locale/format';
 import { withDiscussionDefaults, type ReviewPost as ReviewPostType } from './discussion';
 
 interface ActivityRatingProps {
@@ -24,8 +27,8 @@ interface RatingsPayload {
   mine: ReviewPostType | null;
 }
 
-function formatAverage(average: number): string {
-  return average.toLocaleString('pt-PT', {
+function formatAverage(average: number, locale: string): string {
+  return formatNumber(average, locale, {
     minimumFractionDigits: 1,
     maximumFractionDigits: 1,
   });
@@ -33,6 +36,8 @@ function formatAverage(average: number): string {
 
 export function ActivityRating({ activityId }: ActivityRatingProps) {
   const { data: session } = useSession();
+  const { t, locale } = useLocale();
+  const showDiscussion = useFeature('review-discussion');
   const [rating, setRating] = useState(0);
   const [comment, setComment] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -113,10 +118,10 @@ export function ActivityRating({ activityId }: ActivityRatingProps) {
       }
 
       applyPayload(await loadRatings());
-      toast.success('Avaliação enviada com sucesso!');
+      toast.success(t('ratings.sent'));
     } catch (error) {
       log.error('Error submitting rating', error as Error);
-      toast.error('Não foi possível enviar a avaliação.');
+      toast.error(t('ratings.errSubmit'));
     } finally {
       setIsSubmitting(false);
     }
@@ -129,7 +134,7 @@ export function ActivityRating({ activityId }: ActivityRatingProps) {
       body: JSON.stringify({ value }),
     });
     if (!response.ok) {
-      toast.error('Não foi possível votar.');
+      toast.error(t('ratings.errVote'));
       return;
     }
     await refresh();
@@ -142,7 +147,7 @@ export function ActivityRating({ activityId }: ActivityRatingProps) {
       body: JSON.stringify({ key }),
     });
     if (!response.ok) {
-      toast.error('Não foi possível reagir.');
+      toast.error(t('ratings.errReact'));
       return;
     }
     await refresh();
@@ -151,7 +156,7 @@ export function ActivityRating({ activityId }: ActivityRatingProps) {
   const loadReplies = async (reviewId: string): Promise<PublicReply[]> => {
     const response = await fetch(`/api/activities/${activityId}/ratings/${reviewId}/replies`);
     if (!response.ok) {
-      toast.error('Não foi possível carregar as respostas.');
+      toast.error(t('ratings.errLoadReplies'));
       return [];
     }
     const payload = (await response.json()) as { replies: PublicReply[] };
@@ -165,7 +170,7 @@ export function ActivityRating({ activityId }: ActivityRatingProps) {
       body: JSON.stringify({ body, mentionUserId }),
     });
     if (!response.ok) {
-      toast.error('Não foi possível responder.');
+      toast.error(t('ratings.errReply'));
       throw new Error('Failed to reply');
     }
     await refresh();
@@ -181,7 +186,7 @@ export function ActivityRating({ activityId }: ActivityRatingProps) {
       }
     );
     if (!response.ok) {
-      toast.error('Não foi possível editar a resposta.');
+      toast.error(t('ratings.errEditReply'));
       throw new Error('Failed to edit reply');
     }
   };
@@ -192,7 +197,7 @@ export function ActivityRating({ activityId }: ActivityRatingProps) {
       { method: 'DELETE' }
     );
     if (!response.ok) {
-      toast.error('Não foi possível apagar a resposta.');
+      toast.error(t('ratings.errDeleteReply'));
       throw new Error('Failed to delete reply');
     }
     await refresh();
@@ -208,7 +213,7 @@ export function ActivityRating({ activityId }: ActivityRatingProps) {
       }
     );
     if (!response.ok) {
-      toast.error('Não foi possível reagir.');
+      toast.error(t('ratings.errReact'));
       throw new Error('Failed to react');
     }
   };
@@ -223,11 +228,11 @@ export function ActivityRating({ activityId }: ActivityRatingProps) {
           interactive ? 'cursor-pointer hover:scale-110 transition-transform' : ''
         }`}
         disabled={!interactive}
-        aria-label={`${index + 1} ${index === 0 ? 'estrela' : 'estrelas'}`}
+        aria-label={`${index + 1} ${index === 0 ? t('ratings.starOne') : t('ratings.starMany')}`}
       >
         <Star
           className={`h-5 w-5 ${
-            index < value ? 'fill-yellow-400 text-yellow-400' : 'text-gray-300'
+            index < value ? 'fill-accent text-accent' : 'text-border'
           }`}
         />
       </button>
@@ -237,9 +242,13 @@ export function ActivityRating({ activityId }: ActivityRatingProps) {
   const canWrite = Boolean(session?.user);
   const summary = (
     <div className="flex items-baseline gap-2">
-      <h3 className="text-lg font-semibold text-foreground">Avaliações</h3>
+      <h3 className="text-lg font-bold text-foreground">{t('ratings.sectionLabel')}</h3>
       <p className="text-sm text-muted-foreground">
-        Média {formatAverage(average)} ({count} {count === 1 ? 'avaliação' : 'avaliações'})
+        {t('ratings.summary', {
+          average: formatAverage(average, locale),
+          count,
+          unit: count === 1 ? t('ratings.unitOne') : t('ratings.unitMany'),
+        })}
       </p>
     </div>
   );
@@ -253,20 +262,20 @@ export function ActivityRating({ activityId }: ActivityRatingProps) {
           <CardContent className="pt-6">
             <div className="space-y-4">
               <div>
-                <label className="mb-2 block text-sm font-medium text-foreground">
-                  Avalie esta atividade
+                <label className="mb-2 block text-sm font-bold text-foreground">
+                  {t('ratings.rateThis')}
                 </label>
                 <div className="flex gap-1">{renderStars(rating, true)}</div>
               </div>
 
               <div>
-                <label className="mb-2 block text-sm font-medium text-foreground">
-                  Comentário (opcional)
+                <label className="mb-2 block text-sm font-bold text-foreground">
+                  {t('ratings.commentOptional')}
                 </label>
                 <Textarea
                   value={comment}
                   onChange={(e) => setComment(e.target.value)}
-                  placeholder="Partilhe a sua experiência com esta atividade..."
+                  placeholder={t('ratings.commentPlaceholder')}
                   rows={3}
                 />
               </div>
@@ -277,8 +286,13 @@ export function ActivityRating({ activityId }: ActivityRatingProps) {
                 className="flex items-center gap-2"
               >
                 <Send className="h-4 w-4" />
-                {isSubmitting ? 'A enviar...' : 'Enviar Avaliação'}
+                {isSubmitting ? t('ratings.sendingDots') : t('ratings.submit')}
               </Button>
+              {rating === 0 && (
+                <p className="text-sm text-muted-foreground" role="note">
+                  {t('ratings.pickStars')}
+                </p>
+              )}
             </div>
           </CardContent>
         </Card>
@@ -286,18 +300,18 @@ export function ActivityRating({ activityId }: ActivityRatingProps) {
         <div className="py-8 text-center">
           <MessageSquare className="mx-auto mb-4 h-12 w-12 text-muted-foreground" />
           <p className="mb-4 text-muted-foreground">
-            Inicie sessão para avaliar esta atividade
+            {t('ratings.signInPrompt')}
           </p>
           <Button variant="outline" asChild>
-            <Link href="/auth/signin">Iniciar Sessão</Link>
+            <Link href="/auth/signin">{t('auth.enterEaep')}</Link>
           </Button>
         </div>
       )}
 
       {ratings.length > 0 && (
         <div className="space-y-4">
-          <h4 className="text-base font-semibold text-foreground">
-            Avaliações ({ratings.length})
+          <h4 className="text-base font-bold text-foreground">
+            {t('ratings.listTitle', { count: ratings.length })}
           </h4>
 
           {ratings.map((review) => (
@@ -313,6 +327,7 @@ export function ActivityRating({ activityId }: ActivityRatingProps) {
               onEditReply={handleEditReply}
               onDeleteReply={handleDeleteReply}
               loadReplies={loadReplies}
+              discussion={showDiscussion}
             />
           ))}
         </div>
@@ -321,7 +336,7 @@ export function ActivityRating({ activityId }: ActivityRatingProps) {
       {!isLoading && ratings.length === 0 && (
         <div className="py-8 text-center text-muted-foreground">
           <MessageSquare className="mx-auto mb-4 h-12 w-12" />
-          <p>Seja o primeiro a avaliar esta atividade!</p>
+          <p>{t('ratings.firstPrompt')}</p>
         </div>
       )}
     </div>

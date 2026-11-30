@@ -6,6 +6,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { useLocale } from '@/components/locale/LocaleProvider';
+import { formatDate } from '@/lib/locale/format';
 
 interface PublicProgram {
   id: string;
@@ -94,7 +95,7 @@ export default function PublicProgramsPage() {
             </CardHeader>
             <CardContent className="text-sm text-muted-foreground space-y-1">
               <p>{t('programs.byAuthor', { name: program.author_name })}</p>
-              <p>{program.date ? new Date(program.date).toLocaleDateString(locale === 'en' ? 'en-GB' : 'pt-PT') : t('programs.noDate')}</p>
+              <p>{program.date ? formatDate(program.date, locale, { day: 'numeric', month: 'numeric', year: 'numeric' }) : t('programs.noDate')}</p>
               <p>{t('programs.entriesDuration', { count: program.entry_count, minutes: program.total_duration_minutes })}</p>
             </CardContent>
           </Card>
