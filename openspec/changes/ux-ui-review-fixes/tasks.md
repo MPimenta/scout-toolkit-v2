@@ -1,14 +1,14 @@
 ## 1. Structure and keyboard
 
-- [ ] 1.1 Add a skip link as the first focusable element in the app shell with strings in pt, en and fr — verify Playwright (mvp project): first Tab focuses it and activation moves focus into `main`
-- [ ] 1.2 Put top bar and footer inside landmarks and give the admin navigations distinct names — verify axe `region` and `landmark-unique` report zero on all MVP routes
-- [ ] 1.3 Fix the activity detail heading levels (`h1 h3 h4 h2`) — verify axe `heading-order` is clean on the detail page
+- [x] 1.1 Add a skip link as the first focusable element in the app shell with strings in pt, en and fr — verify Playwright (mvp project): first Tab focuses it and activation moves focus into `main`
+- [x] 1.2 Put top bar and footer inside landmarks and give the admin navigations distinct names — verify axe `region` and `landmark-unique` report zero on all MVP routes
+- [x] 1.3 Fix the activity detail heading levels (`h1 h3 h4 h2`) — verify axe `heading-order` is clean on the detail page
 - [x] 1.4 Remove the footer and About "GitHub" links (decided by the maintainer, 2026-11-29) — verify no hard-coded repository URL remains in `src/`
 
 ## 2. Touch targets
 
-- [ ] 2.1 Add a `touch` size to `Button` and equivalent padding for "Entrar", the account button, pills and primary links below `md` — verify a DOM test finds no primary control under 44 px high at 390 px
-- [ ] 2.2 Enlarge hit areas for top-bar and footer links, catalogue and admin title links, the About/Privacy inline-standalone links and admin form checkboxes — verify nothing is under 24 px at any width and compare before/after screenshots at 1280 and 390 px
+- [x] 2.1 Add a `touch` size to `Button` and equivalent padding for "Entrar", the account button, pills and primary links below `md` — verify a DOM test finds no primary control under 44 px high at 390 px
+- [x] 2.2 Enlarge hit areas for top-bar and footer links, catalogue and admin title links, the About/Privacy inline-standalone links and admin form checkboxes — verify nothing is under 24 px at any width and compare before/after screenshots at 1280 and 390 px
 
 ## 3. Admin activity editor
 
@@ -32,7 +32,7 @@
 
 ## 6. Guard rail and follow-ups
 
-- [ ] 6.1 Add a Playwright + axe spec for guest, member and admin MVP routes (including `/admin`, `/admin/atividades` and `/admin/revisoes`) at 1280 and 390 px with `target-size` enabled and a 44 px check for primary controls on phone — verify it first runs report-only to show the baseline, then fails on regressions
+- [x] 6.1 Add a Playwright + axe spec for guest, member and admin MVP routes (including `/admin`, `/admin/atividades` and `/admin/revisoes`) at 1280 and 390 px with `target-size` enabled and a 44 px check for primary controls on phone — verify it first runs report-only to show the baseline, then fails on regressions
 - [ ] 6.2 Update `docs/design-system.md` through `npm run docs:design` for the skip link, status badge and touch size, with no new colours — verify `tokens.test.ts` and the doc-in-sync test pass
 - [ ] 6.3 Add the deferred findings (Report button overlap, reaction and suggestion button sizes, table-view links, admin navigation, English parity) as notes on the specs of their feature flags — verify each deferred row in design.md points to a spec or change
 - [ ] 6.4 Schedule a real screen-reader pass (NVDA or VoiceOver) and a real-phone check of home, catalogue, detail, program page and admin create — verify findings are logged or the task is explicitly deferred

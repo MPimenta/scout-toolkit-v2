@@ -17,13 +17,13 @@ export function Footer() {
         <div className="flex items-center space-x-4">
           <Link
             href="/privacy"
-            className="text-sm font-bold text-primary-foreground underline-offset-4 hover:text-teal-light hover:underline"
+            className="inline-flex min-h-11 items-center text-sm font-bold text-primary-foreground underline-offset-4 hover:text-teal-light hover:underline md:min-h-6"
           >
             {t('footer.privacy')}
           </Link>
           <Link
             href="/terms"
-            className="text-sm font-bold text-primary-foreground underline-offset-4 hover:text-teal-light hover:underline"
+            className="inline-flex min-h-11 items-center text-sm font-bold text-primary-foreground underline-offset-4 hover:text-teal-light hover:underline md:min-h-6"
           >
             {t('footer.terms')}
           </Link>

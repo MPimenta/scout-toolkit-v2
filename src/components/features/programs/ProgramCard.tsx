@@ -81,7 +81,7 @@ export function ProgramCard({ program, onDelete }: ProgramCardProps) {
                 variant="ghost"
                 size="sm"
                 asChild
-                className="h-8 w-8 p-0"
+                className="size-11 p-0 md:size-8"
               >
                 <Link href={`/programs/${program.id}`}>
                   <Eye className="h-4 w-4" />
@@ -92,7 +92,7 @@ export function ProgramCard({ program, onDelete }: ProgramCardProps) {
                 variant="ghost"
                 size="sm"
                 asChild
-                className="h-8 w-8 p-0"
+                className="size-11 p-0 md:size-8"
               >
                 <Link href={`/programs/${program.id}/edit`}>
                   <Edit className="h-4 w-4" />
@@ -103,7 +103,7 @@ export function ProgramCard({ program, onDelete }: ProgramCardProps) {
                 variant="ghost"
                 size="sm"
                 onClick={handleDelete}
-                className="h-8 w-8 p-0 text-destructive hover:text-destructive"
+                className="size-11 p-0 text-destructive hover:text-destructive md:size-8"
               >
                 <Trash2 className="h-4 w-4" />
                 <span className="sr-only">{t('programs.srDelete')}</span>

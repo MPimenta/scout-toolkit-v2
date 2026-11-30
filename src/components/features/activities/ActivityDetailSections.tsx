@@ -126,7 +126,7 @@ export function RiskCards({ physical, psychological }: { physical: RiskInfo; psy
   return (
     <Card id="seguranca" aria-labelledby="seguranca-titulo">
       <CardHeader>
-        <CardTitle id="seguranca-titulo">{t('activityDetail.safety')}</CardTitle>
+        <CardTitle id="seguranca-titulo" role="heading" aria-level={2}>{t('activityDetail.safety')}</CardTitle>
       </CardHeader>
       <CardContent>
         {any ? (

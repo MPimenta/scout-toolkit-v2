@@ -431,8 +431,8 @@ export function ActivityEditorForm({
           <legend className="text-sm font-bold">{t('activityEditor.sdgLegend')}</legend>
           <div className="flex flex-wrap gap-x-4 gap-y-2">
             {sdgOptions.map((sdg) => (
-              <label key={sdg.id} className="flex items-center gap-2 text-sm">
-                <input type="checkbox" checked={sdgRows.some((row) => row.sdg_id === sdg.id)} onChange={() => toggleSdg(sdg.id)} />
+              <label key={sdg.id} className="flex min-h-11 items-center gap-2 text-sm md:min-h-0">
+                <input type="checkbox" className="size-5 md:size-4" checked={sdgRows.some((row) => row.sdg_id === sdg.id)} onChange={() => toggleSdg(sdg.id)} />
                 {sdg.number}. {sdg.name}
               </label>
             ))}
@@ -463,10 +463,10 @@ export function ActivityEditorForm({
             {challengeOptions
               .filter((challenge) => challenge.type.name === type)
               .map((challenge) => (
-                <label key={challenge.id} className="flex items-start gap-2 text-sm">
+                <label key={challenge.id} className="flex min-h-11 items-start gap-2 py-2.5 text-sm md:min-h-0 md:py-0">
                   <input
                     type="checkbox"
-                    className="mt-1"
+                    className="mt-0.5 size-5 md:mt-1 md:size-4"
                     checked={challengeIds.includes(challenge.id)}
                     onChange={() =>
                       setChallengeIds((ids) => (ids.includes(challenge.id) ? ids.filter((id) => id !== challenge.id) : [...ids, challenge.id]))
@@ -637,9 +637,10 @@ function CheckboxGroup({
       <legend className="text-sm font-bold">{legend}</legend>
       <div className="flex flex-wrap gap-x-4 gap-y-2">
         {options.map((option) => (
-          <label key={option.value} className="flex items-center gap-2 text-sm">
+          <label key={option.value} className="flex min-h-11 items-center gap-2 text-sm md:min-h-0">
             <input
               type="checkbox"
+              className="size-5 md:size-4"
               name={name}
               value={option.value}
               checked={selected.includes(option.value)}

@@ -35,7 +35,7 @@ export function SignInButton() {
         <DropdownMenuTrigger asChild>
           <Button
             variant="ghost"
-            className="relative h-8 w-8 rounded-full"
+            className="relative size-11 rounded-full md:size-8"
             aria-label={session.user.name || session.user.email}
           >
             <Avatar className="h-8 w-8">

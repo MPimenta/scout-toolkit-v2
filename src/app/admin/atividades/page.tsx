@@ -158,7 +158,7 @@ function AdminActivities() {
         {activities.map((activity) => (
           <li key={activity.id} className="border rounded-md p-3 flex justify-between items-center gap-3">
             <div className="min-w-0">
-              <Link href={`/admin/atividades/${activity.id}`} className="inline-block py-1 font-bold underline">
+              <Link href={`/admin/atividades/${activity.id}`} className="inline-flex min-h-11 items-center font-bold underline md:min-h-6">
                 {activity.name}
               </Link>
               <div className="mt-1 flex flex-wrap items-center gap-2 text-sm text-muted-foreground">

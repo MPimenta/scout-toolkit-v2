@@ -140,7 +140,7 @@ export function ActivityDetail({ activityId }: ActivityDetailProps) {
 
       <Card>
         <CardHeader>
-          <CardTitle>{t('activityDetail.summary')}</CardTitle>
+          <CardTitle role="heading" aria-level={2}>{t('activityDetail.summary')}</CardTitle>
         </CardHeader>
         <CardContent>
           <p className="whitespace-pre-line">{activity.description}</p>
@@ -149,7 +149,7 @@ export function ActivityDetail({ activityId }: ActivityDetailProps) {
 
       <Card>
         <CardHeader>
-          <CardTitle>{t('activityDetail.materials')}</CardTitle>
+          <CardTitle role="heading" aria-level={2}>{t('activityDetail.materials')}</CardTitle>
         </CardHeader>
         <CardContent>
           <p className="whitespace-pre-line">{activity.materials}</p>
@@ -159,7 +159,7 @@ export function ActivityDetail({ activityId }: ActivityDetailProps) {
       {activity.instructions ? (
         <Card>
           <CardHeader>
-            <CardTitle>{t('activityDetail.howTo')}</CardTitle>
+            <CardTitle role="heading" aria-level={2}>{t('activityDetail.howTo')}</CardTitle>
           </CardHeader>
           <CardContent>
             <InstructionsView text={activity.instructions} />

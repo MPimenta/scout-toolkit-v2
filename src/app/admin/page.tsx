@@ -75,16 +75,16 @@ export default function AdminPage() {
 
       <nav aria-label={t('admin.title')} className="grid grid-cols-1 sm:grid-cols-2 gap-6">
         <NavGroup title={t('admin.groupCatalogue')}>
-          <Link className="text-primary underline" href="/admin/atividades">
+          <Link className="inline-flex min-h-11 items-center text-primary underline md:min-h-6" href="/admin/atividades">
             {t('admin.activities')}
           </Link>
           {showTaxonomies && (
-            <Link className="text-primary underline" href="/admin/taxonomias">
+            <Link className="inline-flex min-h-11 items-center text-primary underline md:min-h-6" href="/admin/taxonomias">
               {t('admin.taxonomies')}
             </Link>
           )}
           {showReview && (
-            <Link className="text-primary underline" href="/admin/revisoes">
+            <Link className="inline-flex min-h-11 items-center text-primary underline md:min-h-6" href="/admin/revisoes">
               {t('review.title')}
             </Link>
           )}
@@ -92,12 +92,12 @@ export default function AdminPage() {
         {(showSuggestions || showReports) && (
           <NavGroup title={t('admin.groupCommunity')}>
             {showSuggestions && (
-              <Link className="text-primary underline" href="/admin/sugestoes">
+              <Link className="inline-flex min-h-11 items-center text-primary underline md:min-h-6" href="/admin/sugestoes">
                 {t('admin.suggestions')}
               </Link>
             )}
             {showReports && (
-              <Link className="text-primary underline" href="/admin/reportes">
+              <Link className="inline-flex min-h-11 items-center text-primary underline md:min-h-6" href="/admin/reportes">
                 {t('admin.reports')}
               </Link>
             )}
@@ -105,13 +105,13 @@ export default function AdminPage() {
         )}
         {showUsage && (
           <NavGroup title={t('admin.groupStats')}>
-            <Link className="text-primary underline" href="/admin/utilizacao">
+            <Link className="inline-flex min-h-11 items-center text-primary underline md:min-h-6" href="/admin/utilizacao">
               {t('usageAnalytics.title')}
             </Link>
           </NavGroup>
         )}
         <NavGroup title={t('admin.users')}>
-          <Link className="text-primary underline" href="/admin/utilizadores">
+          <Link className="inline-flex min-h-11 items-center text-primary underline md:min-h-6" href="/admin/utilizadores">
             {t('admin.users')}
           </Link>
         </NavGroup>
