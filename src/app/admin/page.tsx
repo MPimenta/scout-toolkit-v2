@@ -116,6 +116,11 @@ export default function AdminPage() {
             </Link>
           )}
         </NavGroup>
+        <NavGroup title={t('admin.groupPlatform')}>
+          <Link className="inline-flex min-h-11 items-center text-primary underline md:min-h-6" href="/admin/notas-de-versao">
+            {t('releaseNotes.title')}
+          </Link>
+        </NavGroup>
         <NavGroup title={t('admin.users')}>
           <Link className="inline-flex min-h-11 items-center text-primary underline md:min-h-6" href="/admin/utilizadores">
             {t('admin.users')}

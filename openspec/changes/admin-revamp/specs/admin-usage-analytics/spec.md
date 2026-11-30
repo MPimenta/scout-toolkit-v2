@@ -1,11 +1,11 @@
 ## ADDED Requirements
 
-### Requirement: Usage page inside the statistics area
-The usage page SHALL be reached from an admin *Estatísticas* entry that also links to coverage and ranking, with the same admin-only rule and the same figures. The former address SHALL redirect to the new one. The usage views SHALL stay behind the `usage-tracking` feature; with it off, coverage and ranking SHALL remain available.
+### Requirement: Usage page is reached from the statistics area
+The admin *Estatísticas* group and the statistics tabs SHALL link to the usage page alongside coverage and ranking, with the same admin-only rule and the same figures, and the usage page keeps its address. The usage views SHALL stay behind the `usage-tracking` feature; with it off, coverage and ranking SHALL remain available and no usage link is shown.
 
-#### Scenario: Old address
-- **WHEN** an admin opens the former usage address
-- **THEN** they land on the usage view in the statistics area
+#### Scenario: Tracking on
+- **WHEN** an admin opens the statistics area with `usage-tracking` on
+- **THEN** a Utilização tab leads to the usage page
 
 #### Scenario: Tracking off
 - **WHEN** the `usage-tracking` feature is off

@@ -801,6 +801,22 @@ PUT /api/admin/activities/{id}
 DELETE /api/admin/activities/{id}
 ```
 
+#### Admin: statistics, list and bulk actions (admin only)
+
+The older examples above show the early shape; these routes are the current ones. Responses use `{ "data": ... }` unless noted; errors use the shared shape.
+
+| Route | What it does |
+| --- | --- |
+| `GET /api/admin/coverage?division=&area=&format_id=&focus_id=` | Coverage of the educational framework: per objective and division the approved activities (catalogue lens) and the activities that appear in programs (programs lens), roll-ups by area, totals, and the desafios with the integration marker. Unapproved activities never count; Dirigentes have no objectives |
+| `GET /api/admin/coverage/export` | The same view as an Excel file (sheets Objetivos and Desafios) |
+| `GET /api/admin/ranking?period=all\|30d\|90d\|365d&division=&format_id=&focus_id=&limit=` | Most and least used approved activities: distinct programs and distinct leaders. Names and counts only |
+| `GET /api/admin/activities?q=&status=&format_id=&focus_id=&division=&source_id=&missing=&limit=&offset=` | Paged list with the total; each row has `missing` (image, objectives, format, focus, risk). Returns `{ activities, total, limit, offset }` |
+| `POST /api/admin/activities/bulk` | `{ action: "approve" \| "unapprove" \| "delete", ids: [1..200] }`, one transaction. A delete is refused whole with 409 and `error.details.blockers` when a program uses one of the activities |
+| `POST /api/admin/activities/{id}/duplicate` | An unapproved copy (no external id, no program references); 201 with the new id and name |
+| `GET /api/admin/activities/{id}/dependencies` | Programs, ratings and edit suggestions that depend on the activity |
+| `GET /api/admin/taxonomies/{activity-formats\|activity-focuses}` | Values with their source (`is_managed` = from the reference sheet) and the number of activities that use each. Returns `{ items }` |
+| `DELETE /api/admin/taxonomies/{activity-formats\|activity-focuses}?id=&move_to=` | Deletes an own value; with `move_to` the activities move to that value first, in one transaction (a secondary focus equal to the new main focus is dropped). Sheet values answer 409 |
+
 ### Taxonomies
 
 #### List Activity Formats and Focuses

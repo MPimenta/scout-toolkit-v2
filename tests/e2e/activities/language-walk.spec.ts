@@ -100,8 +100,10 @@ test.describe('Interface walk in English and French', () => {
       test.skip(login.status() === 404, 'E2E session helper is disabled (production)');
       await context.addCookies([{ name: 'kit-locale', value: locale, domain: 'localhost', path: '/' }]);
       try {
-        for (const path of ['/admin', '/admin/atividades', '/admin/atividades/nova', '/admin/utilizadores', '/admin/taxonomias', '/admin/sugestoes', '/admin/reportes', '/admin/utilizacao', '/admin/revisoes', '/admin/estatisticas/cobertura', '/admin/estatisticas/ranking']) {
+        for (const path of ['/admin', '/admin/atividades', '/admin/atividades/nova', '/admin/utilizadores', '/admin/taxonomias', '/admin/sugestoes', '/admin/reportes', '/admin/utilizacao', '/admin/revisoes', '/admin/estatisticas/cobertura', '/admin/estatisticas/ranking', '/admin/notas-de-versao']) {
           await page.goto(path);
+          // The release notes are content from docs/release-notes.md and stay in Portuguese; only the page's own chrome is checked.
+          if (path === '/admin/notas-de-versao') await page.locator('ol').evaluate((list) => list.remove());
           await expectNoPortugueseChrome(page, locale, path);
         }
       } finally {

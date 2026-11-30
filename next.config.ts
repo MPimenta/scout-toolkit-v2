@@ -45,6 +45,10 @@ const nextConfig = {
   images: {
     domains: ['lh3.googleusercontent.com', 'cdn.orgo.space', 'eaep.escoteiros.pt'],
   },
+  // The release notes page reads this file at request time, so the standalone bundle must carry it.
+  outputFileTracingIncludes: {
+    '/admin/notas-de-versao': ['./docs/release-notes.md'],
+  },
   async headers() {
     return [{ source: '/:path*', headers: securityHeaders }];
   },

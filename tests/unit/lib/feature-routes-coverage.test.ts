@@ -27,6 +27,7 @@ const ALWAYS_ON = new Set([
   '/admin/atividades/nova',
   '/admin/utilizadores',
   '/admin/estatisticas',
+  '/admin/notas-de-versao',
   '/admin/estatisticas/cobertura',
   '/admin/estatisticas/ranking',
   '/api/auth/x',

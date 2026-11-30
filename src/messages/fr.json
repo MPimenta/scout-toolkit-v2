@@ -386,6 +386,23 @@
     "rankingNote": "Chaque activité compte une fois par programme et une fois par responsable. Les programmes privés sont comptés sans identifier personne.",
     "rankingEmpty": "Aucune activité n’a été mise dans un programme pour ce filtre."
   },
+  "releaseNotes": {
+    "title": "Notes de version",
+    "lead": "Ce que chaque version apporte et ce qui est prévu. Les notes sont conservées dans docs/release-notes.md.",
+    "statusPlanned": "Planifiée",
+    "statusReleased": "Publiée",
+    "catNovo": "Nouveau",
+    "catMelhorado": "Amélioré",
+    "catCorrigido": "Corrigé",
+    "change": "Changement\u00a0: {name}",
+    "copy": "Copier en texte",
+    "copied": "Copié.",
+    "copyFailed": "Impossible de copier.",
+    "missing": "Les notes de version ne sont pas disponibles dans cette version de l’application.",
+    "empty": "Il n’y a pas encore de notes de version.",
+    "skipped": "Lignes qui n’ont pas été lues ({count})\u00a0:",
+    "listLabel": "Versions"
+  },
   "usageAnalytics": {
     "title": "Utilisation",
     "lead": "Ce que les responsables recherchent, consultent et utilisent dans leurs programmes.",

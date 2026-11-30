@@ -59,6 +59,12 @@ See proposal.md for why. Current state (read for this design):
 - **Two "additions" numbers** (ranking versus usage page) → both pages state the definition next to the figure.
 - **Admin copy** → Portuguese strings need approval before they are final.
 
+## Measured (2026-11-30)
+
+On the local development database with the full set (1,080 activities, 9 program entries, median of five runs after a warm-up): coverage of every objective-division pair 21 ms (16 ms for one division), ranking 6 ms (5 ms for 90 days). No index was added. With many more program entries the programs lens and the ranking are the queries to measure again; they use `program_entries (activity_id)`, which is already indexed by its foreign key use in joins.
+
+As built, the usage page stays at `/admin/utilizacao` (it is linked from the statistics tabs when its flag is on) instead of moving under `/admin/estatisticas`, so its flag, tests and address do not change.
+
 ## Migration Plan
 
 No data migration. Ship behind the existing admin access; the redirect keeps old bookmarks working. Rollback is a revert: no schema depends on it (unless the optional indexes were added, which are harmless).

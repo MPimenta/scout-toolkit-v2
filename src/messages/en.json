@@ -392,6 +392,23 @@
     "rankingNote": "Each activity counts once per programme and once per leader. Private programmes are counted without identifying anyone.",
     "rankingEmpty": "No activity has been put in a programme for this filter."
   },
+  "releaseNotes": {
+    "title": "Release notes",
+    "lead": "What each release delivers and what is planned. The notes are kept in docs/release-notes.md.",
+    "statusPlanned": "Planned",
+    "statusReleased": "Released",
+    "catNovo": "New",
+    "catMelhorado": "Improved",
+    "catCorrigido": "Fixed",
+    "change": "Change: {name}",
+    "copy": "Copy as text",
+    "copied": "Copied.",
+    "copyFailed": "It could not be copied.",
+    "missing": "The release notes are not available in this version of the application.",
+    "empty": "There are no release notes yet.",
+    "skipped": "Lines that were not read ({count}):",
+    "listLabel": "Releases"
+  },
   "usageAnalytics": {
     "title": "Usage",
     "lead": "What leaders search, view and use in programmes.",

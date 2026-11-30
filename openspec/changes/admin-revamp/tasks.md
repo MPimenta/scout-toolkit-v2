@@ -37,14 +37,14 @@
 
 ## 6. Release notes
 
-- [ ] 6.1 Create `docs/release-notes.md` with the format and the update rule at the top (D12), and write the first entries from the archived OpenSpec changes, newest first, with the current release as *lançada* and what is next as *planeada* (Portuguese copy for approval)
-- [ ] 6.2 Pure parser `src/lib/admin/release-notes.ts`: releases, items by category, optional change name, and the lines it could not read; never interprets markup
-- [ ] 6.3 Page `/admin/notas-de-versao` (server-rendered, admin only): releases newest first, status badge that does not rely on colour alone, items grouped by category, the change name as plain text, copy a release as plain text, a clear message when the file is missing or a section is malformed
-- [ ] 6.4 Make the deployed build include the file (D13) and add the route to `FEATURE_ROUTES`; add the "Plataforma" menu entry; messages in `pt.json` and `en.json` (Portuguese copy for approval)
-- [ ] 6.5 Tests: parser (valid, planned release, item with change name, malformed section, markup left as text, empty file), page (admin sees it, non-admin does not, missing file message), and a check that the file is read from the built output
+- [x] 6.1 Create `docs/release-notes.md` with the format and the update rule at the top (D12), and write the first entries from the archived OpenSpec changes, newest first, with the current release as *lançada* and what is next as *planeada* (Portuguese copy for approval) — DONE: docs/release-notes.md with the format and the update rule at the top; entries written from the archived changes (Portuguese copy for approval)
+- [x] 6.2 Pure parser `src/lib/admin/release-notes.ts`: releases, items by category, optional change name, and the lines it could not read; never interprets markup — DONE: src/lib/admin/release-notes.ts
+- [x] 6.3 Page `/admin/notas-de-versao` (server-rendered, admin only): releases newest first, status badge that does not rely on colour alone, items grouped by category, the change name as plain text, copy a release as plain text, a clear message when the file is missing or a section is malformed — DONE: C:/Program Files/Git/admin/notas-de-versao (status in words, items by category, change name as text, copy as text, missing-file message, skipped-lines note)
+- [x] 6.4 Make the deployed build include the file (D13) and add the route to `FEATURE_ROUTES`; add the "Plataforma" menu entry; messages in `pt.json` and `en.json` (Portuguese copy for approval) — DONE: outputFileTracingIncludes in next.config.ts (the production build output contains docs/release-notes.md, checked in .next-e2e-pwa/standalone), the route classified, the Plataforma entry on the admin home
+- [x] 6.5 Tests: parser (valid, planned release, item with change name, malformed section, markup left as text, empty file), page (admin sees it, non-admin does not, missing file message), and a check that the file is read from the built output — DONE: tests/unit/lib/release-notes.test.ts, tests/unit/components/ReleaseNotesView.test.tsx and tests/e2e/admin/release-notes.spec.ts
 
 ## 7. Verification
 
-- [ ] 7.1 Measure the coverage and ranking queries on the full activity set; record the timings in the design
-- [ ] 7.2 `npm run typecheck`, `npm run lint`, `npm run test:run`, `npm run test:e2e` (Playwright: filters, gap list, export, bulk approve, release notes page)
-- [ ] 7.3 Update `docs/architecture.md`, `docs/api.md` and `docs/planning.md`; `openspec validate admin-revamp --strict`
+- [x] 7.1 Measure the coverage and ranking queries on the full activity set; record the timings in the design — DONE: 1,080 activities: coverage 21 ms, ranking 6 ms; no index needed (see Measured in design.md)
+- [x] 7.2 `npm run typecheck`, `npm run lint`, `npm run test:run`, `npm run test:e2e` (Playwright: filters, gap list, export, bulk approve, release notes page) — DONE: typecheck, lint, test:run and the full Playwright run (chromium, Mobile Chrome, mvp, pwa) pass
+- [x] 7.3 Update `docs/architecture.md`, `docs/api.md` and `docs/planning.md`; `openspec validate admin-revamp --strict` — DONE: docs/architecture.md, docs/api.md and docs/planning.md updated; validation below
