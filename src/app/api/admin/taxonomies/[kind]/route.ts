@@ -17,6 +17,7 @@ import {
 import { AGE_GROUP_VALUES } from '../../../../../../drizzle/schema/category-values';
 import { requireAdminApi } from '@/lib/auth/utils';
 import { slugCode } from '@/lib/reference-data/slug-code';
+import { loadValuesWithUsage, moveAndDeleteValue } from '@/lib/admin/taxonomy-values';
 import { apiErrors, withApiErrorHandler } from '@/lib/errors';
 
 const TABLES = {
@@ -165,6 +166,18 @@ export const POST = withApiErrorHandler(async (
   }
 });
 
+/** Formats and focuses with their source (sheet or own) and the number of activities that use each. */
+export const GET = withApiErrorHandler(async (
+  _request: NextRequest,
+  { params }: { params: Promise<{ kind: string }> }
+) => {
+  const gate = await requireAdminApi();
+  if (gate.error) return gate.error;
+  const { kind } = await params;
+  if (kind !== 'activity-formats' && kind !== 'activity-focuses') return apiErrors.notFound('taxonomia', kind);
+  return NextResponse.json({ items: await loadValuesWithUsage(kind) });
+});
+
 export const PATCH = withApiErrorHandler(async (
   request: NextRequest,
   { params }: { params: Promise<{ kind: string }> }
@@ -225,6 +238,19 @@ export const DELETE = withApiErrorHandler(async (
   if (!id) return apiErrors.validation('id', 'ID obrigatório');
 
   if (MANAGED_KINDS.has(kind) && (await isManaged(kind, id))) return apiErrors.conflict(managedMessage(kind));
+
+  // An own format or focus that is in use can be deleted after moving its activities to another value.
+  const moveTo = new URL(request.url).searchParams.get('move_to');
+  if (moveTo && (kind === 'activity-formats' || kind === 'activity-focuses')) {
+    const outcome = await moveAndDeleteValue(kind, id, moveTo);
+    if (!outcome.ok) {
+      return outcome.reason === 'same_value'
+        ? apiErrors.validation('move_to', 'Escolhe outro valor para receber as atividades')
+        : apiErrors.notFound('valor', outcome.reason === 'target_missing' ? moveTo : id);
+    }
+    return NextResponse.json({ success: true, moved: outcome.moved });
+  }
+
   if (kind === 'activity-formats') {
     const [used] = await db.select({ id: activities.id }).from(activities).where(eq(activities.format_id, id)).limit(1);
     if (used) return apiErrors.conflict('Formato ainda usado por atividades');

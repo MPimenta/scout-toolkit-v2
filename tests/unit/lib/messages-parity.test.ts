@@ -45,6 +45,7 @@ const SAME_IN_ENGLISH_AND_FRENCH_ALLOWED = new Set([
   'suggest.fFormat',
   'stats.colCatalogue',
   'admin.filterFormat',
+  'admin.tabFormats',
   'admin.missingFormat',
   'admin.missingImage',
   'stats.colCode',

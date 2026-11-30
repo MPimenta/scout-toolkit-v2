@@ -7,6 +7,7 @@ import { Badge } from '@/components/ui/badge';
 import { useLocale } from '@/components/locale/LocaleProvider';
 import { AGE_GROUP_VALUES } from '../../../../drizzle/schema/category-values';
 import { DIVISIONS } from '@/lib/design/tokens';
+import { ValuesAdmin } from '@/components/features/admin/ValuesAdmin';
 
 interface GeneralObjectiveOption {
   id: string;
@@ -21,14 +22,22 @@ const TABS = [
   { id: 'sdgs', labelKey: 'admin.tabSdgs', list: '/api/taxonomies/sdgs', key: 'sdgs' },
 ] as const;
 
+/** Formats and focuses have their own view (usage counts, read-only sheet values, move before delete). */
+const VALUE_TABS = [
+  { id: 'activity-formats', labelKey: 'admin.tabFormats' },
+  { id: 'activity-focuses', labelKey: 'admin.tabFocuses' },
+] as const;
+
 export default function AdminTaxonomiesPage() {
   const { t } = useLocale();
-  const [tab, setTab] = useState<(typeof TABS)[number]['id']>('educational-areas');
+  const [tab, setTab] = useState<(typeof TABS)[number]['id'] | (typeof VALUE_TABS)[number]['id']>('educational-areas');
   const [items, setItems] = useState<Array<Record<string, unknown>>>([]);
   const [generalObjectives, setGeneralObjectives] = useState<GeneralObjectiveOption[]>([]);
-  const current = TABS.find((item) => item.id === tab)!;
+  const valueTab = VALUE_TABS.find((item) => item.id === tab);
+  const current = TABS.find((item) => item.id === tab);
 
   const load = () => {
+    if (!current) return;
     fetch(current.list)
       .then((response) => response.json())
       .then((data) => setItems(data[current.key] ?? []));
@@ -55,12 +64,16 @@ export default function AdminTaxonomiesPage() {
     <div className="container mx-auto px-4 py-8">
       <h1 className="text-2xl font-bold mb-4">{t('admin.taxonomies')}</h1>
       <div className="flex gap-2 mb-6">
-        {TABS.map((item) => (
+        {[...TABS, ...VALUE_TABS].map((item) => (
           <Button key={item.id} variant={tab === item.id ? 'default' : 'outline'} onClick={() => setTab(item.id)}>
             {t(item.labelKey)}
           </Button>
         ))}
       </div>
+      {valueTab ? (
+        <ValuesAdmin kind={valueTab.id} />
+      ) : (
+      <>
       <form
         className="flex flex-col md:flex-row gap-2 mb-6"
         onSubmit={async (event) => {
@@ -138,6 +151,8 @@ export default function AdminTaxonomiesPage() {
           </li>
         ))}
       </ul>
+      </>
+      )}
     </div>
   );
 }

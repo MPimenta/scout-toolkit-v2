@@ -30,10 +30,10 @@
 
 ## 5. Formats and focuses admin
 
-- [ ] 5.1 Taxonomy endpoints for formats and focuses (create, rename, reorder, delete for own values; 409 for sheet values; non-admin 403) following the existing taxonomy pattern
-- [ ] 5.2 "Move activities then delete" in one transaction, with the secondary-equals-main rule applied
-- [ ] 5.3 Taxonomies page sections with description, source (sheet or own), usage count and the move dialog
-- [ ] 5.4 Tests: read-only sheet values, delete in use, move then delete, duplicate-focus case
+- [x] 5.1 Taxonomy endpoints for formats and focuses (create, rename, reorder, delete for own values; 409 for sheet values; non-admin 403) following the existing taxonomy pattern — DONE: the create, rename (own values) and 409 for sheet values were already in /api/admin/taxonomies/[kind]; added GET with the source and usage count per value (ordering by position stays on the existing position field)
+- [x] 5.2 "Move activities then delete" in one transaction, with the secondary-equals-main rule applied — DONE: DELETE .../[kind]?id=..&move_to=.. moves the activities and deletes in one transaction; a secondary focus that would equal the main one is dropped
+- [x] 5.3 Taxonomies page sections with description, source (sheet or own), usage count and the move dialog — DONE: the Formatos and Focos tabs of /admin/taxonomias (source badge, usage, rename, add, delete with a move dialog stating the count)
+- [x] 5.4 Tests: read-only sheet values, delete in use, move then delete, duplicate-focus case — DONE: tests/integration/db/admin-taxonomy-values.integration.test.ts and tests/e2e/admin/taxonomy-values.spec.ts
 
 ## 6. Release notes
 
