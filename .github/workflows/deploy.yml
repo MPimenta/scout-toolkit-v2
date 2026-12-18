@@ -147,7 +147,7 @@ jobs:
 
       - name: Show the address on the pull request
         if: github.event_name == 'pull_request' && success()
-        uses: actions/github-script@v7
+        uses: actions/github-script@v9
         with:
           script: |
             await github.rest.issues.createComment({
