@@ -30,12 +30,11 @@ The enum values (`cub_scouts`, `adventurers`, …) are internal codes and never 
 | Atividade | Activity | Activité |
 | Programa | Programme | Programme |
 | Dirigente / Chefe | Leader | Responsable |
-| Agrupamento | Scout Group | Groupe |
-| Grupo (local group) | Local group | Groupe local |
-| Método Escutista | Scout Method | Méthode scoute |
+| Grupo (the AEP's local unit; never *Agrupamento*, which is the CNE's word) | Scout Group | Groupe |
+| Método Escotista (never *Escutista*) | Scout Method | Méthode scoute |
 | Matriz de Progresso (Pessoal) | Personal Progress Matrix | Matrice de progression (personnelle) |
 | Objetivo educativo | Educational objective | Objectif éducatif |
-| Área educativa | Educational area | Domaine éducatif |
+| Área de desenvolvimento (PPJ term; short label "Área") | Development area | Domaine de développement |
 | Desafio | Challenge | Défi |
 | Formato / Foco | Format / Focus | Format / Axe principal |
 | Foco secundário | Secondary focus | Axe secondaire |
