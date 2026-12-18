@@ -13,6 +13,7 @@ import {
   CreateProgramEntryData,
   UpdateProgramEntryData
 } from '@/hooks/mutations/useProgramMutations';
+import { LocalizedError } from '@/lib/errors/client-error';
 
 export interface CreateProgramData {
   name: string;
@@ -67,7 +68,7 @@ export function useProgramMutations() {
         });
 
         if (!response.ok) {
-          throw new Error('Failed to update program entries');
+          throw new LocalizedError('errors.entriesUpdate', 'Failed to update program entries');
         }
         await invalidateProgram(programId);
       }

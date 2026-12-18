@@ -1,5 +1,7 @@
 import { useMutation } from '@tanstack/react-query';
 import { log } from '@/lib/errors';
+import { deliverFile } from '@/lib/export/deliver-file';
+import { LocalizedError } from '@/lib/errors/client-error';
 
 /**
  * Hook for program export functionality
@@ -19,7 +21,7 @@ export function useProgramExport() {
 
       if (!response.ok) {
         const errorData = await response.json().catch(() => ({}));
-        throw new Error(errorData.error?.message || `Export failed with status ${response.status}`);
+        throw new LocalizedError('errors.exportFailed', errorData.error?.message || `Export failed with status ${response.status}`, errorData.error);
       }
 
       // Get filename from Content-Disposition header
@@ -30,14 +32,8 @@ export function useProgramExport() {
 
       // Convert response to blob and download
       const blob = await response.blob();
-      const url = window.URL.createObjectURL(blob);
-      const link = document.createElement('a');
-      link.href = url;
-      link.download = filename;
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
-      window.URL.revokeObjectURL(url);
+      // Hand it over: a download, or the share sheet in the installed iOS app.
+      await deliverFile(blob, filename);
 
       log.info('Excel export completed successfully', { programId, filename });
       return { success: true, filename };

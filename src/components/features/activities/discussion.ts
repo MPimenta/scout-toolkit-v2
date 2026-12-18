@@ -1,12 +1,13 @@
 import type { PublicReply, PublicReview, ReactionKey } from '@/lib/ratings';
 import { emptyDiscussionSummary } from '@/lib/ratings';
 
-export const REACTION_LABELS: { key: ReactionKey; emoji: string; label: string }[] = [
-  { key: 'gosto', emoji: '👍', label: 'Gosto' },
-  { key: 'adorei', emoji: '❤️', label: 'Adorei' },
-  { key: 'haha', emoji: '😄', label: 'Haha' },
-  { key: 'wow', emoji: '😮', label: 'Wow' },
-  { key: 'triste', emoji: '😢', label: 'Triste' },
+/** Reactions with their emoji and the message key of their label. */
+export const REACTION_LABELS: { key: ReactionKey; emoji: string; labelKey: string }[] = [
+  { key: 'gosto', emoji: '👍', labelKey: 'ratings.reactionGosto' },
+  { key: 'adorei', emoji: '❤️', labelKey: 'ratings.reactionAdorei' },
+  { key: 'haha', emoji: '😄', labelKey: 'ratings.reactionHaha' },
+  { key: 'wow', emoji: '😮', labelKey: 'ratings.reactionWow' },
+  { key: 'triste', emoji: '😢', labelKey: 'ratings.reactionTriste' },
 ];
 
 export type ReviewPost = PublicReview;

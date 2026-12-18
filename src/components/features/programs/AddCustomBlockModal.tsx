@@ -7,6 +7,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import { Clock, Users, MapPin } from 'lucide-react';
+import { useLocale } from '@/components/locale/LocaleProvider';
 
 /**
  * Props for the AddCustomBlockModal component
@@ -26,6 +27,7 @@ interface AddCustomBlockModalProps {
  * @returns JSX element representing the custom block creation modal
  */
 export function AddCustomBlockModal({ open, onClose, onAdd }: AddCustomBlockModalProps) {
+  const { t } = useLocale();
   const [title, setTitle] = useState('');
   const [description, setDescription] = useState('');
   const [durationHours, setDurationHours] = useState(0);
@@ -67,40 +69,40 @@ export function AddCustomBlockModal({ open, onClose, onAdd }: AddCustomBlockModa
     <Dialog open={open} onOpenChange={handleClose}>
       <DialogContent className="max-w-md">
         <DialogHeader>
-          <DialogTitle>Add Custom Block</DialogTitle>
+          <DialogTitle>{t('programs.cbTitle')}</DialogTitle>
         </DialogHeader>
 
         <form onSubmit={handleSubmit} className="space-y-4">
           {/* Title */}
           <div className="space-y-2">
-            <Label htmlFor="title">Block Title *</Label>
+            <Label htmlFor="title">{t('programs.cbBlockTitle')}</Label>
             <Input
               id="title"
               value={title}
               onChange={(e) => setTitle(e.target.value)}
-              placeholder="e.g., Break, Lunch, Free Time"
+              placeholder={t('programs.cbBlockTitlePlaceholder')}
               required
             />
           </div>
 
           {/* Description */}
           <div className="space-y-2">
-            <Label htmlFor="description">Description (Optional)</Label>
+            <Label htmlFor="description">{t('programs.cbDescription')}</Label>
             <Textarea
               id="description"
               value={description}
               onChange={(e) => setDescription(e.target.value)}
-              placeholder="Brief description of this block..."
+              placeholder={t('programs.cbDescriptionPlaceholder')}
               rows={3}
             />
           </div>
 
           {/* Duration */}
           <div className="space-y-2">
-            <Label>Duration *</Label>
+            <Label>{t('programs.cbDuration')}</Label>
             <div className="flex gap-3">
               <div className="flex-1">
-                <Label htmlFor="hours" className="text-sm text-muted-foreground">Hours</Label>
+                <Label htmlFor="hours" className="text-sm text-muted-foreground">{t('programs.cbHours')}</Label>
                 <Input
                   id="hours"
                   type="number"
@@ -112,7 +114,7 @@ export function AddCustomBlockModal({ open, onClose, onAdd }: AddCustomBlockModa
                 />
               </div>
               <div className="flex-1">
-                <Label htmlFor="minutes" className="text-sm text-muted-foreground">Minutes</Label>
+                <Label htmlFor="minutes" className="text-sm text-muted-foreground">{t('programs.cbMinutes')}</Label>
                 <Input
                   id="minutes"
                   type="number"
@@ -126,20 +128,20 @@ export function AddCustomBlockModal({ open, onClose, onAdd }: AddCustomBlockModa
             </div>
             <div className="text-sm text-muted-foreground flex items-center gap-1">
               <Clock className="w-4 h-4" />
-              Total: {durationHours > 0 ? `${durationHours}h ` : ''}{durationMinutes > 0 ? `${durationMinutes}min` : ''}
+              {t('programs.cbTotal')} {durationHours > 0 ? `${durationHours}h ` : ''}{durationMinutes > 0 ? `${durationMinutes}min` : ''}
             </div>
           </div>
 
           {/* Location */}
           <div className="space-y-2">
-            <Label htmlFor="location">Location (Optional)</Label>
+            <Label htmlFor="location">{t('programs.cbLocation')}</Label>
             <div className="relative">
               <MapPin className="absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-muted-foreground" />
               <Input
                 id="location"
                 value={location}
                 onChange={(e) => setLocation(e.target.value)}
-                placeholder="e.g., Main Hall, Outside, Kitchen"
+                placeholder={t('programs.cbLocationPlaceholder')}
                 className="pl-10"
               />
             </div>
@@ -147,14 +149,14 @@ export function AddCustomBlockModal({ open, onClose, onAdd }: AddCustomBlockModa
 
           {/* Participants */}
           <div className="space-y-2">
-            <Label htmlFor="participants">Participants (Optional)</Label>
+            <Label htmlFor="participants">{t('programs.cbParticipants')}</Label>
             <div className="relative">
               <Users className="absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-muted-foreground" />
               <Input
                 id="participants"
                 value={participants}
                 onChange={(e) => setParticipants(e.target.value)}
-                placeholder="e.g., All scouts, Leaders only, Small groups"
+                placeholder={t('programs.cbParticipantsPlaceholder')}
                 className="pl-10"
               />
             </div>
@@ -163,10 +165,10 @@ export function AddCustomBlockModal({ open, onClose, onAdd }: AddCustomBlockModa
           {/* Form Actions */}
           <div className="flex justify-end gap-3 pt-4">
             <Button type="button" variant="outline" onClick={handleClose}>
-              Cancel
+              {t('programs.cancel')}
             </Button>
             <Button type="submit" disabled={!isValid}>
-              Add Block
+              {t('programs.cbAdd')}
             </Button>
           </div>
         </form>

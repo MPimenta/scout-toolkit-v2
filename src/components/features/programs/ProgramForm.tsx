@@ -7,6 +7,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Switch } from '@/components/ui/switch';
+import { useFeature } from '@/components/providers/FeaturesProvider';
 import { useProgramMutations, CreateProgramData, UpdateProgramData } from '@/hooks/useProgramMutations';
 import { log } from '@/lib/errors';
 import { validateProps } from '@/lib/validation';
@@ -18,6 +19,8 @@ import { useLocale } from '@/components/locale/LocaleProvider';
  */
 interface ProgramFormProps {
   mode: 'create' | 'edit';
+  /** The card title. A page that already shows the same title as its heading turns it off. */
+  showTitle?: boolean;
   initialData?: UpdateProgramData & { id: string };
   onSuccess?: () => void;
 }
@@ -30,8 +33,9 @@ interface ProgramFormProps {
  * @param onSuccess - Optional callback when form submission is successful
  * @returns JSX element representing the program form
  */
-export function ProgramForm({ mode, initialData, onSuccess }: ProgramFormProps) {
+export function ProgramForm({ mode, initialData, onSuccess, showTitle = true }: ProgramFormProps) {
   const { t } = useLocale();
+  const showPublicToggle = useFeature('public-programs');
   // Validate props in development
   if (process.env.NODE_ENV === 'development') {
     validateProps({ mode, initialData, onSuccess }, specificSchemas.programForm, 'ProgramForm');
@@ -83,11 +87,13 @@ export function ProgramForm({ mode, initialData, onSuccess }: ProgramFormProps) 
 
   return (
     <Card className="max-w-2xl mx-auto">
-      <CardHeader>
-        <CardTitle className="flex items-center gap-2">
-          {mode === 'create' ? t('programs.createTitle') : t('programs.editTitle')}
-        </CardTitle>
-      </CardHeader>
+      {showTitle ? (
+        <CardHeader>
+          <CardTitle className="flex items-center gap-2">
+            {mode === 'create' ? t('programs.createTitle') : t('programs.editTitle')}
+          </CardTitle>
+        </CardHeader>
+      ) : null}
       
       <CardContent>
         <form onSubmit={handleSubmit} className="space-y-6">
@@ -139,14 +145,16 @@ export function ProgramForm({ mode, initialData, onSuccess }: ProgramFormProps) 
             </div>
           </div>
 
-          <div className="flex items-center space-x-2">
-            <Switch
-              id="is_public"
-              checked={formData.is_public || false}
-              onCheckedChange={(checked) => setFormData(prev => ({ ...prev, is_public: checked }))}
-            />
-            <Label htmlFor="is_public">{t('programs.makePublic')}</Label>
-          </div>
+          {showPublicToggle && (
+            <div className="flex items-center space-x-2">
+              <Switch
+                id="is_public"
+                checked={formData.is_public || false}
+                onCheckedChange={(checked) => setFormData(prev => ({ ...prev, is_public: checked }))}
+              />
+              <Label htmlFor="is_public">{t('programs.makePublic')}</Label>
+            </div>
+          )}
 
           <div className="flex gap-3 pt-4">
             <Button

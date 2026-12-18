@@ -1,10 +1,10 @@
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { NextRequest } from 'next/server';
-import { eq } from 'drizzle-orm';
+import { and, eq } from 'drizzle-orm';
 import { POST } from '@/app/api/reports/route';
 import { GET as listReports } from '@/app/api/admin/reports/route';
 import { PATCH as closeReport } from '@/app/api/admin/reports/[id]/route';
-import { withTestDatabase } from '../../helpers/database';
+import { withTestDatabase, type TestDatabaseHandle } from '../../helpers/database';
 import { requireLocalTestDatabase } from '../../helpers/local-test-db';
 import { issueReports, notifications, user } from '../../../drizzle/schema';
 import { resetReportRateLimit } from '@/lib/reports';
@@ -38,7 +38,7 @@ const validBody = {
 };
 
 describe('Issue reports API', () => {
-  let db: Awaited<ReturnType<typeof withTestDatabase>>['db'];
+  let db: TestDatabaseHandle['db'];
   let cleanup: () => Promise<void>;
 
   beforeAll(async () => {
@@ -78,9 +78,9 @@ describe('Issue reports API', () => {
     const rows = await db.select().from(issueReports);
     expect(rows).toHaveLength(1);
 
-    const notes = await db.select().from(notifications).where(eq(notifications.type, 'issue_report'));
+    // Other test files share this database and may have their own admins, who are notified too.
+    const notes = await db.select().from(notifications).where(and(eq(notifications.type, 'issue_report'), eq(notifications.user_id, ADMIN_ID)));
     expect(notes).toHaveLength(1);
-    expect(notes[0]?.user_id).toBe(ADMIN_ID);
   });
 
   it('attaches the signed-in user and ignores a forged user id', async () => {

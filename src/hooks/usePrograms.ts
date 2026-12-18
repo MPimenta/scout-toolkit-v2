@@ -1,4 +1,5 @@
 import { useState, useEffect, useCallback } from 'react';
+import { useLocale } from '@/components/locale/LocaleProvider';
 
 export interface Program {
   id: string;
@@ -33,6 +34,7 @@ export interface UseProgramsOptions {
 
 export function usePrograms(options: UseProgramsOptions = {}) {
   const { page = 1, limit = 20, sort = 'name', order = 'asc' } = options;
+  const { t } = useLocale();
   
   const [programs, setPrograms] = useState<Program[]>([]);
   const [loading, setLoading] = useState(false);
@@ -54,9 +56,9 @@ export function usePrograms(options: UseProgramsOptions = {}) {
       
       if (!response.ok) {
         if (response.status === 401) {
-          throw new Error('Não está autenticado');
+          throw new Error(t('errors.notAuthenticated'));
         }
-        throw new Error('Erro ao carregar programas');
+        throw new Error(t('errors.programsLoad'));
       }
 
       const data = await response.json();
@@ -68,14 +70,14 @@ export function usePrograms(options: UseProgramsOptions = {}) {
       } else {
         setPrograms([]);
         setPagination(null);
-        setError('Erro ao carregar programas');
+        setError(t('errors.programsLoad'));
       }
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Erro desconhecido');
+      setError(err instanceof Error ? err.message : t('errors.unknown'));
     } finally {
       setLoading(false);
     }
-  }, [page, limit, sort, order]);
+  }, [page, limit, sort, order, t]);
 
   useEffect(() => {
     fetchPrograms();

@@ -2,9 +2,12 @@
 
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { useLocale } from '@/components/locale/LocaleProvider';
+import { InstallEntry } from '@/components/pwa/InstallEntry';
+import { useInstall } from '@/components/pwa/InstallProvider';
 
 export default function AboutPage() {
   const { t } = useLocale();
+  const { mode: installMode } = useInstall();
 
   return (
     <div className="container mx-auto px-4 py-8">
@@ -57,6 +60,18 @@ export default function AboutPage() {
         </Card>
       </div>
 
+      {installMode && (
+        <Card className="mt-8">
+          <CardHeader>
+            <CardTitle>{t('install.action')}</CardTitle>
+            <CardDescription>{t('install.lead')}</CardDescription>
+          </CardHeader>
+          <CardContent>
+            <InstallEntry variant="button" />
+          </CardContent>
+        </Card>
+      )}
+
       <Card className="mt-8">
         <CardHeader>
           <CardTitle>{t('about.dev')}</CardTitle>
@@ -64,16 +79,6 @@ export default function AboutPage() {
         </CardHeader>
         <CardContent>
           <p>{t('about.devBody')}</p>
-          <div className="mt-4">
-            <a
-              href="https://github.com/MPimenta/scout-toolkit-v2"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-primary hover:underline"
-            >
-              {t('about.github')}
-            </a>
-          </div>
         </CardContent>
       </Card>
     </div>

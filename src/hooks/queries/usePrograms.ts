@@ -1,6 +1,7 @@
 import { useQuery, useInfiniteQuery, useQueryClient } from '@tanstack/react-query';
 import { useCallback } from 'react';
 import { queryKeys } from '@/lib/query-client';
+import { LocalizedError } from '@/lib/errors/client-error';
 
 /**
  * Interface for filtering programs in API requests
@@ -54,9 +55,9 @@ async function fetchPrograms(filters: ProgramFilters = {}): Promise<ProgramRespo
   
   if (!response.ok) {
     if (response.status === 401) {
-      throw new Error('Unauthorized - please sign in');
+      throw new LocalizedError('errors.signInRequired', 'Unauthorized - please sign in');
     }
-    throw new Error(`Failed to fetch programs: ${response.statusText}`);
+    throw new LocalizedError('errors.programsLoad', `Failed to fetch programs: ${response.statusText}`);
   }
   
   return response.json();

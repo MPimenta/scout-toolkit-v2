@@ -6,6 +6,7 @@
 import React, { Component, ErrorInfo, ReactNode } from 'react';
 import { logger } from './error-logger';
 import { AppError } from '@/types/errors';
+import { useLocale } from '@/components/locale/LocaleProvider';
 
 /**
  * Props for the ErrorBoundary component
@@ -77,39 +78,7 @@ export class ErrorBoundary extends Component<Props, State> {
       }
 
       // Default fallback UI
-      return (
-        <div className="flex min-h-[200px] items-center justify-center rounded-lg border border-red-200 bg-red-50 p-6">
-          <div className="text-center">
-            <div className="mx-auto mb-4 h-12 w-12 rounded-full bg-red-100 flex items-center justify-center">
-              <svg
-                className="h-6 w-6 text-red-600"
-                fill="none"
-                viewBox="0 0 24 24"
-                strokeWidth="1.5"
-                stroke="currentColor"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z"
-                />
-              </svg>
-            </div>
-            <h3 className="text-lg font-semibold text-red-800 mb-2">
-              Algo correu mal
-            </h3>
-            <p className="text-red-600 mb-4">
-              Ocorreu um erro inesperado. Por favor, recarregue a página ou tente novamente mais tarde.
-            </p>
-            <button
-              onClick={() => window.location.reload()}
-              className="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md text-white bg-red-600 hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-red-500"
-            >
-              Recarregar página
-            </button>
-          </div>
-        </div>
-      );
+      return <DefaultFallback />;
     }
 
     return this.props.children;
@@ -196,6 +165,44 @@ export function ErrorDisplay({ error, onRetry, className = '' }: ErrorDisplayPro
             Tentar novamente
           </button>
         )}
+      </div>
+    </div>
+  );
+}
+
+/** The default fallback, a function component so it can read the active language. */
+function DefaultFallback() {
+  const { t } = useLocale();
+  return (
+    <div className="flex min-h-[200px] items-center justify-center rounded-lg border border-red-200 bg-red-50 p-6">
+      <div className="text-center">
+        <div className="mx-auto mb-4 h-12 w-12 rounded-full bg-red-100 flex items-center justify-center">
+          <svg
+            className="h-6 w-6 text-red-600"
+            fill="none"
+            viewBox="0 0 24 24"
+            strokeWidth="1.5"
+            stroke="currentColor"
+          >
+            <path
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z"
+            />
+          </svg>
+        </div>
+        <h3 className="text-lg font-semibold text-red-800 mb-2">
+          {t('errors.somethingWrong')}
+        </h3>
+        <p className="text-red-600 mb-4">
+          {t('errors.unexpected')}
+        </p>
+        <button
+          onClick={() => window.location.reload()}
+          className="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md text-white bg-red-600 hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-red-500"
+        >
+          {t('errors.reload')}
+        </button>
       </div>
     </div>
   );
