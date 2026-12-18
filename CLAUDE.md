@@ -2,6 +2,34 @@
 
 Platform for Escoteiros de Portugal leaders to browse activities, build programs, and manage content. Keep the product name; do not rewrite Portuguese copy.
 
+This file is self-contained: you do not need any other repository to work here. Business context lives in [`docs/context/`](docs/context/README.md); open only the file your task needs.
+
+## What the Kit is for
+
+- **Who it serves:** volunteer adult leaders (*dirigentes*) of the Associação dos Escoteiros de Portugal (AEP), a plural, non-religious scout association, member of WOSM. Often on a phone, with little time. Admins (a small team) curate the catalogue; guests can browse.
+- **Problem:** leaders plan activities from memory and scattered files, without knowing whether an activity suits the age group, which educational objectives it serves, or what its risks are.
+- **What it does:** one reviewed activity catalogue linked to the AEP youth programme (PPJ); a programme builder; export to Excel/PDF or an eAEP event; ratings, proposals and suggestions that admins approve.
+- Context: [`aep-and-users.md`](docs/context/aep-and-users.md) · decisions already taken: [`decisions.md`](docs/context/decisions.md).
+
+## Scouting domain in brief
+
+- Age groups are **divisões** (never *secções*): **Alcateia** (Lobitos, 6/7–10½), **Tribo de Escoteiros** (Escoteiros, 10½–14), **Tribo de Exploradores** (Exploradores, 14–17), **Clã** (Caminheiros, 17–21), plus adult **Dirigentes**. App codes: `cub_scouts`, `scouts`, `adventurers`, `rovers`, `leaders`. Details: [`divisions-and-ages.md`](docs/context/divisions-and-ages.md).
+- Activities link to the **PPJ**: 6 development areas, educational objectives (general and per division), and *desafios* of 7 types, from the *Matriz de Progresso Pessoal*. Never invent objectives, *desafios* or codes. Details: [`programme-ppj.md`](docs/context/programme-ppj.md).
+- Local unit is the **Grupo** (not *Agrupamento*). Members' system is **eAEP**, on the **Orgo** platform. Words: [`glossary.md`](docs/context/glossary.md).
+- The CNE (Catholic scouts) is a different association with different words (*escuteiros*, *Pioneiros*, *agrupamento*). Never mix them into AEP text.
+
+## Language rules
+
+- Always **escoteiro(s)**, **escotista**, **escotismo**, **Método Escotista**. Never *escuteiro*, *escutista*, *escutismo* (CNE forms; only when quoting the CNE).
+- Everything users read is **European Portuguese** (PT-PT, not Brazilian). Code, comments, specs and these docs are in English.
+- Say **progresso pessoal**, never *progressão pessoal*.
+
+## Safety and safeguarding
+
+The users plan activities for children from 6. Read [`safety-and-safeguarding.md`](docs/context/safety-and-safeguarding.md) before touching activity content, risks, the reviewer, images or personal data. In short: no real safeguarding cases or young people's data anywhere in the repo; the assisted reviewer only proposes; risks name a concrete situation and mitigations say who does what.
+
+For deeper AEP policy questions (regulations, PPJ, governance), ask the maintainer, who can consult the AEP agents (Akela) in his Life Hub. Do not guess an official rule: mark it **(confirm)**.
+
 ## Stack
 
 - Next.js 15.5 (App Router, Turbopack), React 19, TypeScript (strict), Tailwind + shadcn/ui
@@ -52,3 +80,9 @@ Playwright uses its own database (`scout_toolkit_e2e`) and port (3200); it never
 - Ask before any command that changes database schema or data (migrate, push, seed, reset).
 - If asked to "diagnose and plan", stop after the plan; only implement when asked to fix.
 - Never read or print `.env.local`; use `.env.example` for variable names.
+
+## Pull requests
+
+- Work on a branch and open a PR; never push to `master` (a push to `master` deploys Production, see `.github/workflows/deploy.yml`).
+- Fill in `.github/pull_request_template.md`, including the scouting impact.
+- If a change makes a file in `docs/context/` wrong, update it in the same PR.
