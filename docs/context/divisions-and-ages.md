@@ -30,6 +30,6 @@ Motto of the three older divisions: *Sempre Pronto*. Moving between divisions is
 
 ## Words to avoid
 
-- *Pioneiros*, *Tropa*, *Esquadra*, *Expedição* (as a division name), *Comunidade* (as a division name): other associations' names, not AEP divisions.
+- *Pioneiros*, *Tropa*, *Esquadra*, *Expedição* or *Comunidade* as a division name: none of them is an AEP division in the PPJ 2024 (*Pioneiros* is a CNE section).
 - *Secção* for a division.
 - *Agrupamento*: the AEP says **Grupo**.
