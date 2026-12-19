@@ -1,0 +1,7 @@
+# Catalogue change sets
+
+From December 2026 the Preview database is the catalogue's source of truth (the activities sheet is archived; do not run `db:load-baseline` against Preview, it would overwrite reviewed data).
+
+Reviewed edits live here as JSON (`changes/YYYY-MM-DD-<slug>.json`, schema in `src/lib/catalogue/change-set.ts`) and are applied to **Preview only** by the "Catalogue apply" workflow when a pull request touches them. Each change gives the full new value of the fields it touches (divisions, objectives with behaviours, desafios, risks); absent fields stay as they are. Dropping a division also drops its objectives and desafios. Dirigentes (`leaders`) carry no objectives or desafios. A change prepared against an activity that an admin edited since (`expected_updated_at`) is skipped and reported. Applying twice changes nothing. Production gets the reviewed catalogue at release, not from here.
+
+The repository is public: change sets hold codes, ids and the Portuguese text that is published in the app anyway; the workflow prints counts only.
