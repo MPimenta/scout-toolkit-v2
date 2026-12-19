@@ -38,12 +38,27 @@ export const changeSchema = z.object({
   reason: z.string().max(1500).optional(),
 });
 
-export const changeSetSchema = z.object({
-  version: z.literal(1),
-  id: z.string().regex(/^\d{4}-\d{2}-\d{2}-[a-z0-9-]+$/),
-  description: z.string().min(1).max(600),
-  changes: z.array(changeSchema).min(1),
+/** A question only an admin can settle; it goes to the review queue (/admin/revisoes) as a note. */
+export const doubtSchema = z.object({
+  external_id: z.string().regex(/^ATV-\d{4}$/),
+  dimension: z.enum(['objectives', 'challenges', 'risks']),
+  /** What the doubt is about: a division, an objective or desafio code, or a risk field. */
+  target: z.string().min(1).max(60),
+  age_group: ageGroupSchema.nullish(),
+  question: z.string().min(1).max(1500),
 });
+
+export const changeSetSchema = z
+  .object({
+    version: z.literal(1),
+    id: z.string().regex(/^\d{4}-\d{2}-\d{2}-[a-z0-9-]+$/),
+    description: z.string().min(1).max(600),
+    changes: z.array(changeSchema).default([]),
+    doubts: z.array(doubtSchema).default([]),
+  })
+  .refine((set) => set.changes.length + set.doubts.length > 0, { message: 'empty change set' });
+
+export type Doubt = z.infer<typeof doubtSchema>;
 
 export type Change = z.infer<typeof changeSchema>;
 export type ChangeSet = z.infer<typeof changeSetSchema>;

@@ -1,0 +1,97 @@
+{
+ "version": 1,
+ "id": "2026-12-19-doubts",
+ "description": "Dúvidas que só um administrador pode decidir, da revisão do catálogo pelo Akela.",
+ "doubts": [
+  {
+   "external_id": "ATV-0055",
+   "dimension": "risks",
+   "target": "riscos",
+   "question": "A versão habitual da história de Abigail inclui sexo em troca de ajuda. Decidir se se mantém para o Clã (alguns com menos de 18 anos) com aviso prévio às famílias, ou se a ficha passa a indicar uma versão adaptada."
+  },
+  {
+   "external_id": "ATV-0080",
+   "dimension": "risks",
+   "target": "riscos",
+   "question": "As instruções pedem que cada um passe a mão por entre as pernas e que se passe de gatas por baixo das pernas dos colegas, contacto perto de zonas íntimas. Reescrever as instruções para a versão em arco (por baixo dos braços) ou retirar a atividade?"
+  },
+  {
+   "external_id": "ATV-0208",
+   "dimension": "objectives",
+   "target": "objetivos",
+   "question": "A Matriz não tem objetivo de primeiros socorros para Escoteiros. Para atividades de socorrismo nesta divisão, usamos 5S.2 (cumprir a tarefa) como ligação, ou aceita-se 4F.2.2 (comportamentos de risco e prevenção) apesar da redação?"
+  },
+  {
+   "external_id": "ATV-0250",
+   "dimension": "risks",
+   "target": "riscos",
+   "question": "As instruções mandam os Lobitos dar a mão por entre as pernas. Deve o admin reescrever as instruções (mão no ombro ou na cintura) antes de publicar, ou retirar a atividade?"
+  },
+  {
+   "external_id": "ATV-0622",
+   "dimension": "risks",
+   "target": "riscos",
+   "question": "O passo 4 manda balançar os Lobitos pelos braços e o passo 3 inclui comentários sobre as «galinhas» enquanto se lhes toca na cabeça. A mitigação retira o balanço, mas as instruções continuam a mandá-lo fazer. Decidir: corrigir as instruções (sem balanço, teste por palavras ou toque no ombro) ou retirar a atividade do catálogo?"
+  },
+  {
+   "external_id": "ATV-0637",
+   "dimension": "objectives",
+   "target": "divisões",
+   "question": "Divisões: Caminheiros: com força adulta, o «Portas da Cidade» (romper mãos dadas) tem risco real de lesão; manter a divisão só se as instruções passarem a «passar por baixo dos braços, a passo, sem carga»?"
+  },
+  {
+   "external_id": "ATV-0637",
+   "dimension": "risks",
+   "target": "riscos",
+   "question": "O passo 3 («separar duas mãos») corresponde ao «Red Rover», com historial de lesões de ombro, pulso e clavícula. Manter só com a regra «a passo e por baixo dos braços» (alterando as instruções) ou retirar a atividade do catálogo?"
+  },
+  {
+   "external_id": "ATV-0707",
+   "dimension": "risks",
+   "target": "riscos",
+   "question": "O COD-8 proíbe expor jovens a situações embaraçosas e as regras de salvaguarda do Kit dizem «sem prendas». Esta atividade é o próprio mecanismo das prendas. Manter (com lista fechada de prendas positivas e direito a recusar) ou retirar do catálogo?"
+  },
+  {
+   "external_id": "ATV-0769",
+   "dimension": "objectives",
+   "target": "divisões",
+   "question": "Divisões: Lobitos: com a variante dos distritos e cartões simples, o jogo pode servir para a Alcateia, ou deve ficar só a partir dos Escoteiros?"
+  },
+  {
+   "external_id": "ATV-0820",
+   "dimension": "risks",
+   "target": "riscos",
+   "question": "A atividade é uma partida a um «novato» com uma cerimónia a fingir. O Código de Conduta proíbe rituais de iniciação e praxes [COD-1]. Manter no catálogo só com um voluntário que conhece e aceita o papel, ou retirar?"
+  },
+  {
+   "external_id": "ATV-0993",
+   "dimension": "objectives",
+   "target": "divisões",
+   "question": "Divisões: Exploradores (14-17): a sessão inclui debate sobre pornografia; confirmar com a equipa de Safe from Harm/PPJ se se mantém nesta divisão e se as famílias devem ser informadas."
+  },
+  {
+   "external_id": "ATV-0993",
+   "dimension": "risks",
+   "target": "riscos",
+   "question": "O debate inclui pornografia com Exploradores a partir dos 14 anos. Decidir se a ficha fica só para o Clã, se se mantém para Exploradores sem o tema da pornografia, ou se fica como está, com aviso às famílias e profissional de saúde."
+  },
+  {
+   "external_id": "ATV-0998",
+   "dimension": "objectives",
+   "target": "divisões",
+   "question": "Divisões: Exploradores (14-17): a mensagem final sobre prazer e agência sexual e as afirmações sobre sexualidade online são adequadas a esta idade, ou a atividade deve ficar só para Caminheiros?"
+  },
+  {
+   "external_id": "ATV-0998",
+   "dimension": "risks",
+   "target": "riscos",
+   "question": "A mensagem final (prazer, agência sexual) e as afirmações sobre sexualidade online são usadas com Exploradores (14-17). Manter os Exploradores nesta atividade, com afirmações escolhidas pelo dirigente, ou limitá-la a Caminheiros?"
+  },
+  {
+   "external_id": "ATV-1012",
+   "dimension": "risks",
+   "target": "riscos",
+   "question": "O passo 3 pergunta «Como fazer sexting em segurança?» também a Exploradores (14-17), e produzir ou partilhar imagens íntimas de menores é crime. Reescrever a pergunta nas instruções («o que fazer se te pedirem uma imagem ou se uma for partilhada») ou limitar a atividade a Caminheiros maiores?"
+  }
+ ]
+}

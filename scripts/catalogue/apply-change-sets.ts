@@ -19,6 +19,7 @@ import {
   validateChange,
   type AgeGroup,
   type Change,
+  type Doubt,
 } from '../../src/lib/catalogue/change-set';
 
 const DIR = path.join(process.cwd(), 'catalogue', 'changes');
@@ -135,6 +136,41 @@ function chunks<T>(rows: T[], size = 1000): T[][] {
   return out;
 }
 
+const QUEUE_MODEL = 'akela-catalogue-review';
+
+/**
+ * Puts the set's doubts in the admin review queue (/admin/revisoes) as notes: one run per set, one pending
+ * proposal per activity. A set whose run already exists is skipped, so re-runs never queue twice.
+ */
+async function queueDoubts(setId: string, doubts: readonly Doubt[], state: Map<string, State>): Promise<{ queued: number; missing: number; already: boolean }> {
+  const [existing] = await sql<{ id: string }[]>`select id from activity_review_runs where model = ${QUEUE_MODEL} and rubric_version = ${setId}`;
+  if (existing) return { queued: 0, missing: 0, already: true };
+  const byActivity = new Map<string, Doubt[]>();
+  let missing = 0;
+  for (const doubt of doubts) {
+    if (!state.has(doubt.external_id)) { missing++; continue; }
+    byActivity.set(doubt.external_id, [...(byActivity.get(doubt.external_id) ?? []), doubt]);
+  }
+  if (dryRun) return { queued: byActivity.size, missing, already: false };
+  await sql.begin(async (tx) => {
+    const [run] = await tx<{ id: string }[]>`
+      insert into activity_review_runs (status, model, rubric_version, requested, completed, finished_at)
+      values ('done', ${QUEUE_MODEL}, ${setId}, ${byActivity.size}, ${byActivity.size}, now()) returning id`;
+    for (const [externalId, list] of byActivity) {
+      const activity = state.get(externalId) as State;
+      const [proposal] = await tx<{ id: string }[]>`
+        insert into activity_review_proposals (run_id, activity_id, activity_updated_at, status, summary)
+        values (${run!.id}, ${activity.id}, ${activity.updatedAt}, 'pending', ${'Dúvida da revisão do catálogo (Akela): decide e marca como resolvida.'}) returning id`;
+      const rows = list.map((d) => ({
+        proposal_id: proposal!.id, dimension: d.dimension, kind: 'note', source: 'model', target: d.target,
+        age_group: d.age_group ?? null, rationale: d.question, confidence: 'medium', severity: 'high',
+      }));
+      await tx`insert into activity_review_findings ${tx(rows)}`;
+    }
+  });
+  return { queued: byActivity.size, missing, already: false };
+}
+
 type Counts = Record<'applied' | 'unchanged' | 'skipped_edited' | 'skipped_missing' | 'invalid', number>;
 
 async function main() {
@@ -199,6 +235,10 @@ async function main() {
       });
     }
     console.log(`${file}${dryRun ? ' (simulação)' : ''}: ${JSON.stringify(counts)}`);
+    if (set.doubts.length > 0) {
+      const queued = await queueDoubts(set.id, set.doubts, await loadState());
+      console.log(`  dúvidas: ${queued.already ? 'já na fila' : `${queued.queued} atividades na fila${queued.missing ? `, ${queued.missing} não existem` : ''}`}`);
+    }
     for (const problem of problems.slice(0, 200)) console.log(`  ${problem}`);
   }
 }

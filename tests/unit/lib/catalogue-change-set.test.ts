@@ -34,6 +34,30 @@ describe('changeSetSchema', () => {
   });
 });
 
+describe('doubts', () => {
+  it('accepts a set made only of doubts for the review queue', () => {
+    const parsed = changeSetSchema.safeParse({
+      version: 1,
+      id: '2026-12-19-doubts',
+      description: 'Dúvidas',
+      doubts: [{ external_id: 'ATV-0042', dimension: 'risks', target: 'physical_risk', question: 'Manter a atividade?' }],
+    });
+    expect(parsed.success).toBe(true);
+    if (parsed.success) expect(parsed.data.changes).toEqual([]);
+  });
+
+  it('rejects an unknown dimension', () => {
+    expect(
+      changeSetSchema.safeParse({
+        version: 1,
+        id: '2026-12-19-doubts',
+        description: 'x',
+        doubts: [{ external_id: 'ATV-0042', dimension: 'divisions', target: 'scouts', question: '?' }],
+      }).success,
+    ).toBe(false);
+  });
+});
+
 describe('validateChange', () => {
   it('passes objectives and desafios that fit the divisions', () => {
     expect(
