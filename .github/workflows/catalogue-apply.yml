@@ -2,7 +2,7 @@ name: Catalogue apply
 
 # Applies the reviewed catalogue change sets (catalogue/changes/*.json) to the PREVIEW database only.
 # Runs on pull requests that touch catalogue/changes or the apply script; same-repository only.
-# The apply is idempotent, so re-runs on later pushes change nothing already applied.
+# The apply is idempotent; later pushes apply only the sets they change.
 # The repository is public: the script prints counts and ids only, never activity text.
 
 on:
@@ -35,6 +35,8 @@ jobs:
     environment: preview
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - uses: actions/setup-node@v4
         with:
@@ -65,8 +67,15 @@ jobs:
           DATABASE_URL=$(az keyvault secret show --vault-name "$VAULT_NAME" -n "$DB_SECRET" --query value -o tsv)
           echo "::add-mask::$DATABASE_URL"
           export DATABASE_URL
-          npx tsx scripts/catalogue/apply-change-sets.ts --dry-run
-          npx tsx scripts/catalogue/apply-change-sets.ts
+          # On a later push, apply only the sets that push changed; when the PR opens, apply them all.
+          if [ "${{ github.event.action }}" = "synchronize" ]; then
+            SETS=$(git diff --name-only --diff-filter=AM "${{ github.event.before }}" "${{ github.sha }}" -- catalogue/changes | paste -sd, -)
+            ONLY="--only ${SETS:-none}"
+          else
+            ONLY=""
+          fi
+          npx tsx scripts/catalogue/apply-change-sets.ts --dry-run $ONLY
+          npx tsx scripts/catalogue/apply-change-sets.ts $ONLY
 
       - name: Close the database firewall
         if: always()
