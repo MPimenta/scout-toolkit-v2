@@ -19,5 +19,6 @@ Decisions already taken. Each line points to where it is recorded. Do not revers
 | 13 | The **assisted reviewer only proposes**; admins accept or reject each proposal. Its rubric and safeguarding knowledge are versioned in the repo. | spec `activity-review-agent`, `src/lib/review/knowledge/` |
 | 14 | **Brand colours come only from the AEP brand** (`src/app/globals.css`); no invented tokens; WCAG 2.1 AA contrast. | `docs/brand-handoff.md`, spec `visual-system` |
 | 15 | Usage statistics are **pseudonymous**, first-party, kept 13 months, with an opt-out. | `docs/security.md`, spec `usage-tracking`, `/privacy` |
+| 16 | **Desafios are a reviewed list, not computed** (maintainer, 2026-12-19). An activity's *desafios* are stored as chosen values; they are no longer derived from its objectives by the sheet formula (full match, else ≥50%). The coverage bands still describe how much a linked *desafio* is covered. | `docs/reviews/2026-12-activities-ppj/README.md` |
 
 Add a line here when a new product decision is taken, with the place it is recorded.
