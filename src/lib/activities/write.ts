@@ -132,7 +132,7 @@ export function parseActivityWrite(body: Record<string, unknown>): ActivityWrite
   if (typeof groupSizes === 'string') return groupSizes;
   const locations = parseEnumList(body['locations'], LOCATION_VALUES, 'local');
   if (typeof locations === 'string') return locations;
-  const ageGroups = parseEnumList(body['age_groups'], AGE_GROUP_VALUES, 'secção');
+  const ageGroups = parseEnumList(body['age_groups'], AGE_GROUP_VALUES, 'divisão');
   if (typeof ageGroups === 'string') return ageGroups;
   const rawFormat = body['format_id'];
   if (typeof rawFormat !== 'string' || !rawFormat) return 'Indique o formato da atividade';
@@ -393,8 +393,16 @@ export async function verifyActivityGoals(data: ActivityWrite): Promise<string |
 export async function verifyActivityExtras(data: ActivityWrite): Promise<string | null> {
   const challengeIds = data.challenge_ids ?? [];
   if (challengeIds.length > 0) {
-    const found = await db.select({ id: challenges.id }).from(challenges).where(inArray(challenges.id, challengeIds));
+    const found = await db
+      .select({ id: challenges.id, code: challenges.code, age_group: challenges.age_group })
+      .from(challenges)
+      .where(inArray(challenges.id, challengeIds));
     if (found.length !== challengeIds.length) return 'Desafio inválido';
+    // A desafio belongs to one youth division; Dirigentes have none (docs/context/decisions.md #17).
+    const outside = found.filter((challenge) => challenge.age_group === 'leaders' || !data.age_groups.includes(challenge.age_group as AgeGroupValue));
+    if (outside.length > 0) {
+      return `Os desafios ${outside.map((challenge) => challenge.code).sort().join(', ')} não pertencem às divisões da atividade`;
+    }
   }
   if (data.source_id) {
     const [source] = await db.select({ id: activitySources.id }).from(activitySources).where(eq(activitySources.id, data.source_id));
