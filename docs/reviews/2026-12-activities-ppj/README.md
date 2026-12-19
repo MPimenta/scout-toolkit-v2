@@ -40,7 +40,7 @@ What pass 2 caught and fixed: 11 activities reviewed under a neighbouring row's 
 
 ## Decisions the maintainer needs to take
 
-1. **How *desafios* are stored.** If column T stays a formula, it re-attaches *desafios* this review rejected on 927 activities (679 by full match, 248 by the 50% fallback). Recommended: replace T with the reviewed list as plain values. The app's review tool will still suggest the excluded ones; admins reject them.
+1. ~~How *desafios* are stored.~~ **Decided 2026-12-19: freeze the reviewed list.** Column T becomes plain values from `desafios_after` (the formula would have re-attached rejected *desafios* on 927 activities). The app's review tool will still suggest the excluded ones; admins reject them. Recorded in `docs/context/decisions.md` #16.
 2. **Older divisions on children's games** (about 110 activities): keep them with a weak objective, or remove those divisions.
 3. **5F.3-4 reading**: strict ("plans" motor development, used here) or accept it for any sustained motor game for Exploradores and above.
 4. **2,324 new behaviour sentences** (`objectives_added[].behaviour_pt`), drafted in European Portuguese, need approval before they go into column Q (repo rule: no new Portuguese user-facing text without asking).
