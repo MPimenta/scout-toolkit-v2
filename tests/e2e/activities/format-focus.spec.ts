@@ -53,6 +53,8 @@ test.describe('Format, focus and integration', () => {
       const withChallenge = await make(otherName, {
         format_id: format('quebra-gelo'),
         focus_id: focus('comunicacao'),
+        // VAL-D is a Lobitos desafio: a desafio must belong to one of the activity's divisions.
+        age_groups: ['cub_scouts'],
         challenge_ids: [integrationChallenge],
       });
 
