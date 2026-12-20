@@ -6,8 +6,11 @@ export const AGE_GROUP_VALUES = ['cub_scouts', 'scouts', 'adventurers', 'rovers'
 
 // Five levels, as in the reference sheet: Baixo, Baixo a médio, Médio, Médio a alto, Alto.
 export const RISK_LEVEL_VALUES = ['low', 'low_medium', 'medium', 'medium_high', 'high'] as const;
-/** How an activity serves a linked desafio: it can fulfil it alone, counts as one session of it, or practises one part of it. */
-export const CHALLENGE_MATCH_VALUES = ['complete', 'session', 'part'] as const;
+/**
+ * How far an activity goes towards a linked desafio: it can fulfil it alone, counts as one session of it,
+ * practises one part of it, or only shares Matriz objectives with it (the note explains the common ground).
+ */
+export const CHALLENGE_MATCH_VALUES = ['complete', 'session', 'part', 'objectives'] as const;
 export type ChallengeMatchValue = (typeof CHALLENGE_MATCH_VALUES)[number];
 
 export type RiskLevelValue = (typeof RISK_LEVEL_VALUES)[number];

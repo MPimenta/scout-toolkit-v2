@@ -30,7 +30,7 @@ interface SdgOption {
 
 export interface ChallengeLinkDraft {
   challenge_id: string;
-  match_type: 'complete' | 'session' | 'part' | null;
+  match_type: 'complete' | 'session' | 'part' | 'objectives' | null;
   note: string;
 }
 
@@ -38,6 +38,7 @@ const CHALLENGE_MATCH_OPTIONS = [
   ['complete', 'activityDetail.challengeMatchComplete'],
   ['session', 'activityDetail.challengeMatchSession'],
   ['part', 'activityDetail.challengeMatchPart'],
+  ['objectives', 'activityDetail.challengeMatchObjectives'],
 ] as const;
 
 interface ChallengeOption {

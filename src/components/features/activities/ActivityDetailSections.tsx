@@ -275,7 +275,7 @@ export interface ChallengeItem {
   age_group: string;
   type_name: string;
   /** How the activity serves the desafio, judged by a reviewer; absent on older links. */
-  match_type?: 'complete' | 'session' | 'part' | null;
+  match_type?: 'complete' | 'session' | 'part' | 'objectives' | null;
   /** Reviewer's note for the leader: what in the activity serves the desafio and what is still missing (Portuguese, as stored). */
   note?: string | null;
   /** How much of the challenge the activity's objectives cover; only a partial coverage is labelled. */
@@ -287,16 +287,17 @@ export interface ChallengeItem {
   } | null;
 }
 
-const MATCH_ORDER: Record<string, number> = { complete: 0, session: 1, part: 2 };
+const MATCH_ORDER: Record<string, number> = { complete: 0, session: 1, part: 2, objectives: 3 };
 const MATCH_LABEL = {
   complete: 'activityDetail.challengeMatchComplete',
   session: 'activityDetail.challengeMatchSession',
   part: 'activityDetail.challengeMatchPart',
+  objectives: 'activityDetail.challengeMatchObjectives',
 } as const;
 
-/** Desafios the activity can complete come first, then one-session and one-part links, then older links without a type. */
+/** One list, strongest first: desafios the activity can complete, then one session, one part, shared objectives only, then older links without a type. */
 export function sortChallengesByMatch<T extends Pick<ChallengeItem, 'match_type'>>(list: readonly T[]): T[] {
-  const rank = (c: T) => (c.match_type ? (MATCH_ORDER[c.match_type] ?? 3) : 3);
+  const rank = (c: T) => (c.match_type ? (MATCH_ORDER[c.match_type] ?? 4) : 4);
   return [...list].sort((a, b) => rank(a) - rank(b));
 }
 

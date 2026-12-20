@@ -127,7 +127,7 @@ describe('desafio links with match type and note', () => {
   it('accepts bare codes and links with a type and a note in one list', () => {
     const parsed = changeSetSchema.safeParse({
       ...base,
-      changes: [{ external_id: 'ATV-0042', challenges: ['EVAS-A', { code: 'VAL-K', match_type: 'part', note: 'Treina o registo de animais.' }] }],
+      changes: [{ external_id: 'ATV-0042', challenges: ['EVAS-A', { code: 'VAL-K', match_type: 'part', note: 'Treina o registo de animais.' }, { code: 'VAL-K', match_type: 'objectives', note: 'Partilham objetivos.' }] }],
     });
     expect(parsed.success).toBe(true);
   });
