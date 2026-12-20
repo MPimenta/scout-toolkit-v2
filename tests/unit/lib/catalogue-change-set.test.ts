@@ -24,6 +24,17 @@ describe('changeSetSchema', () => {
     expect(parsed.success).toBe(true);
   });
 
+  it('accepts an image path, an https image or null, and rejects other image values', () => {
+    const withImage = (image_url: unknown) =>
+      changeSetSchema.safeParse({ version: 1, id: '2026-12-20-images', description: 'x', changes: [{ external_id: 'ATV-0001', image_url }] }).success;
+    expect(withImage(null)).toBe(true);
+    expect(withImage('/media/activity-images/a.webp')).toBe(true);
+    expect(withImage('https://example.org/a.png')).toBe(true);
+    expect(withImage('http://example.org/a.png')).toBe(false);
+    expect(withImage('//example.org/a.png')).toBe(false);
+    expect(withImage('javascript:alert(1)')).toBe(false);
+  });
+
   it('rejects a malformed id, an empty set and an unknown division', () => {
     expect(changeSetSchema.safeParse({ version: 1, id: 'divisions', description: 'x', changes: [{ external_id: 'ATV-0001' }] }).success).toBe(false);
     expect(changeSetSchema.safeParse({ version: 1, id: '2026-12-19-x', description: 'x', changes: [] }).success).toBe(false);

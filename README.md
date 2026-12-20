@@ -24,7 +24,7 @@ The product name stays **Kit de Atividades**. Chrome defaults to Portuguese; Eng
 - **Feature flags** — non-MVP features are switched off unless listed in `FEATURES` (`src/lib/features.ts`)
 - **Orgo event** — owner can create the program as an eAEP event (`ORGO_API_TOKEN`, server-only)
 - **Mobile layout** — hamburger, stacked catalogue, phone-sized builder
-- **Image uploads** — signed-in users can attach JPEG / PNG / WebP images (max 5 MB) to an activity; stored in a private Azure Blob container and served by the app at `/media/activity-images/<name>`. The 97 catalogue illustrations ship with the app under `public/activity-illustrations/`
+- **Image uploads** — signed-in users can attach JPEG / PNG / WebP images (max 5 MB) to an activity; stored in a private Azure Blob container and served by the app at `/media/activity-images/<name>`. An activity without its own image shows one of six AEP brand placeholders (`public/activity-placeholders/`, decision 19); the earlier illustrations are kept, not served, in `backup/activity-illustrations/`
 - **Hosted Preview on Azure** — `https://aep-kit-preview.azurewebsites.net`: App Service (Linux container) + the AEP's PostgreSQL server (database `kit_preview`), secrets in Key Vault, images in Azure Container Registry. Committed migrations apply on deploy, and the first seed runs only when the catalogue is empty
 - **Privacy page** — `/privacy` explains the anonymous usage statistics
 
