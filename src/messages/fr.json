@@ -198,7 +198,13 @@
     "riskNotAvailable": "Analyse pas encore disponible.",
     "noRiskAnalysis": "Analyse des risques pas encore disponible",
     "noRiskReminder": "Avant de mener l’activité, évaluez vous-même les risques pour votre groupe et le lieu.",
-    "level": { "low": "Faible", "low_medium": "Faible à moyen", "medium": "Moyen", "medium_high": "Moyen à élevé", "high": "Élevé" },
+    "level": {
+      "low": "Faible",
+      "low_medium": "Faible à moyen",
+      "medium": "Moyen",
+      "medium_high": "Moyen à élevé",
+      "high": "Élevé"
+    },
     "objectives": "Objectifs et comment les observer",
     "divisions": "Sections",
     "howToObserve": "Comment observer\u00a0:",
@@ -216,7 +222,8 @@
     "fullText": "Texte complet",
     "source": "Source",
     "suggestEdit": "Suggérer une modification",
-    "rate": "Évaluer"
+    "rate": "Évaluer",
+    "allSources": "voir toutes les sources"
   },
   "activityEditor": {
     "challengeMatch": "Type de lien",
@@ -495,7 +502,10 @@
     "feature4": "Exporter le programme vers Excel ou PDF, ou l’envoyer dans eAEP comme événement.",
     "feature5": "Évaluer les activités que vous avez menées, pour aider d’autres responsables à choisir.",
     "imagesTitle": "À propos des images",
-    "imagesBody": "Nous avons choisi des images génériques aux couleurs des Escoteiros de Portugal plutôt que des illustrations générées, par respect pour les artistes. Et nous invitons les artistes, petits et grands, à proposer leur propre interprétation des activités."
+    "imagesBody": "Nous avons choisi des images génériques aux couleurs des Escoteiros de Portugal plutôt que des illustrations générées, par respect pour les artistes. Et nous invitons les artistes, petits et grands, à proposer leur propre interprétation des activités.",
+    "sourcesTitle": "D’où viennent les activités",
+    "sourcesBody": "Les activités du Kit s’appuient sur des livres et des sites consacrés au scoutisme, aux jeux et à l’éducation non formelle. Chaque activité indique sa source. Nous avons réuni les sites sur une page, pour que vous puissiez y trouver d’autres idées.",
+    "sourcesLink": "Voir les sources et références"
   },
   "enums": {
     "groupSize": {
@@ -1094,7 +1104,8 @@
     "retry": "Réessayer"
   },
   "back": {
-    "activities": "Retour aux activités"
+    "activities": "Retour aux activités",
+    "about": "Retour à À propos"
   },
   "install": {
     "action": "Installer l’application",
@@ -1134,5 +1145,84 @@
     "signInRequired": "Connectez-vous pour continuer",
     "exportFailed": "L’export a échoué",
     "pdfExportFailed": "L’export PDF a échoué"
+  },
+  "sources": {
+    "title": "Sources et références",
+    "lead": "Voici les sites d’où viennent les activités du Kit, un par carte. Chaque activité renvoie à la page exacte\u00a0; ici, vous trouvez les sites, pour explorer d’autres idées.",
+    "activityCount": "{count} activités dans le Kit",
+    "divisions": "Surtout pour\u00a0:",
+    "formats": "Formats les plus courants\u00a0:",
+    "licence": "Licence\u00a0:",
+    "attribution": "Attribution\u00a0:",
+    "language": {
+      "en": "En anglais",
+      "pt": "En portugais",
+      "multi": "En plusieurs langues"
+    },
+    "loadError": "Impossible de charger les sources. Veuillez réessayer.",
+    "footnote": "Certaines activités viennent de livres et de documents PDF\u00a0; ils n’apparaissent que sur la page de chaque activité. Les sites appartiennent à d’autres organisations\u00a0: ce que vous y trouvez n’a pas été revu par l’AEP.",
+    "sites": {
+      "gutenberg": {
+        "name": "Project Gutenberg",
+        "description": "Une bibliothèque numérique gratuite de dizaines de milliers de livres du domaine public. Nous utilisons onze livres anciens sur les jeux, le camping et le scoutisme, dont Scouting for Boys de Baden-Powell.",
+        "note": "Ces textes datent de 1881 à 1920\u00a0: lisez-les avec un esprit critique, car ils reflètent les idées de leur époque, par exemple sur les rôles des garçons et des filles.",
+        "licence": "Domaine public (les livres que nous utilisons)."
+      },
+      "boyscouttrail": {
+        "name": "BoyScoutTrail",
+        "description": "Un site américain de ressources pour les responsables\u00a0: jeux, chants, cérémonies et idées de réunions, surtout pour l’âge de nos louveteaux et éclaireurs.",
+        "note": "Il utilise les noms et l’organisation des Boy Scouts of America, qui ne sont pas les nôtres\u00a0: adaptez à la section et à la méthode scoute.",
+        "licence": "Utilisation libre pour aider les jeunes, sans licence formelle."
+      },
+      "scoutnetBp": {
+        "name": "Baden-Powell Games Book (Scoutnet)",
+        "description": "Une collection de jeux scouts de Baden-Powell et des premières années du scoutisme, sur une page hébergée par Scoutnet.",
+        "note": "Ces jeux ont plus de cent ans\u00a0: vérifiez les règles et la sécurité avant de les utiliser.",
+        "licence": "Aucune licence indiquée\u00a0; textes anciens."
+      },
+      "scoutsUk": {
+        "name": "The Scout Association (Royaume-Uni)",
+        "description": "Le site de l’association scoute du Royaume-Uni propose des centaines de fiches d’activités pas à pas, à filtrer par durée, coût et thème.",
+        "note": "Les sections britanniques (Beavers, Cubs, Scouts, Explorers) n’ont pas les mêmes âges que nos sections.",
+        "licence": "© The Scout Association. Consultez les conditions d’utilisation sur le site."
+      },
+      "ysafe": {
+        "name": "YSAFE\u00a0: A Salvo da VSG",
+        "description": "Des ressources du projet Erasmus+ YSAFE (2019–2021), avec l’IPPF, pour prévenir les violences sexuelles et de genre avec les jeunes, au moyen d’activités d’éducation non formelle.",
+        "note": "Ce sont des sujets sensibles. Préparez bien la séance, suivez les règles de protection des enfants et des jeunes de l’AEP (Safe from Harm) et sachez à qui vous adresser si un jeune vous confie quelque chose d’inquiétant.",
+        "licence": "Aucune licence indiquée sur le site."
+      },
+      "liberatingStructures": {
+        "name": "Liberating Structures",
+        "description": "Plus de trente façons simples d’organiser une conversation de groupe pour que chacun ait la parole. Utiles en réunion de pionniers, de compagnons et de responsables.",
+        "licence": "Liberating Structures, par Henri Lipmanowicz et Keith McCandless, sous licence CC BY-SA 4.0."
+      },
+      "woodcraft": {
+        "name": "The Woodcraft (Ernest Thompson Seton)",
+        "description": "Un wiki consacré à Ernest Thompson Seton et au mouvement Woodcraft, avec des transcriptions de ses livres, d’où viennent de nombreux jeux de camp et d’observation de la nature.",
+        "note": "Ces textes datent de 1910 à 1931\u00a0; lisez-les avec un esprit critique.",
+        "licence": "Domaine public dans l’UE (œuvres de Seton, mort en 1946)."
+      },
+      "dropIn": {
+        "name": "DROP’IN\u00a0: EDUC’ACTION",
+        "description": "Un catalogue de méthodes d’éducation non formelle du projet européen DROP’IN, sur la prévention du décrochage scolaire\u00a0: dynamiques de groupe, réflexion et expression.",
+        "licence": "Aucune licence indiquée sur le site."
+      },
+      "wackyscouter": {
+        "name": "WackyScouter",
+        "description": "Une collection de jeux et d’idées pour les responsables, avec de nombreuses activités à thème pour l’âge des louveteaux. Il n’appartient à aucune association scoute.",
+        "licence": "Reproduction autorisée pour un usage scout, sauf mention contraire sur la page."
+      },
+      "play14": {
+        "name": "#play14",
+        "description": "Une communauté internationale qui crée et partage des jeux pour apprendre, communiquer et travailler en équipe. De bons brise-glace et défis pour pionniers, compagnons et responsables.",
+        "licence": "En règle générale, les jeux sont sous licence CC BY-SA 4.0, avec l’auteur indiqué sur la page de chaque jeu."
+      },
+      "bookdome": {
+        "name": "BookDome",
+        "description": "Une bibliothèque en ligne de livres anciens. Nous utilisons The Book of Woodcraft (1912), d’Ernest Thompson Seton, avec des jeux pour le camp.",
+        "licence": "Domaine public dans l’UE (Seton est mort en 1946)."
+      }
+    }
   }
 }

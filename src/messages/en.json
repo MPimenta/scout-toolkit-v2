@@ -222,7 +222,8 @@
     "fullText": "Full text",
     "source": "Source",
     "suggestEdit": "Suggest an edit",
-    "rate": "Rate"
+    "rate": "Rate",
+    "allSources": "see all sources"
   },
   "activityEditor": {
     "challengeMatch": "Link type",
@@ -501,7 +502,10 @@
     "feature4": "Export the programme to Excel or PDF, or take it to eAEP as an event.",
     "feature5": "Rate the activities you have run, to help other leaders choose.",
     "imagesTitle": "About the images",
-    "imagesBody": "We chose generic images with the Escoteiros de Portugal brand instead of generated illustrations, out of respect for artists. And we challenge artists, big and small, to contribute their own interpretations of the activities."
+    "imagesBody": "We chose generic images with the Escoteiros de Portugal brand instead of generated illustrations, out of respect for artists. And we challenge artists, big and small, to contribute their own interpretations of the activities.",
+    "sourcesTitle": "Where the activities come from",
+    "sourcesBody": "The Kit’s activities are based on books and websites about scouting, games and non-formal education. Each activity names its source. We have gathered the websites on one page, so you can go there for more ideas.",
+    "sourcesLink": "See the sources and references"
   },
   "enums": {
     "groupSize": {
@@ -1100,7 +1104,8 @@
     "retry": "Try again"
   },
   "back": {
-    "activities": "Back to activities"
+    "activities": "Back to activities",
+    "about": "Back to About"
   },
   "install": {
     "action": "Install app",
@@ -1140,5 +1145,84 @@
     "signInRequired": "Sign in to continue",
     "exportFailed": "The export failed",
     "pdfExportFailed": "The PDF export failed"
+  },
+  "sources": {
+    "title": "Sources and references",
+    "lead": "These are the websites the Kit’s activities come from, one per card. Each activity links to the exact page; here you find the websites, so you can explore more ideas.",
+    "activityCount": "{count} activities in the Kit",
+    "divisions": "Mainly for:",
+    "formats": "Most common formats:",
+    "licence": "Licence:",
+    "attribution": "Attribution:",
+    "language": {
+      "en": "In English",
+      "pt": "In Portuguese",
+      "multi": "In several languages"
+    },
+    "loadError": "The sources could not be loaded. Please try again.",
+    "footnote": "Some activities come from books and PDF documents; those appear only on each activity’s page. The websites belong to other organisations: what you find there has not been reviewed by the AEP.",
+    "sites": {
+      "gutenberg": {
+        "name": "Project Gutenberg",
+        "description": "A free digital library with tens of thousands of public-domain books. We use eleven old books on games, camping and scouting, including Baden-Powell’s Scouting for Boys.",
+        "note": "These texts date from 1881 to 1920: read them critically, as they reflect the ideas of their time, for example about the roles of boys and girls.",
+        "licence": "Public domain (the books we use)."
+      },
+      "boyscouttrail": {
+        "name": "BoyScoutTrail",
+        "description": "A US website with resources for leaders: games, songs, ceremonies and meeting ideas, mostly for the ages of our Cub Scouts and Scouts.",
+        "note": "It uses the names and structure of the Boy Scouts of America, which are not ours: adapt to the division and to the Scout Method.",
+        "licence": "Free to use to help young people, with no formal licence."
+      },
+      "scoutnetBp": {
+        "name": "Baden-Powell Games Book (Scoutnet)",
+        "description": "A collection of scout games by Baden-Powell and from the early years of scouting, on a page hosted by Scoutnet.",
+        "note": "These games are over a hundred years old: check the rules and safety before using them.",
+        "licence": "No licence stated; old texts."
+      },
+      "scoutsUk": {
+        "name": "The Scout Association (United Kingdom)",
+        "description": "The UK scout association’s website has hundreds of step-by-step activity sheets you can filter by time, cost and theme.",
+        "note": "The UK association’s sections cover different age ranges from our divisions.",
+        "licence": "© The Scout Association. Check the terms of use on the website."
+      },
+      "ysafe": {
+        "name": "YSAFE: A Salvo da VSG",
+        "description": "Resources from the Erasmus+ project YSAFE (2019–2021), with IPPF, to prevent sexual and gender-based violence with young people through non-formal education activities.",
+        "note": "These are sensitive topics. Prepare the session well, follow the AEP’s rules for protecting children and young people (Safe from Harm) and know who to turn to if a young person shares something that worries you.",
+        "licence": "No licence stated on the website."
+      },
+      "liberatingStructures": {
+        "name": "Liberating Structures",
+        "description": "More than thirty simple ways to organise a group conversation so that everyone has a voice. Useful in Venturer, Rover and leaders’ meetings.",
+        "licence": "Liberating Structures, by Henri Lipmanowicz and Keith McCandless, licensed under CC BY-SA 4.0."
+      },
+      "woodcraft": {
+        "name": "The Woodcraft (Ernest Thompson Seton)",
+        "description": "A wiki about Ernest Thompson Seton and the Woodcraft movement, with transcriptions of his books, the origin of many camp and nature-observation games.",
+        "note": "These texts date from 1910 to 1931; read them critically.",
+        "licence": "Public domain in the EU (works by Seton, who died in 1946)."
+      },
+      "dropIn": {
+        "name": "DROP’IN: EDUC’ACTION",
+        "description": "A catalogue of non-formal education methods from the European project DROP’IN, on preventing early school leaving: group dynamics, reflection and expression.",
+        "licence": "No licence stated on the website."
+      },
+      "wackyscouter": {
+        "name": "WackyScouter",
+        "description": "A collection of games and ideas for leaders, with many themed activities for Cub Scout ages. It does not belong to any scout association.",
+        "licence": "May be reproduced for scouting use, unless the page says otherwise."
+      },
+      "play14": {
+        "name": "#play14",
+        "description": "An international community that creates and shares games for learning, communicating and teamwork. Good icebreakers and challenges for Venturers, Rovers and leaders.",
+        "licence": "As a rule, the games are licensed under CC BY-SA 4.0, with the author named on each game’s page."
+      },
+      "bookdome": {
+        "name": "BookDome",
+        "description": "An online library of old books. We use The Book of Woodcraft (1912), by Ernest Thompson Seton, with games for camp.",
+        "licence": "Public domain in the EU (Seton died in 1946)."
+      }
+    }
   }
 }
