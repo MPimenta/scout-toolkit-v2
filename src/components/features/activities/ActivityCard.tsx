@@ -124,8 +124,8 @@ export function ActivityCard({ activity }: ActivityCardProps) {
   return (
     // The title link stretches over the whole card (after:inset-0), so a click or
     // Enter anywhere on the card opens the activity.
-    <Card className="group relative h-full flex flex-col card-lift focus-within:ring-2 focus-within:ring-ring">
-      <div className="relative aspect-[4/3] w-full overflow-hidden rounded-t-lg">
+    <Card className="group relative h-full flex flex-col pt-0 card-lift focus-within:ring-2 focus-within:ring-ring">
+      <div className="relative aspect-[4/3] w-full overflow-hidden rounded-t-md">
         <Image
           src={image.src}
           alt=""
