@@ -3,7 +3,7 @@ import { createInsertSchema, createSelectSchema } from 'drizzle-zod';
 import { z } from 'zod';
 import { activityFocuses, activityFormats, activitySources, challenges, educationalGoals, sdgs } from './taxonomies';
 import { user } from './auth';
-import { GROUP_SIZE_VALUES, LOCATION_VALUES, AGE_GROUP_VALUES, RISK_LEVEL_VALUES } from './category-values';
+import { GROUP_SIZE_VALUES, LOCATION_VALUES, AGE_GROUP_VALUES, RISK_LEVEL_VALUES, CHALLENGE_MATCH_VALUES } from './category-values';
 
 // Activities table
 export const activities = pgTable('activities', {
@@ -105,6 +105,10 @@ export const activityAgeGroups = pgTable('activity_age_groups', {
 export const activityChallenges = pgTable('activity_challenges', {
   activity_id: uuid('activity_id').notNull().references(() => activities.id, { onDelete: 'cascade' }),
   challenge_id: uuid('challenge_id').notNull().references(() => challenges.id, { onDelete: 'cascade' }),
+  /** How the activity serves the desafio (null on links made before December 2026). */
+  match_type: text('match_type', { enum: CHALLENGE_MATCH_VALUES }),
+  /** Short PT note for the leader: what in the activity serves the desafio and what is still missing. */
+  note: text('note'),
 }, (table) => ({
   pk: primaryKey(table.activity_id, table.challenge_id),
   challengeIdx: index('activity_challenges_challenge_idx').on(table.challenge_id),

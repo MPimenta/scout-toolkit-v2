@@ -67,6 +67,9 @@ jobs:
           DATABASE_URL=$(az keyvault secret show --vault-name "$VAULT_NAME" -n "$DB_SECRET" --query value -o tsv)
           echo "::add-mask::$DATABASE_URL"
           export DATABASE_URL
+          # Bring the schema up to the committed migrations first: the deploy of the same push may not have
+          # run yet. The deploy may be migrating at the same moment, so try once more after a pause.
+          ENSURE_HOSTED_DB=1 node scripts/ensure-hosted-db.mjs || (sleep 30 && ENSURE_HOSTED_DB=1 node scripts/ensure-hosted-db.mjs)
           # On a later push, apply only the sets that push changed; when the PR opens, apply them all.
           if [ "${{ github.event.action }}" = "synchronize" ]; then
             SETS=$(git diff --name-only --diff-filter=AM "${{ github.event.before }}" "${{ github.sha }}" -- catalogue/changes | paste -sd, -)

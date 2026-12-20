@@ -6,6 +6,9 @@ export const AGE_GROUP_VALUES = ['cub_scouts', 'scouts', 'adventurers', 'rovers'
 
 // Five levels, as in the reference sheet: Baixo, Baixo a médio, Médio, Médio a alto, Alto.
 export const RISK_LEVEL_VALUES = ['low', 'low_medium', 'medium', 'medium_high', 'high'] as const;
+/** How an activity serves a linked desafio: it can fulfil it alone, counts as one session of it, or practises one part of it. */
+export const CHALLENGE_MATCH_VALUES = ['complete', 'session', 'part'] as const;
+export type ChallengeMatchValue = (typeof CHALLENGE_MATCH_VALUES)[number];
 
 export type RiskLevelValue = (typeof RISK_LEVEL_VALUES)[number];
 export type GroupSizeValue = (typeof GROUP_SIZE_VALUES)[number];

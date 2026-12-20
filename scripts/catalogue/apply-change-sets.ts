@@ -21,6 +21,7 @@ import {
   type Change,
   type Doubt,
 } from '../../src/lib/catalogue/change-set';
+import type { ChallengeMatchValue } from '../../drizzle/schema/category-values';
 
 const DIR = path.join(process.cwd(), 'catalogue', 'changes');
 const dryRun = process.argv.includes('--dry-run');
@@ -49,19 +50,21 @@ if (!url) {
 const sql = postgres(url, { max: 1 });
 
 interface Objective { age_group: string; code: string; behaviour: string | null }
+interface ChallengeLink { code: string; match_type: ChallengeMatchValue | null; note: string | null }
 interface State {
   id: string;
   updatedAt: Date;
   ageGroups: string[];
   objectives: Objective[];
-  challenges: string[];
+  challenges: ChallengeLink[];
   risks: Record<RiskField, string | null>;
 }
-interface Target { ageGroups: string[]; objectives: Objective[]; challenges: string[]; risks: Record<RiskField, string | null> }
+interface Target { ageGroups: string[]; objectives: Objective[]; challenges: ChallengeLink[]; risks: Record<RiskField, string | null> }
 
 const sortedJoin = (values: readonly string[]) => [...new Set(values)].sort().join(',');
 const objectiveKey = (o: Objective) => `${o.age_group}|${o.code}|${o.behaviour ?? ''}`;
 const objectivesKey = (list: readonly Objective[]) => list.map(objectiveKey).sort().join('\n');
+const challengesKey = (list: readonly ChallengeLink[]) => list.map((c) => `${c.code}|${c.match_type ?? ''}|${c.note ?? ''}`).sort().join('\n');
 
 async function loadReference() {
   const goals = new Map<string, Set<string>>();
@@ -98,9 +101,9 @@ async function loadState(): Promise<Map<string, State>> {
     from activity_educational_goals l join educational_goals g on g.id = l.goal_id`) {
     byId.get(row.activity_id)?.objectives.push({ age_group: row.age_group, code: row.code, behaviour: row.behaviour });
   }
-  for (const row of await sql<{ activity_id: string; code: string }[]>`
-    select l.activity_id, c.code from activity_challenges l join challenges c on c.id = l.challenge_id`) {
-    byId.get(row.activity_id)?.challenges.push(row.code);
+  for (const row of await sql<{ activity_id: string; code: string; match_type: ChallengeMatchValue | null; note: string | null }[]>`
+    select l.activity_id, c.code, l.match_type, l.note from activity_challenges l join challenges c on c.id = l.challenge_id`) {
+    byId.get(row.activity_id)?.challenges.push({ code: row.code, match_type: row.match_type, note: row.note });
   }
   return byExternal;
 }
@@ -113,9 +116,14 @@ function targetOf(state: State, change: Change, challengeDivision: ReadonlyMap<s
     ? change.objectives.map((o) => ({ age_group: o.age_group, code: o.code, behaviour: o.behaviour ?? null }))
     : state.objectives.filter((o) => keep.has(o.age_group));
   const linkable = new Set(ageGroups.filter((g) => !DIVISIONS_WITHOUT_OBJECTIVES.has(g as AgeGroup)));
+  const current = new Map(state.challenges.map((c) => [c.code, c]));
   const challenges = change.challenges
-    ? [...new Set(change.challenges)]
-    : state.challenges.filter((c) => linkable.has(challengeDivision.get(c) ?? ''));
+    ? change.challenges.map((link): ChallengeLink =>
+        typeof link === 'string'
+          ? { code: link, match_type: current.get(link)?.match_type ?? null, note: current.get(link)?.note ?? null }
+          : { code: link.code, match_type: link.match_type, note: link.note },
+      )
+    : state.challenges.filter((c) => linkable.has(challengeDivision.get(c.code) ?? ''));
   const risks = { ...state.risks };
   for (const field of RISK_FIELDS) if (change.risks && field in change.risks) risks[field] = change.risks[field] ?? null;
   return { ageGroups, objectives, challenges, risks };
@@ -125,7 +133,7 @@ function differs(state: State, target: Target) {
   return {
     ageGroups: sortedJoin(state.ageGroups) !== sortedJoin(target.ageGroups),
     objectives: objectivesKey(state.objectives) !== objectivesKey(target.objectives),
-    challenges: sortedJoin(state.challenges) !== sortedJoin(target.challenges),
+    challenges: challengesKey(state.challenges) !== challengesKey(target.challenges),
     risks: RISK_FIELDS.some((f) => (state.risks[f] ?? null) !== (target.risks[f] ?? null)),
   };
 }
@@ -224,7 +232,7 @@ async function main() {
         const chIds = writes.filter((w) => w.diff.challenges).map((w) => w.state.id);
         if (chIds.length) {
           await tx`delete from activity_challenges where activity_id = any(${chIds}::uuid[])`;
-          const rows = writes.filter((w) => w.diff.challenges).flatMap((w) => w.target.challenges.map((c) => ({ activity_id: w.state.id, challenge_id: ref.challengeIds.get(c) as string })));
+          const rows = writes.filter((w) => w.diff.challenges).flatMap((w) => w.target.challenges.map((c) => ({ activity_id: w.state.id, challenge_id: ref.challengeIds.get(c.code) as string, match_type: c.match_type, note: c.note })));
           for (const part of chunks(rows)) await tx`insert into activity_challenges ${tx(part)}`;
         }
         for (const w of writes.filter((x) => x.diff.risks)) {

@@ -120,3 +120,34 @@ describe('orderChangeSets', () => {
     ]);
   });
 });
+
+describe('desafio links with match type and note', () => {
+  const base = { version: 1, id: '2026-12-20-desafio-notes', description: 'Notas' };
+
+  it('accepts bare codes and links with a type and a note in one list', () => {
+    const parsed = changeSetSchema.safeParse({
+      ...base,
+      changes: [{ external_id: 'ATV-0042', challenges: ['EVAS-A', { code: 'VAL-K', match_type: 'part', note: 'Treina o registo de animais.' }] }],
+    });
+    expect(parsed.success).toBe(true);
+  });
+
+  it('rejects an unknown match type and an empty or long note', () => {
+    for (const link of [
+      { code: 'VAL-K', match_type: 'most', note: 'x' },
+      { code: 'VAL-K', match_type: 'part', note: '' },
+      { code: 'VAL-K', match_type: 'part', note: 'a'.repeat(401) },
+    ]) {
+      expect(changeSetSchema.safeParse({ ...base, changes: [{ external_id: 'ATV-0042', challenges: [link] }] }).success).toBe(false);
+    }
+  });
+
+  it('validates the code of an object link and flags a desafio listed twice', () => {
+    const errors = validateChange(
+      { external_id: 'ATV-0042', challenges: ['EVAS-A', { code: 'EVAS-A', match_type: 'session', note: 'Uma sessão.' }, { code: 'VAL-K', match_type: 'part', note: 'x' }] },
+      ['cub_scouts'],
+      ref,
+    );
+    expect(errors).toEqual(['desafio repetido EVAS-A', 'desafio VAL-K é de rovers, divisão que a atividade não tem']);
+  });
+});

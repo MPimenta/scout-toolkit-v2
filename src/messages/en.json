@@ -213,6 +213,10 @@
     "challengesNote": "Optional ways to recognise progress in the Youth Programme.",
     "integrationMandatory": "Mandatory for joining: {divisions}",
     "challengePartial": "Partial: {covered} of {required} objectives",
+    "challengeMatchComplete": "Completes the challenge",
+    "challengeMatchSession": "Partial – one session",
+    "challengeMatchPart": "Partial – one part",
+    "challengeLinkNote": "How this activity contributes",
     "challengeMissing": "Missing objectives",
     "fullText": "Full text",
     "source": "Source",
@@ -220,6 +224,10 @@
     "rate": "Rate"
   },
   "activityEditor": {
+    "challengeMatch": "Link type",
+    "challengeMatchNone": "No type",
+    "challengeNote": "Note for leaders",
+    "challengeNotePlaceholder": "How the activity contributes to the challenge and what is missing",
     "format": "Format",
     "focus": "Main focus",
     "secondaryFocus": "Secondary focus (optional)",

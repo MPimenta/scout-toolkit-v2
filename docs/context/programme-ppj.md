@@ -19,6 +19,8 @@ The seven *desafio* types in the Kit: Estilo de Vida Ativo e Saudável, Vida ao 
 
 Some *desafios* are mandatory to finish the first stage in a division (*integração*). The Kit marks them.
 
+An activity links to a *desafio* when it genuinely helps towards it. Each link carries a match type (completes it, counts as one session, or covers one part) and a note for the leader; see decision 18 in [`decisions.md`](decisions.md).
+
 ## Personal progress
 
 Use **progresso pessoal**, never *progressão pessoal*. A young person can complete any *desafio* in any division, and what they complete moves with them to the next division.
