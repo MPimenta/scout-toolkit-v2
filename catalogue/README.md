@@ -8,6 +8,8 @@ A desafio in `challenges` is either a bare code, which keeps the link's current 
 
 The repository is public: change sets hold codes, ids and the Portuguese text that is published in the app anyway; the workflow prints counts only.
 
+A change can also set `image_url` (a path the app serves or an https URL), or `null` to remove the activity's own image so it shows a brand placeholder (decision 19). An image is presentation, not reviewed content: an image-only change keeps the activity's `updated_at`, so change sets prepared against it still apply.
+
 A set can also carry `doubts`: questions only an admin can settle. The apply script queues them in the review area (`/admin/revisoes`) as notes, once per set.
 
 The December 2026 review applied, in order: divisions, objectives with observable behaviours, risks, desafios (judged list), vague risk texts, and 15 doubts. Anything else is adjusted ad hoc in the admin activity editor, which only offers objectives and desafios of the activity's youth divisions.

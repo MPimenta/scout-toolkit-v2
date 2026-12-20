@@ -55,6 +55,12 @@ export const changeSchema = z.object({
   objectives: z.array(objectiveSchema).optional(),
   challenges: z.array(challengeLinkSchema).optional(),
   risks: risksSchema.optional(),
+  /**
+   * The activity's own image: a path served by the app or an https URL; null removes it, and the activity
+   * then shows a brand placeholder (decision 19). An image is presentation, not reviewed content: an
+   * image-only change keeps the activity's updated_at, so changes prepared against it still apply.
+   */
+  image_url: z.union([z.null(), z.string().max(500).regex(/^(\/(?!\/)|https:\/\/)/)]).optional(),
   reason: z.string().max(1500).optional(),
 });
 
