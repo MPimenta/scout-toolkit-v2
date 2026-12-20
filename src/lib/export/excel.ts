@@ -167,7 +167,9 @@ export function buildProgramExcelWorkbook(
         formatRisk(activity.physicalRisk, labels),
         formatRisk(activity.psychologicalRisk, labels),
         formatObjectives(activity.objectives ?? []),
-        (activity.challenges ?? []).map((challenge) => `${challenge.code} - ${challenge.title}`).join('\n'),
+        (activity.challenges ?? [])
+          .map((challenge) => `${challenge.code} - ${challenge.title}${challenge.note ? `\n  (${challenge.note})` : ''}`)
+          .join('\n'),
         activity.source ? [activity.source.name, activity.source.license].filter(Boolean).join(' · ') : '',
       ]);
     });

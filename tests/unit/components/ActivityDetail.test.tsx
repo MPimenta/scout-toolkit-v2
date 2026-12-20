@@ -307,6 +307,41 @@ describe('ActivityDetail', () => {
     expect(screen.getByText('4E.3.1 Objetivo C')).toBeInTheDocument();
   });
 
+  it('shows the match type and the note, with desafios the activity completes first', () => {
+    const challenge = {
+      id: 'c5',
+      code: 'CC-P',
+      title: 'Coopera com o grupo',
+      short_title: null,
+      integration_age_groups: [],
+      age_group: 'scouts',
+      type_code: 'CC',
+      type_name: 'Compromisso Comunitário',
+    };
+    mockUseActivity.mockReturnValue({
+      activity: {
+        ...mockActivity,
+        challenges: [
+          { ...challenge, match_type: 'session', note: 'Conta como uma das sessões pedidas.' },
+          { ...challenge, id: 'c6', code: 'CC-Q', title: 'Outro desafio', match_type: 'complete', note: null },
+          { ...challenge, id: 'c7', code: 'CC-R', title: 'Desafio antigo', match_type: null, note: null },
+          { ...challenge, id: 'c8', code: 'CC-S', title: 'Pelos objetivos', match_type: 'objectives', note: 'Partilham o objetivo 3S.2.' },
+        ],
+      },
+      loading: false,
+      error: null,
+    });
+
+    render(<ActivityDetail activityId="test-id" />);
+
+    const badges = screen.getAllByTestId('challenge-match');
+    expect(badges.map((badge) => badge.textContent)).toEqual(['Completa o desafio', 'Parcial – uma sessão', 'Pelos objetivos']);
+    expect(screen.getAllByTestId('challenge-note')).toHaveLength(2);
+    expect(screen.getAllByTestId('challenge-note')[0]).toHaveTextContent('Como esta atividade contribui: Conta como uma das sessões pedidas.');
+    const codes = screen.getAllByText(/^CC-[PQRS]$/).map((node) => node.textContent);
+    expect(codes).toEqual(['CC-Q', 'CC-P', 'CC-S', 'CC-R']);
+  });
+
   it('shows no integration highlight and no full-text toggle when there is nothing to add', () => {
     mockUseActivity.mockReturnValue({ activity: mockActivity, loading: false, error: null });
     render(<ActivityDetail activityId="test-id" />);

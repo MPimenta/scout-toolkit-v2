@@ -152,6 +152,8 @@ export const GET = withApiErrorHandler(async (
         age_group: challenges.age_group,
         type_code: challengeTypes.code,
         type_name: challengeTypes.name,
+        match_type: activityChallenges.match_type,
+        note: activityChallenges.note,
       })
       .from(activityChallenges)
       .innerJoin(challenges, eq(activityChallenges.challenge_id, challenges.id))

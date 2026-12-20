@@ -17,6 +17,7 @@ import { applyActivitySources } from '@/lib/reference-data/activity-sources';
 import {
   createActivity,
   parseActivityWrite,
+  updateActivity,
   verifyActivityExtras,
   verifyActivityGoals,
   type ActivityWrite,
@@ -125,6 +126,27 @@ describe('rich activity writes (DB)', () => {
     expect(detail.sdgs.find((sdg: { number: number }) => sdg.number === 3).justification).toBe('Mantém o corpo ativo');
     expect(detail.sdgs.find((sdg: { number: number }) => sdg.number === 17).justification).toBeNull();
     expect(detail.challenges).toEqual([expect.objectContaining({ code: 'EVAS-E', type_code: 'EVAS' })]);
+  });
+
+  it('stores the match type and note of a desafio link and keeps them when a later save lists only the ids', async () => {
+    const [challenge] = await db.select().from(challenges).where(eq(challenges.code, 'EVAS-E'));
+    const id = challenge!.id;
+    const activity = await createActivity(
+      parsed({ challenge_links: [{ challenge_id: id, match_type: 'session', note: 'Conta como uma sessão.' }] }),
+      { isApproved: true }
+    );
+    const { GET } = await import('@/app/api/activities/[id]/route');
+    const read = async () =>
+      (await (await GET(new NextRequest(`http://localhost/api/activities/${activity.id}`), { params: Promise.resolve({ id: activity.id }) })).json())
+        .challenges;
+
+    expect(await read()).toEqual([expect.objectContaining({ code: 'EVAS-E', match_type: 'session', note: 'Conta como uma sessão.' })]);
+
+    await updateActivity(activity.id, parsed({ challenge_ids: [id] }));
+    expect(await read()).toEqual([expect.objectContaining({ match_type: 'session', note: 'Conta como uma sessão.' })]);
+
+    await updateActivity(activity.id, parsed({ challenge_links: [{ challenge_id: id, match_type: 'part', note: null }] }));
+    expect(await read()).toEqual([expect.objectContaining({ match_type: 'part', note: null })]);
   });
 
   it('rejects an objective that does not belong to its row division, naming its code', async () => {

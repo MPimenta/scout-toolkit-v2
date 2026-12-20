@@ -377,6 +377,8 @@ async function createTestSchema() {
         PRIMARY KEY (activity_id, challenge_id)
       )
     `;
+    await sql`ALTER TABLE activity_challenges ADD COLUMN IF NOT EXISTS match_type text`;
+    await sql`ALTER TABLE activity_challenges ADD COLUMN IF NOT EXISTS note text`;
 
     // Program entries table
     await sql`

@@ -213,6 +213,11 @@
     "challengesNote": "Formas opcionais de reconhecer progresso no Programa de Jovens.",
     "integrationMandatory": "Obrigatório para a integração: {divisions}",
     "challengePartial": "Parcial: {covered} de {required} objetivos",
+    "challengeMatchComplete": "Completa o desafio",
+    "challengeMatchSession": "Parcial – uma sessão",
+    "challengeMatchPart": "Parcial – uma parte",
+    "challengeMatchObjectives": "Pelos objetivos",
+    "challengeLinkNote": "Como esta atividade contribui",
     "challengeMissing": "Objetivos em falta",
     "fullText": "Texto completo",
     "source": "Fonte",
@@ -220,6 +225,10 @@
     "rate": "Avaliar"
   },
   "activityEditor": {
+    "challengeMatch": "Tipo de ligação",
+    "challengeMatchNone": "Sem tipo",
+    "challengeNote": "Nota para os dirigentes",
+    "challengeNotePlaceholder": "Como a atividade contribui para o desafio e o que falta",
     "format": "Formato",
     "focus": "Foco principal",
     "secondaryFocus": "Foco secundário (opcional)",

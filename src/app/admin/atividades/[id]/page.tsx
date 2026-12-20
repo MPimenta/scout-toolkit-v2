@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { useParams } from 'next/navigation';
-import { ActivityEditorForm } from '@/components/features/activities/ActivityEditorForm';
+import { ActivityEditorForm, type ChallengeLinkDraft } from '@/components/features/activities/ActivityEditorForm';
 import { useLocale } from '@/components/locale/LocaleProvider';
 
 function asStringArray(value: unknown, fallback: string[]): string[] {
@@ -53,6 +53,9 @@ export default function EditAdminActivityPage() {
             justification: sdg.justification ?? '',
           })),
           challenge_ids: ((activity.challenges as Array<{ id: string }> | undefined) ?? []).map((challenge) => challenge.id),
+          challenge_links: (
+            (activity.challenges as Array<{ id: string; match_type?: ChallengeLinkDraft['match_type']; note?: string | null }> | undefined) ?? []
+          ).map((challenge) => ({ challenge_id: challenge.id, match_type: challenge.match_type ?? null, note: challenge.note ?? '' })),
           physical_risk_level: (activity.physical_risk_level as string | null) ?? null,
           physical_risk: (activity.physical_risk as string | null) ?? null,
           physical_mitigation: (activity.physical_mitigation as string | null) ?? null,

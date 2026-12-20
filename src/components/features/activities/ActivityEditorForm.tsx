@@ -28,6 +28,19 @@ interface SdgOption {
   name: string;
 }
 
+export interface ChallengeLinkDraft {
+  challenge_id: string;
+  match_type: 'complete' | 'session' | 'part' | 'objectives' | null;
+  note: string;
+}
+
+const CHALLENGE_MATCH_OPTIONS = [
+  ['complete', 'activityDetail.challengeMatchComplete'],
+  ['session', 'activityDetail.challengeMatchSession'],
+  ['part', 'activityDetail.challengeMatchPart'],
+  ['objectives', 'activityDetail.challengeMatchObjectives'],
+] as const;
+
 interface ChallengeOption {
   id: string;
   code: string;
@@ -116,6 +129,7 @@ export function ActivityEditorForm({
     objectives: ObjectiveDraft[];
     sdgs: SdgDraft[];
     challenge_ids: string[];
+    challenge_links?: ChallengeLinkDraft[];
     physical_risk_level: string | null;
     physical_risk: string | null;
     physical_mitigation: string | null;
@@ -176,6 +190,12 @@ export function ActivityEditorForm({
   const [sdgRows, setSdgRows] = useState<SdgDraft[]>(defaults?.sdgs ?? []);
   const [challengeOptions, setChallengeOptions] = useState<ChallengeOption[]>([]);
   const [challengeIds, setChallengeIds] = useState<string[]>(defaults?.challenge_ids ?? []);
+  const [challengeLinks, setChallengeLinks] = useState<Record<string, ChallengeLinkDraft>>(() =>
+    Object.fromEntries((defaults?.challenge_links ?? []).map((link) => [link.challenge_id, link]))
+  );
+  const linkFor = (id: string): ChallengeLinkDraft => challengeLinks[id] ?? { challenge_id: id, match_type: null, note: '' };
+  const updateLink = (id: string, patch: Partial<ChallengeLinkDraft>) =>
+    setChallengeLinks((links) => ({ ...links, [id]: { ...linkFor(id), ...patch } }));
   /** Desafios of the selected youth divisions only (Dirigentes have none), plus any already linked so it can be unticked. */
   const availableChallenges = challengeOptions.filter(
     (challenge) => (challenge.age_group !== 'leaders' && ageGroups.includes(challenge.age_group)) || challengeIds.includes(challenge.id)
@@ -317,6 +337,10 @@ export function ActivityEditorForm({
     body.objectives = objectives.map((row) => ({ goal_id: row.goal_id, age_group: row.age_group, behaviour: row.behaviour.trim() || null }));
     body.sdgs = sdgRows.map((row) => ({ sdg_id: row.sdg_id, justification: row.justification.trim() || null }));
     body.challenge_ids = challengeIds;
+    body.challenge_links = challengeIds.map((id) => {
+      const link = linkFor(id);
+      return { challenge_id: id, match_type: link.match_type, note: link.note.trim() || null };
+    });
     const response = await fetch(action, {
       method: defaults?.name ? 'PATCH' : 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -543,21 +567,51 @@ export function ActivityEditorForm({
             {availableChallenges
               .filter((challenge) => challenge.type.name === type)
               .map((challenge) => (
-                <label key={challenge.id} className="flex min-h-11 items-start gap-2 py-2.5 text-sm md:min-h-0 md:py-0">
-                  <input
-                    type="checkbox"
-                    className="mt-0.5 size-5 md:mt-1 md:size-4"
-                    checked={challengeIds.includes(challenge.id)}
-                    onChange={() =>
-                      setChallengeIds((ids) => (ids.includes(challenge.id) ? ids.filter((id) => id !== challenge.id) : [...ids, challenge.id]))
-                    }
-                  />
-                  <span>
-                    <span className="mr-1 font-bold">{challenge.code}</span>
-                    <span className="mr-1 text-muted-foreground">({enumLabel(t, 'ageGroup', challenge.age_group)})</span>
-                    {challenge.short_title || challenge.title}
-                  </span>
-                </label>
+                <div key={challenge.id}>
+                  <label className="flex min-h-11 items-start gap-2 py-2.5 text-sm md:min-h-0 md:py-0">
+                    <input
+                      type="checkbox"
+                      className="mt-0.5 size-5 md:mt-1 md:size-4"
+                      checked={challengeIds.includes(challenge.id)}
+                      onChange={() =>
+                        setChallengeIds((ids) => (ids.includes(challenge.id) ? ids.filter((id) => id !== challenge.id) : [...ids, challenge.id]))
+                      }
+                    />
+                    <span>
+                      <span className="mr-1 font-bold">{challenge.code}</span>
+                      <span className="mr-1 text-muted-foreground">({enumLabel(t, 'ageGroup', challenge.age_group)})</span>
+                      {challenge.short_title || challenge.title}
+                    </span>
+                  </label>
+                  {challengeIds.includes(challenge.id) && (
+                    <div className="mb-2 ml-7 grid gap-2 md:ml-6 md:grid-cols-[12rem_1fr]">
+                      <select
+                        className="h-11 rounded-md border bg-background px-2 text-sm md:h-9"
+                        aria-label={`${t('activityEditor.challengeMatch')} ${challenge.code}`}
+                        value={linkFor(challenge.id).match_type ?? ''}
+                        onChange={(event) =>
+                          updateLink(challenge.id, { match_type: (event.target.value || null) as ChallengeLinkDraft['match_type'] })
+                        }
+                      >
+                        <option value="">{t('activityEditor.challengeMatchNone')}</option>
+                        {CHALLENGE_MATCH_OPTIONS.map(([value, key]) => (
+                          <option key={value} value={value}>
+                            {t(key)}
+                          </option>
+                        ))}
+                      </select>
+                      <textarea
+                        className="min-h-11 rounded-md border bg-background px-2 py-1 text-sm"
+                        rows={2}
+                        maxLength={400}
+                        aria-label={`${t('activityEditor.challengeNote')} ${challenge.code}`}
+                        placeholder={t('activityEditor.challengeNotePlaceholder')}
+                        value={linkFor(challenge.id).note}
+                        onChange={(event) => updateLink(challenge.id, { note: event.target.value })}
+                      />
+                    </div>
+                  )}
+                </div>
               ))}
           </fieldset>
         ))}
