@@ -105,7 +105,7 @@ export interface ReferenceSiteSummary {
   language: ReferenceSite['language'];
   attributionRequired: boolean;
   activityCount: number;
-  /** Divisions, most frequent first, keeping those with at least a fifth of the site's activities. */
+  /** Divisions with at least a fifth of the site's activities, youngest first. */
   ageGroups: AgeGroupCode[];
   /** Up to three formats, most frequent first. */
   formats: string[];
@@ -141,7 +141,8 @@ export function summariseReferenceSites(rows: readonly SourceActivityRow[]): Ref
     if (!bucket) return [];
     const ageGroups = ranked(bucket.ages)
       .filter((age) => (bucket.ages.get(age) ?? 0) >= bucket.count * MAIN_DIVISION_SHARE)
-      .filter(isAgeGroup);
+      .filter(isAgeGroup)
+      .sort((a, b) => AGE_GROUP_VALUES.indexOf(a) - AGE_GROUP_VALUES.indexOf(b));
     return [
       {
         key: site.key,

@@ -52,7 +52,7 @@ describe('summariseReferenceSites', () => {
     ]);
   });
 
-  it('keeps the main divisions (a fifth or more) and up to three formats, most frequent first', () => {
+  it('keeps the main divisions (a fifth or more, youngest first) and up to three formats, most frequent first', () => {
     const rows = [
       ...Array.from({ length: 6 }, () => row('https://play14.org/games/a', ['rovers', 'leaders'], 'Quebra-gelo')),
       ...Array.from({ length: 3 }, () => row('https://play14.org/games/b', ['adventurers'], 'Desafio/Iniciativa')),
@@ -60,7 +60,7 @@ describe('summariseReferenceSites', () => {
       row('https://play14.org/games/d', ['scouts'], 'Expressão criativa'),
     ];
     const [site] = summariseReferenceSites(rows);
-    expect(site?.ageGroups).toEqual(['leaders', 'rovers', 'adventurers']);
+    expect(site?.ageGroups).toEqual(['adventurers', 'rovers', 'leaders']);
     expect(site?.formats).toEqual(['Quebra-gelo', 'Desafio/Iniciativa', 'Expressão criativa']);
   });
 });
