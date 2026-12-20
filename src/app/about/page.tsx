@@ -1,5 +1,6 @@
 'use client';
 
+import Link from 'next/link';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { useLocale } from '@/components/locale/LocaleProvider';
 import { InstallEntry } from '@/components/pwa/InstallEntry';
@@ -8,7 +9,7 @@ import { ACTIVITY_PLACEHOLDERS } from '@/lib/activities/placeholder-image';
 
 const FEATURE_KEYS = ['about.feature1', 'about.feature2', 'about.feature3', 'about.feature4', 'about.feature5'] as const;
 
-/** One scrolling column: mission, vision, what leaders can do, and why the images are placeholders. */
+/** One scrolling column: mission, vision, what leaders can do, why the images are placeholders, and where the activities come from. */
 export default function AboutPage() {
   const { t } = useLocale();
   const { mode: installMode } = useInstall();
@@ -49,6 +50,16 @@ export default function AboutPage() {
               <img key={src} src={src} alt="" className="aspect-[4/3] w-full rounded-md object-cover" />
             ))}
           </div>
+        </section>
+
+        <section aria-labelledby="about-sources">
+          <h2 id="about-sources" className="text-2xl font-bold mb-3">{t('about.sourcesTitle')}</h2>
+          <p className="leading-relaxed">{t('about.sourcesBody')}</p>
+          <p className="mt-3">
+            <Link href="/about/sources" className="link-emphasis font-bold">
+              {t('about.sourcesLink')} →
+            </Link>
+          </p>
         </section>
 
         {installMode && (

@@ -11,6 +11,7 @@ import { featureForPath } from '@/lib/features';
 const ALWAYS_ON = new Set([
   '/',
   '/about',
+  '/about/sources',
   '/privacy',
   '/home',
   '/test',
@@ -71,6 +72,7 @@ const ALWAYS_ON = new Set([
   '/api/taxonomies/sdgs',
   '/api/taxonomies/challenges',
   '/api/taxonomies/activity-sources',
+  '/api/sources',
 ]);
 
 const APP_DIR = join(process.cwd(), 'src', 'app');
