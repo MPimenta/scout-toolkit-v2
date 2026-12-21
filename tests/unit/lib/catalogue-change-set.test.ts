@@ -35,6 +35,16 @@ describe('changeSetSchema', () => {
     expect(withImage('javascript:alert(1)')).toBe(false);
   });
 
+  it('accepts new texts for an activity and rejects empty or oversized ones', () => {
+    const withTexts = (texts: unknown) =>
+      changeSetSchema.safeParse({ version: 1, id: '2026-12-21-texts', description: 'x', changes: [{ external_id: 'ATV-0001', texts }] }).success;
+    expect(withTexts({ description: 'Resumo', instructions: 'Preparação\n...', materials: 'Bola' })).toBe(true);
+    expect(withTexts({ instructions: null })).toBe(true);
+    expect(withTexts({ description: '' })).toBe(false);
+    expect(withTexts({ materials: null })).toBe(false);
+    expect(withTexts({ instructions: 'x'.repeat(12001) })).toBe(false);
+  });
+
   it('rejects a malformed id, an empty set and an unknown division', () => {
     expect(changeSetSchema.safeParse({ version: 1, id: 'divisions', description: 'x', changes: [{ external_id: 'ATV-0001' }] }).success).toBe(false);
     expect(changeSetSchema.safeParse({ version: 1, id: '2026-12-19-x', description: 'x', changes: [] }).success).toBe(false);

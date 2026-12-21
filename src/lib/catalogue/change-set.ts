@@ -27,6 +27,18 @@ const risksSchema = z
   })
   .partial();
 
+/**
+ * The activity's own texts. Each one given replaces the whole field. The repository is public: sets that carry
+ * texts are committed encrypted (catalogue/private/*.json.enc) and decrypted only on the workflow runner.
+ */
+const textsSchema = z
+  .object({
+    description: z.string().min(1).max(2000),
+    instructions: z.string().min(1).max(12000).nullable(),
+    materials: z.string().min(1).max(2000),
+  })
+  .partial();
+
 const challengeCodeSchema = z.string().min(3).max(12);
 
 /**
@@ -55,6 +67,7 @@ export const changeSchema = z.object({
   objectives: z.array(objectiveSchema).optional(),
   challenges: z.array(challengeLinkSchema).optional(),
   risks: risksSchema.optional(),
+  texts: textsSchema.optional(),
   /**
    * The activity's own image: a path served by the app or an https URL; null removes it, and the activity
    * then shows a brand placeholder (decision 19). An image is presentation, not reviewed content: an
