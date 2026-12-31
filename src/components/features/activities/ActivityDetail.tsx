@@ -7,7 +7,7 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { DivisionPill } from '@/components/ui/DivisionPill';
 import { Eyebrow } from '@/components/ui/brand-blocks';
-import { BookOpen, Star, Plus } from 'lucide-react';
+import { Star, Plus } from 'lucide-react';
 import { Fact } from '@/components/ui/Fact';
 import { LoadingSpinner } from '@/components/ui/LoadingSpinner';
 import { ActivityRating } from './ActivityRating';
@@ -27,6 +27,7 @@ import { useLocale } from '@/components/locale/LocaleProvider';
 import { enumLabel, enumLabelList } from '@/lib/locale/labels';
 import { formatDuration } from '@/lib/activities/duration-range';
 import { activityKindLabel } from '@/lib/activities/kind-label';
+import { activityImage } from '@/lib/activities/placeholder-image';
 
 interface ActivityDetailProps {
   activityId: string;
@@ -64,28 +65,24 @@ export function ActivityDetail({ activityId }: ActivityDetailProps) {
   const objectives = activity.objectives ?? [];
   const challenges = activity.challenges ?? [];
   const sourceLink = activity.source_url || activity.source?.url || null;
+  const image = activityImage(activity);
 
   return (
     <div className="mx-auto max-w-[900px] space-y-6">
       <BackControl fallbackHref="/activities" label={t('back.activities')} />
       {/* Header: identity, key facts, divisions, actions, source (shown once) */}
       <header className="grid gap-5 md:grid-cols-[280px_1fr]">
-        {activity.image_url ? (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img
-            src={activity.image_url}
-            alt={activity.name}
-            className="aspect-[4/3] w-full rounded-lg object-cover"
-          />
-        ) : (
-          // Compact on a phone, so the title and the actions stay on the first screen.
-          <div className="flex h-24 w-full items-center justify-center rounded-lg bg-muted md:aspect-[4/3] md:h-auto">
-            <div className="flex items-center gap-3 text-muted-foreground md:flex-col md:gap-2 md:text-center">
-              <BookOpen className="h-8 w-8 md:h-12 md:w-12" />
-              <p>{t('activities.noImage')}</p>
-            </div>
-          </div>
-        )}
+        {/* A placeholder is a compact band on a phone, so the title and the actions stay on the first screen. */}
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={image.src}
+          alt={image.isPlaceholder ? '' : activity.name}
+          className={
+            image.isPlaceholder
+              ? 'h-24 w-full rounded-lg object-cover md:aspect-[4/3] md:h-auto'
+              : 'aspect-[4/3] w-full rounded-lg object-cover'
+          }
+        />
 
         <div className="space-y-3">
           {activityKindLabel(activity, { secondary: true }) && <Eyebrow>{activityKindLabel(activity, { secondary: true })}</Eyebrow>}

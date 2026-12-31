@@ -17,6 +17,8 @@ test.describe('Activity catalogue cards', () => {
 
     // The title link's overlay covers the whole card; click where the description is drawn.
     const description = page.locator('main [data-slot="card-description"]').first();
+    // Every card now opens with a 4:3 image, so the description can start below the first screen.
+    await description.scrollIntoViewIfNeeded();
     const box = await description.boundingBox();
     expect(box).not.toBeNull();
     await page.mouse.click(box!.x + box!.width / 2, box!.y + box!.height / 2);

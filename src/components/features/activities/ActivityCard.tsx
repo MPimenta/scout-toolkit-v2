@@ -12,6 +12,7 @@ import { useLocale } from '@/components/locale/LocaleProvider';
 import { enumLabel, enumLabelList } from '@/lib/locale/labels';
 import { formatDuration } from '@/lib/activities/duration-range';
 import { activityKindLabel } from '@/lib/activities/kind-label';
+import { activityImage } from '@/lib/activities/placeholder-image';
 
 /**
  * Interface for educational goal data
@@ -82,6 +83,7 @@ export function ActivityCard({ activity }: ActivityCardProps) {
   const description = activity.description;
   // Every division of the activity, always in the same order.
   const divisions = AGE_GROUP_VALUES.filter((value) => activity.age_groups.includes(value));
+  const image = activityImage(activity);
   const kindLabel = activityKindLabel(activity);
 
   const sdgBadges = activity.sdgs.length > 0 && (
@@ -122,35 +124,22 @@ export function ActivityCard({ activity }: ActivityCardProps) {
   return (
     // The title link stretches over the whole card (after:inset-0), so a click or
     // Enter anywhere on the card opens the activity.
-    <Card className="group relative h-full flex flex-col card-lift focus-within:ring-2 focus-within:ring-ring">
-      {activity.image_url ? (
-        <div className="relative aspect-[4/3] w-full overflow-hidden rounded-t-lg">
-          <Image
-            src={activity.image_url}
-            alt=""
-            fill
-            className="object-cover"
-            sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-          />
-          {kindLabel && (
-            <Badge variant="outline" className="absolute top-3 left-3 bg-background text-foreground">
-              {kindLabel}
-            </Badge>
-          )}
-          {sdgBadges && <div className="absolute bottom-3 right-3">{sdgBadges}</div>}
-        </div>
-      ) : kindLabel || sdgBadges ? (
-        <div className="flex items-center justify-between gap-2 rounded-t-lg border-b bg-muted px-4 py-3 min-h-14">
-          {kindLabel ? (
-            <Badge variant="outline" className="bg-background text-foreground">
-              {kindLabel}
-            </Badge>
-          ) : (
-            <span />
-          )}
-          {sdgBadges}
-        </div>
-      ) : null}
+    <Card className="group relative h-full flex flex-col pt-0 card-lift focus-within:ring-2 focus-within:ring-ring">
+      <div className="relative aspect-[4/3] w-full overflow-hidden rounded-t-md">
+        <Image
+          src={image.src}
+          alt=""
+          fill
+          className="object-cover"
+          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+        />
+        {kindLabel && (
+          <Badge variant="outline" className="absolute top-3 left-3 bg-background text-foreground">
+            {kindLabel}
+          </Badge>
+        )}
+        {sdgBadges && <div className="absolute bottom-3 right-3">{sdgBadges}</div>}
+      </div>
 
       <CardHeader className="pb-3">
         <CardTitle className="text-lg overflow-hidden text-ellipsis display-webkit-box [-webkit-line-clamp:2] [-webkit-box-orient:vertical]">

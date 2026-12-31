@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState, type ReactNode } from 'react';
+import { ChevronDown } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { DivisionPill } from '@/components/ui/DivisionPill';
 import { Badge } from '@/components/ui/badge';
@@ -159,7 +160,14 @@ export function CollapsibleSection({ title, id, children }: { title: string; id?
       onToggle={(event) => setOpen((event.currentTarget as HTMLDetailsElement).open)}
       className="rounded-lg border border-t-[3px] border-t-accent bg-card px-6"
     >
-      <summary className="flex min-h-11 cursor-pointer list-none items-center py-3 text-xl font-bold">{title}</summary>
+      {/* The chevron marks the block as one that opens and closes: down when closed, up when open. */}
+      <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 py-3 text-xl font-bold hover:text-primary [&::-webkit-details-marker]:hidden">
+        <span>{title}</span>
+        <ChevronDown
+          aria-hidden="true"
+          className={`h-6 w-6 shrink-0 text-muted-foreground transition-transform duration-200 ${open ? 'rotate-180' : ''}`}
+        />
+      </summary>
       <div className="pb-5">{children}</div>
     </details>
   );

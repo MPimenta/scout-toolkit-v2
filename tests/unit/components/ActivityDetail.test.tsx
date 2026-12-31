@@ -376,7 +376,7 @@ describe('ActivityDetail', () => {
     expect(screen.getByText('Adicionar ao programa')).toBeInTheDocument();
   });
 
-  it('handles missing image gracefully', () => {
+  it('shows a brand placeholder when the activity has no image of its own', () => {
     const activityWithoutImage = { ...mockActivity, image_url: undefined };
     mockUseActivity.mockReturnValue({
       activity: activityWithoutImage,
@@ -384,9 +384,11 @@ describe('ActivityDetail', () => {
       error: null,
     });
 
-    render(<ActivityDetail activityId="test-id" />);
-    
-    expect(screen.getByText('Sem imagem')).toBeInTheDocument();
+    const { container } = render(<ActivityDetail activityId="test-id" />);
+
+    const image = container.querySelector('header img');
+    expect(image?.getAttribute('src')).toMatch(/^\/activity-placeholders\/aep-[0-9A-F]{6}\.png$/);
+    expect(image?.getAttribute('alt')).toBe('');
   });
 
   it('handles missing educational goals gracefully', () => {
