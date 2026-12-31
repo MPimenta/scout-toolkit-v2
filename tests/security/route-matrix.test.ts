@@ -81,6 +81,7 @@ const MATRIX: Record<string, Access> = {
   'taxonomies/activity-focuses': 'public',
   'taxonomies/activity-formats': 'public',
   'taxonomies/activity-sources': 'public',
+  'sources': 'public',
   'taxonomies/challenges': 'public',
   'taxonomies/educational-areas': 'public',
   'taxonomies/educational-goals': 'public',

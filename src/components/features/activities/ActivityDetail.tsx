@@ -1,5 +1,6 @@
 'use client';
 
+import Link from 'next/link';
 import { BackControl } from '@/components/pwa/BackControl';
 import { useActivity } from '@/hooks/useActivity';
 import { useTrackActivityView } from '@/hooks/useUsageTracking';
@@ -98,6 +99,10 @@ export function ActivityDetail({ activityId }: ActivityDetailProps) {
                 activity.source.name
               )}
               {activity.source.license ? ` · ${activity.source.license}` : ''}
+              {' · '}
+              <Link href="/about/sources" className="link-emphasis">
+                {t('activityDetail.allSources')}
+              </Link>
             </p>
           )}
 

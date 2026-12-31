@@ -222,7 +222,8 @@
     "fullText": "Texto completo",
     "source": "Fonte",
     "suggestEdit": "Sugerir alteração",
-    "rate": "Avaliar"
+    "rate": "Avaliar",
+    "allSources": "ver todas as fontes"
   },
   "activityEditor": {
     "challengeMatch": "Tipo de ligação",
@@ -501,7 +502,10 @@
     "feature4": "Exportar o programa para Excel ou PDF, ou levá-lo para o eAEP como evento.",
     "feature5": "Avaliar as atividades que fizeste, para ajudar outros dirigentes a escolher.",
     "imagesTitle": "Sobre as imagens",
-    "imagesBody": "Escolhemos usar imagens genéricas com a marca dos Escoteiros de Portugal em vez de gerar ilustrações, por respeito pelos artistas. E desafiamos artistas, grandes e pequenos, a contribuírem com a sua própria interpretação das atividades."
+    "imagesBody": "Escolhemos usar imagens genéricas com a marca dos Escoteiros de Portugal em vez de gerar ilustrações, por respeito pelos artistas. E desafiamos artistas, grandes e pequenos, a contribuírem com a sua própria interpretação das atividades.",
+    "sourcesTitle": "De onde vêm as atividades",
+    "sourcesBody": "As atividades do Kit têm por base livros e sites de escotismo, jogos e educação não formal. Cada atividade indica a sua fonte. Juntámos os sites numa página, para poderes ir lá buscar mais ideias.",
+    "sourcesLink": "Ver as fontes e referências"
   },
   "enums": {
     "groupSize": {
@@ -1100,7 +1104,8 @@
     "retry": "Tentar novamente"
   },
   "back": {
-    "activities": "Voltar às atividades"
+    "activities": "Voltar às atividades",
+    "about": "Voltar ao Sobre"
   },
   "install": {
     "action": "Instalar aplicação",
@@ -1140,5 +1145,84 @@
     "signInRequired": "Inicie sessão para continuar",
     "exportFailed": "A exportação falhou",
     "pdfExportFailed": "A exportação para PDF falhou"
+  },
+  "sources": {
+    "title": "Fontes e referências",
+    "lead": "Estes são os sites de onde vêm as atividades do Kit, um por cartão. Cada atividade indica a página exata; aqui ficam os sites, para poderes explorar mais ideias.",
+    "activityCount": "{count} atividades no Kit",
+    "divisions": "Sobretudo para:",
+    "formats": "Formatos mais comuns:",
+    "licence": "Licença:",
+    "attribution": "Atribuição:",
+    "language": {
+      "en": "Em inglês",
+      "pt": "Em português",
+      "multi": "Em várias línguas"
+    },
+    "loadError": "Não foi possível carregar as fontes. Tenta outra vez.",
+    "footnote": "Algumas atividades vêm de livros e documentos em PDF; esses aparecem só na página de cada atividade. Os sites são de outras entidades: o que lá encontrares não foi revisto pela AEP.",
+    "sites": {
+      "gutenberg": {
+        "name": "Project Gutenberg",
+        "description": "Biblioteca digital gratuita com dezenas de milhares de livros em domínio público. Usamos onze livros antigos de jogos, campismo e escotismo, entre eles Scouting for Boys, de Baden-Powell.",
+        "note": "São textos de 1881 a 1920: lê-os com sentido crítico, porque refletem ideias da época, por exemplo sobre os papéis de rapazes e raparigas.",
+        "licence": "Domínio público (os livros que usamos)."
+      },
+      "boyscouttrail": {
+        "name": "BoyScoutTrail",
+        "description": "Site norte-americano com recursos para dirigentes: jogos, canções, cerimónias e ideias para reuniões, sobretudo para as idades dos nossos lobitos e escoteiros.",
+        "note": "Usa os nomes e a organização dos Boy Scouts of America, que não são os nossos: adapta à divisão e ao Método Escotista.",
+        "licence": "Uso livre para ajudar jovens, sem licença formal."
+      },
+      "scoutnetBp": {
+        "name": "Baden-Powell Games Book (Scoutnet)",
+        "description": "Coleção de jogos escotistas de Baden-Powell e dos primeiros anos do escotismo, numa página alojada no Scoutnet.",
+        "note": "São jogos com mais de cem anos: revê as regras e a segurança antes de os usar.",
+        "licence": "Sem licença indicada; textos antigos."
+      },
+      "scoutsUk": {
+        "name": "The Scout Association (Reino Unido)",
+        "description": "O site da associação escotista do Reino Unido tem centenas de fichas de atividades passo a passo, que podes filtrar por tempo, custo e tema.",
+        "note": "As secções britânicas (Beavers, Cubs, Scouts, Explorers) têm idades diferentes das nossas divisões.",
+        "licence": "© The Scout Association. Consulta as condições de utilização no site."
+      },
+      "ysafe": {
+        "name": "YSAFE: A Salvo da VSG",
+        "description": "Recursos do projeto Erasmus+ YSAFE (2019–2021), com a IPPF, para prevenir a violência sexual e de género com jovens, através de atividades de educação não formal.",
+        "note": "São temas sensíveis. Prepara bem a sessão, segue as regras de proteção de crianças e jovens da AEP (Safe from Harm) e sabe a quem recorrer se um jovem partilhar algo que te preocupe.",
+        "licence": "Sem licença indicada no site."
+      },
+      "liberatingStructures": {
+        "name": "Liberating Structures",
+        "description": "Mais de trinta formas simples de organizar uma conversa em grupo para que todos tenham voz. Úteis em reuniões de Exploradores, de Clã e de dirigentes.",
+        "licence": "Liberating Structures, de Henri Lipmanowicz e Keith McCandless, sob licença CC BY-SA 4.0."
+      },
+      "woodcraft": {
+        "name": "The Woodcraft (Ernest Thompson Seton)",
+        "description": "Wiki dedicada a Ernest Thompson Seton e ao movimento Woodcraft, com transcrições dos seus livros, de onde vêm muitos jogos de campo e de observação da natureza.",
+        "note": "São textos de 1910 a 1931, a ler com sentido crítico.",
+        "licence": "Domínio público na UE (obras de Seton, que morreu em 1946)."
+      },
+      "dropIn": {
+        "name": "DROP’IN: EDUC’ACTION",
+        "description": "Catálogo de métodos de educação não formal do projeto europeu DROP’IN, sobre prevenção do abandono escolar: dinâmicas de grupo, reflexão e expressão.",
+        "licence": "Sem licença indicada no site."
+      },
+      "wackyscouter": {
+        "name": "WackyScouter",
+        "description": "Coleção de jogos e ideias para dirigentes, com muitas atividades temáticas para as idades dos lobitos. Não pertence a nenhuma associação escotista.",
+        "licence": "Pode ser reproduzido para uso escotista, salvo indicação em contrário na página."
+      },
+      "play14": {
+        "name": "#play14",
+        "description": "Comunidade internacional que cria e partilha jogos para aprender, comunicar e trabalhar em equipa. Bons quebra-gelos e desafios para Exploradores, Caminheiros e dirigentes.",
+        "licence": "Em regra, os jogos têm licença CC BY-SA 4.0, com o autor indicado na página de cada jogo."
+      },
+      "bookdome": {
+        "name": "BookDome",
+        "description": "Biblioteca online de livros antigos. Usamos The Book of Woodcraft (1912), de Ernest Thompson Seton, com jogos para o acampamento.",
+        "licence": "Domínio público na UE (Seton morreu em 1946)."
+      }
+    }
   }
 }

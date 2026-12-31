@@ -35,6 +35,17 @@ const SAME_AS_PORTUGUESE_ALLOWED = new Set([
   'programs.cbTotal',
   'ratings.reactionHaha',
   'ratings.reactionWow',
+  // Website names (proper names) on the sources page.
+  'sources.sites.gutenberg.name',
+  'sources.sites.boyscouttrail.name',
+  'sources.sites.scoutnetBp.name',
+  'sources.sites.ysafe.name',
+  'sources.sites.liberatingStructures.name',
+  'sources.sites.woodcraft.name',
+  'sources.sites.dropIn.name',
+  'sources.sites.wackyscouter.name',
+  'sources.sites.play14.name',
+  'sources.sites.bookdome.name',
 ]);
 
 /** Keys where French and English share the same word (cognates, names, symbols). */
