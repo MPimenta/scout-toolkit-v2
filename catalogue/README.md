@@ -13,3 +13,14 @@ A change can also set `image_url` (a path the app serves or an https URL), or `n
 A set can also carry `doubts`: questions only an admin can settle. The apply script queues them in the review area (`/admin/revisoes`) as notes, once per set.
 
 The December 2026 review applied, in order: divisions, objectives with observable behaviours, risks, desafios (judged list), vague risk texts, and 15 doubts. Anything else is adjusted ad hoc in the admin activity editor, which only offers objectives and desafios of the activity's youth divisions.
+
+## Private sets (activity texts)
+
+The repository is public, so sets that carry activity texts (`texts`: description, instructions, materials) are
+committed encrypted as `catalogue/private/<id>.json.enc` (AES-256-CBC, PBKDF2 200,000 iterations, key in the
+`CATALOGUE_TEXT_KEY` secret). The workflow decrypts them into `catalogue/changes/` on the runner only; the
+decrypted file is never committed and the logs show counts and ids only. To encrypt a set:
+
+```
+openssl enc -aes-256-cbc -pbkdf2 -iter 200000 -salt -pass env:CATALOGUE_TEXT_KEY -in <id>.json -out catalogue/private/<id>.json.enc
+```

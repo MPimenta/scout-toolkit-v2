@@ -37,6 +37,8 @@ const RISK_FIELDS = [
   'psychological_mitigation',
 ] as const;
 type RiskField = (typeof RISK_FIELDS)[number];
+const TEXT_FIELDS = ['description', 'instructions', 'materials'] as const;
+type TextField = (typeof TEXT_FIELDS)[number];
 
 if (process.env['CATALOGUE_TARGET'] !== 'preview') {
   console.error('Recusado: CATALOGUE_TARGET tem de ser "preview".');
@@ -58,9 +60,17 @@ interface State {
   objectives: Objective[];
   challenges: ChallengeLink[];
   risks: Record<RiskField, string | null>;
+  texts: Record<TextField, string | null>;
   imageUrl: string | null;
 }
-interface Target { ageGroups: string[]; objectives: Objective[]; challenges: ChallengeLink[]; risks: Record<RiskField, string | null>; imageUrl: string | null }
+interface Target {
+  ageGroups: string[];
+  objectives: Objective[];
+  challenges: ChallengeLink[];
+  risks: Record<RiskField, string | null>;
+  texts: Record<TextField, string | null>;
+  imageUrl: string | null;
+}
 
 const sortedJoin = (values: readonly string[]) => [...new Set(values)].sort().join(',');
 const objectiveKey = (o: Objective) => `${o.age_group}|${o.code}|${o.behaviour ?? ''}`;
@@ -87,10 +97,11 @@ async function loadReference() {
 async function loadState(): Promise<Map<string, State>> {
   const byExternal = new Map<string, State>();
   const byId = new Map<string, State>();
-  for (const row of await sql<(Record<RiskField, string | null> & { id: string; external_id: string | null; updated_at: Date; image_url: string | null })[]>`
-    select id, external_id, updated_at, image_url, ${sql(RISK_FIELDS as unknown as string[])} from activities where external_id is not null`) {
+  for (const row of await sql<(Record<RiskField | TextField, string | null> & { id: string; external_id: string | null; updated_at: Date; image_url: string | null })[]>`
+    select id, external_id, updated_at, image_url, ${sql([...RISK_FIELDS, ...TEXT_FIELDS] as string[])} from activities where external_id is not null`) {
     const risks = Object.fromEntries(RISK_FIELDS.map((f) => [f, row[f] ?? null])) as Record<RiskField, string | null>;
-    const state: State = { id: row.id, updatedAt: row.updated_at, ageGroups: [], objectives: [], challenges: [], risks, imageUrl: row.image_url ?? null };
+    const texts = Object.fromEntries(TEXT_FIELDS.map((f) => [f, row[f] ?? null])) as Record<TextField, string | null>;
+    const state: State = { id: row.id, updatedAt: row.updated_at, ageGroups: [], objectives: [], challenges: [], risks, texts, imageUrl: row.image_url ?? null };
     byExternal.set(row.external_id as string, state);
     byId.set(row.id, state);
   }
@@ -127,8 +138,10 @@ function targetOf(state: State, change: Change, challengeDivision: ReadonlyMap<s
     : state.challenges.filter((c) => linkable.has(challengeDivision.get(c.code) ?? ''));
   const risks = { ...state.risks };
   for (const field of RISK_FIELDS) if (change.risks && field in change.risks) risks[field] = change.risks[field] ?? null;
+  const texts = { ...state.texts };
+  for (const field of TEXT_FIELDS) if (change.texts && field in change.texts) texts[field] = change.texts[field] ?? null;
   const imageUrl = change.image_url !== undefined ? change.image_url : state.imageUrl;
-  return { ageGroups, objectives, challenges, risks, imageUrl };
+  return { ageGroups, objectives, challenges, risks, texts, imageUrl };
 }
 
 function differs(state: State, target: Target) {
@@ -137,6 +150,7 @@ function differs(state: State, target: Target) {
     objectives: objectivesKey(state.objectives) !== objectivesKey(target.objectives),
     challenges: challengesKey(state.challenges) !== challengesKey(target.challenges),
     risks: RISK_FIELDS.some((f) => (state.risks[f] ?? null) !== (target.risks[f] ?? null)),
+    texts: TEXT_FIELDS.some((f) => (state.texts[f] ?? null) !== (target.texts[f] ?? null)),
     image: (state.imageUrl ?? null) !== (target.imageUrl ?? null),
   };
 }
@@ -241,13 +255,16 @@ async function main() {
         for (const w of writes.filter((x) => x.diff.risks)) {
           await tx`update activities set ${tx(w.target.risks, ...RISK_FIELDS)} where id = ${w.state.id}`;
         }
+        for (const w of writes.filter((x) => x.diff.texts)) {
+          await tx`update activities set ${tx(w.target.texts, ...TEXT_FIELDS)} where id = ${w.state.id}`;
+        }
         const clearImage = writes.filter((w) => w.diff.image && w.target.imageUrl === null).map((w) => w.state.id);
         if (clearImage.length) await tx`update activities set image_url = null where id = any(${clearImage}::uuid[])`;
         for (const w of writes.filter((x) => x.diff.image && x.target.imageUrl !== null)) {
           await tx`update activities set image_url = ${w.target.imageUrl} where id = ${w.state.id}`;
         }
         // An image is presentation: an image-only change keeps updated_at (see change-set.ts).
-        const ids = writes.filter((w) => w.diff.ageGroups || w.diff.objectives || w.diff.challenges || w.diff.risks).map((w) => w.state.id);
+        const ids = writes.filter((w) => w.diff.ageGroups || w.diff.objectives || w.diff.challenges || w.diff.risks || w.diff.texts).map((w) => w.state.id);
         if (ids.length) await tx`update activities set updated_at = now() where id = any(${ids}::uuid[])`;
       });
     }

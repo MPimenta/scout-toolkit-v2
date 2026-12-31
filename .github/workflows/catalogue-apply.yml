@@ -4,12 +4,15 @@ name: Catalogue apply
 # Runs on pull requests that touch catalogue/changes or the apply script; same-repository only.
 # The apply is idempotent; later pushes apply only the sets they change.
 # The repository is public: the script prints counts and ids only, never activity text.
+# Sets that carry activity texts are committed encrypted (catalogue/private/*.json.enc, AES-256 with the
+# CATALOGUE_TEXT_KEY secret) and decrypted into catalogue/changes/ on the runner only, never committed.
 
 on:
   pull_request:
     types: [opened, synchronize, reopened]
     paths:
       - 'catalogue/changes/**'
+      - 'catalogue/private/**'
       - 'scripts/catalogue/**'
       - 'src/lib/catalogue/**'
 
@@ -60,6 +63,23 @@ jobs:
           az postgres flexible-server firewall-rule create -g "$DB_RESOURCE_GROUP" -s "$DB_SERVER" \
             -n "gh-catalogue-${GITHUB_RUN_ID}" --start-ip-address "$IP" --end-ip-address "$IP" -o none
 
+      - name: Decrypt the private change sets
+        env:
+          CATALOGUE_TEXT_KEY: ${{ secrets.CATALOGUE_TEXT_KEY }}
+        run: |
+          shopt -s nullglob
+          files=(catalogue/private/*.json.enc)
+          if [ ${#files[@]} -eq 0 ]; then echo "Sem conjuntos privados."; exit 0; fi
+          if [ -z "$CATALOGUE_TEXT_KEY" ]; then
+            echo "::error::Há conjuntos privados mas o segredo CATALOGUE_TEXT_KEY não está definido."
+            exit 1
+          fi
+          for f in "${files[@]}"; do
+            out="catalogue/changes/$(basename "$f" .enc)"
+            openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -pass env:CATALOGUE_TEXT_KEY -in "$f" -out "$out"
+            echo "Decifrado: $(basename "$out")"
+          done
+
       - name: Dry run, then apply
         env:
           CATALOGUE_TARGET: preview
@@ -72,7 +92,7 @@ jobs:
           ENSURE_HOSTED_DB=1 node scripts/ensure-hosted-db.mjs || (sleep 30 && ENSURE_HOSTED_DB=1 node scripts/ensure-hosted-db.mjs)
           # On a later push, apply only the sets that push changed; when the PR opens, apply them all.
           if [ "${{ github.event.action }}" = "synchronize" ]; then
-            SETS=$(git diff --name-only --diff-filter=AM "${{ github.event.before }}" "${{ github.sha }}" -- catalogue/changes | paste -sd, -)
+            SETS=$(git diff --name-only --diff-filter=AM "${{ github.event.before }}" "${{ github.sha }}" -- catalogue/changes catalogue/private | sed 's/\.enc$//' | paste -sd, -)
             ONLY="--only ${SETS:-none}"
           else
             ONLY=""
