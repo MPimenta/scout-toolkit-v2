@@ -21,7 +21,7 @@ Kit runs on Azure App Service (Linux container) with the AEP's PostgreSQL server
 
 - `Dockerfile` builds the app (Next.js standalone, with the Chromium that PDF export needs). Build it with `docker build -t kit-de-atividades .`.
 - `infra/` describes the Azure resources (Bicep) and the database, Key Vault and deploy-identity steps; see `infra/README.md`.
-- `.github/workflows/deploy.yml` builds the image, applies migrations, switches the Web App image and checks `/api/health`; `.github/workflows/usage-purge.yml` calls the daily usage purge. Neither has run yet, so deploys are done by hand (below).
+- `.github/workflows/deploy.yml` builds the image, applies migrations, switches the Web App image and checks `/api/health`; `.github/workflows/usage-purge.yml` calls the daily usage purge on the Preview. Pull requests deploy the Preview; **Production is deployed only by running the workflow by hand** (Actions → Deploy → Run workflow, on `master`, target `production`) until `aep-kit` is configured.
 - `scripts/ensure-hosted-db.mjs` runs when `ENSURE_HOSTED_DB=1`.
 - CI uses PostgreSQL 16, the version of the shared server. The local `docker-compose` database stays on 17 so existing data volumes keep working.
 
@@ -131,7 +131,7 @@ A local `npm run build` skips that step (`ENSURE_HOSTED_DB` is unset). `/api/e2e
 
 ### Deploying by hand
 
-Until the GitHub workflow has run, deploy from a clean export of the commit, so the image holds exactly that commit and no untracked files:
+If the GitHub workflow is unavailable, deploy from a clean export of the commit, so the image holds exactly that commit and no untracked files:
 
 ```bash
 SHA=$(git rev-parse --short=12 HEAD)
@@ -157,7 +157,8 @@ Provisioned (`aep-kit`) but not deployed: it runs a placeholder image and has no
 2. Use the same setting names, with Production values and Key Vault secrets.
 3. Create a third Orgo app whose Redirect URL is `https://<production-host>/api/auth/callback/orgo`.
 4. Use a new `NEXTAUTH_SECRET` (do not reuse the local or Preview secret).
-5. Deploy the image as above, to `aep-kit`.
+5. Run the Deploy workflow by hand on `master` with target `production`. Until steps 1–4 are done it answers 503 and rolls back to the placeholder.
+6. Once it is healthy, restore the `push` trigger in `deploy.yml` if merges should deploy Production, and add `aep-kit` to `usage-purge.yml` if `usage-tracking` is on there.
 
 There is no `db:seed:production` script. The first Production deploy seeds if the catalogue is empty. Do not run seed against a database that already has real activities unless you intend to insert the demo set again.
 
@@ -194,6 +195,7 @@ GitHub Actions (`.github/workflows/test.yml`) runs on `main` and `master`: workf
 - Run `npm audit --omit=dev` before a release. The target is no critical or high advisory in production dependencies.
 - `package.json` `overrides` pin a patched transitive package inside their current majors:
   - `postcss` `^8.5.32` under `next`: Next 15.5 bundles PostCSS 8.4.31, which has several advisories. Next 16 removes the need for this override.
+  - `js-yaml` `^4.3.3` under `swagger-ui-react`: it pins 4.3.2, which has a high advisory (GHSA-2xrw-5p2q-h55j).
   - Remove each override once the parent package ships the fix.
 - `xlsx` (SheetJS) is installed from SheetJS's own CDN (`https://cdn.sheetjs.com/xlsx-<version>/xlsx-<version>.tgz`). The npm registry copy stopped at 0.18.5 and has unfixed advisories. Dependabot cannot update a tarball URL, so check https://docs.sheetjs.com/docs/getting-started/installation/nodejs and bump it by hand.
 - Major upgrades (Next 16, Tailwind 4, Vitest 5, ESLint 10, TypeScript 7) are planned separately; Dependabot ignores them (`.github/dependabot.yml`).

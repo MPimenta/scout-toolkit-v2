@@ -32,9 +32,10 @@ ENV NODE_ENV=production \
     HOSTNAME=0.0.0.0 \
     PLAYWRIGHT_BROWSERS_PATH=/ms-playwright
 
-# Chromium and its system libraries for PDF export, at the Playwright version the app uses.
-COPY package.json ./package.json
-RUN PW="$(node -p "(p=>(p.dependencies&&p.dependencies.playwright)||p.devDependencies.playwright)(require('./package.json')).replace(/^[^0-9]*/, '')")" \
+# Chromium and its system libraries for PDF export, at the exact Playwright version in the lockfile
+# (package.json only gives a minimum, and each version needs its own browser build).
+COPY package.json package-lock.json ./
+RUN PW="$(node -p "require('./package-lock.json').packages['node_modules/playwright'].version")" \
  && npx --yes playwright@"$PW" install --with-deps chromium \
  && rm -rf /var/lib/apt/lists/* /root/.npm \
  && chmod -R a+rX /ms-playwright

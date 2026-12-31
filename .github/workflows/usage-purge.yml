@@ -2,6 +2,9 @@ name: Usage purge
 
 # Deletes usage events older than 13 months (openspec: usage-tracking).
 # Reads CRON_SECRET from Key Vault through the OIDC identity; a failing call fails the run, which GitHub e-mails.
+# Azure trusts only the GitHub environments `preview` and `production` (infra/README.md), so the job must name one.
+# Preview only for now: when Production goes live with usage tracking on, add a matrix entry with
+# environment: production, app: aep-kit, secret: kit-cron-secret.
 
 on:
   schedule:
@@ -16,14 +19,14 @@ jobs:
   purge:
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    environment: ${{ matrix.environment }}
     strategy:
       fail-fast: false
       matrix:
         include:
-          - app: aep-kit-preview
+          - environment: preview
+            app: aep-kit-preview
             secret: kit-preview-cron-secret
-          - app: aep-kit
-            secret: kit-cron-secret
     steps:
       - uses: azure/login@v3
         with:
@@ -32,8 +35,9 @@ jobs:
           subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
 
       - name: Call the purge
+        env:
+          VAULT_NAME: aepkit-kv
         run: |
-          VAULT_NAME=$(az keyvault list -g rg-kit-de-atividades --query '[0].name' -o tsv)
           SECRET=$(az keyvault secret show --vault-name "$VAULT_NAME" -n "${{ matrix.secret }}" --query value -o tsv)
           echo "::add-mask::$SECRET"
           HOST=$(az webapp show -g rg-kit-de-atividades -n "${{ matrix.app }}" --query defaultHostName -o tsv)
