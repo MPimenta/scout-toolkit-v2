@@ -176,6 +176,10 @@ export function ActivityEditorForm({
   const [sdgRows, setSdgRows] = useState<SdgDraft[]>(defaults?.sdgs ?? []);
   const [challengeOptions, setChallengeOptions] = useState<ChallengeOption[]>([]);
   const [challengeIds, setChallengeIds] = useState<string[]>(defaults?.challenge_ids ?? []);
+  /** Desafios of the selected youth divisions only (Dirigentes have none), plus any already linked so it can be unticked. */
+  const availableChallenges = challengeOptions.filter(
+    (challenge) => (challenge.age_group !== 'leaders' && ageGroups.includes(challenge.age_group)) || challengeIds.includes(challenge.id)
+  );
   const [sources, setSources] = useState<SourceOption[]>([]);
 
   useEffect(() => {
@@ -195,6 +199,13 @@ export function ActivityEditorForm({
   /** Changing the divisions drops the objectives of divisions that were removed, and says which. */
   function setAgeGroups(next: string[]) {
     setAgeGroupsState(next);
+    // Desafios of a division that was removed go with it (Dirigentes have none).
+    setChallengeIds((ids) =>
+      ids.filter((id) => {
+        const challenge = challengeOptions.find((option) => option.id === id);
+        return !challenge || (challenge.age_group !== 'leaders' && next.includes(challenge.age_group));
+      })
+    );
     const { kept, removedCodes } = pruneObjectives(
       objectives,
       next,
@@ -526,10 +537,10 @@ export function ActivityEditorForm({
       </section>
 
       <section hidden={hidden('challenges')} className="space-y-4" aria-label={t(STEP_LABEL_KEYS.challenges)}>
-        {[...new Set(challengeOptions.map((challenge) => challenge.type.name))].map((type) => (
+        {[...new Set(availableChallenges.map((challenge) => challenge.type.name))].map((type) => (
           <fieldset key={type} className="space-y-1">
             <legend className="text-sm font-bold text-primary">{type}</legend>
-            {challengeOptions
+            {availableChallenges
               .filter((challenge) => challenge.type.name === type)
               .map((challenge) => (
                 <label key={challenge.id} className="flex min-h-11 items-start gap-2 py-2.5 text-sm md:min-h-0 md:py-0">

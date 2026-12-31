@@ -1,0 +1,84 @@
+name: Catalogue apply
+
+# Applies the reviewed catalogue change sets (catalogue/changes/*.json) to the PREVIEW database only.
+# Runs on pull requests that touch catalogue/changes or the apply script; same-repository only.
+# The apply is idempotent; later pushes apply only the sets they change.
+# The repository is public: the script prints counts and ids only, never activity text.
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+    paths:
+      - 'catalogue/changes/**'
+      - 'scripts/catalogue/**'
+      - 'src/lib/catalogue/**'
+
+permissions:
+  id-token: write
+  contents: read
+
+concurrency:
+  group: catalogue-apply-preview
+  cancel-in-progress: false
+
+env:
+  DB_SERVER: painelaep-pg
+  DB_RESOURCE_GROUP: rg-painel-regional
+  VAULT_NAME: aepkit-kv
+  DB_SECRET: kit-preview-migration-url
+
+jobs:
+  apply:
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment: preview
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+        env:
+          CI: '1'
+
+      - uses: azure/login@v2
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+
+      - name: Open the database firewall for this runner only
+        run: |
+          IP=$(curl -fsS https://api.ipify.org)
+          az postgres flexible-server firewall-rule create -g "$DB_RESOURCE_GROUP" -s "$DB_SERVER" \
+            -n "gh-catalogue-${GITHUB_RUN_ID}" --start-ip-address "$IP" --end-ip-address "$IP" -o none
+
+      - name: Dry run, then apply
+        env:
+          CATALOGUE_TARGET: preview
+        run: |
+          DATABASE_URL=$(az keyvault secret show --vault-name "$VAULT_NAME" -n "$DB_SECRET" --query value -o tsv)
+          echo "::add-mask::$DATABASE_URL"
+          export DATABASE_URL
+          # On a later push, apply only the sets that push changed; when the PR opens, apply them all.
+          if [ "${{ github.event.action }}" = "synchronize" ]; then
+            SETS=$(git diff --name-only --diff-filter=AM "${{ github.event.before }}" "${{ github.sha }}" -- catalogue/changes | paste -sd, -)
+            ONLY="--only ${SETS:-none}"
+          else
+            ONLY=""
+          fi
+          npx tsx scripts/catalogue/apply-change-sets.ts --dry-run $ONLY
+          npx tsx scripts/catalogue/apply-change-sets.ts $ONLY
+
+      - name: Close the database firewall
+        if: always()
+        run: |
+          az postgres flexible-server firewall-rule delete -g "$DB_RESOURCE_GROUP" -s "$DB_SERVER" \
+            -n "gh-catalogue-${GITHUB_RUN_ID}" --yes -o none || true

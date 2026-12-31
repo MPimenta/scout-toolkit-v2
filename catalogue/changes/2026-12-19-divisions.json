@@ -1,0 +1,3235 @@
+{
+ "version": 1,
+ "id": "2026-12-19-divisions",
+ "description": "Passo 1: divisões revistas pelo Akela (duas passagens). Dirigentes só em atividades que os adultos usam entre si.",
+ "changes": [
+  {
+   "external_id": "ATV-0003",
+   "expected_updated_at": "2026-11-10T10:47:56.483Z",
+   "age_groups": [
+    "scouts",
+    "adventurers",
+    "rovers"
+   ],
+   "reason": "Technical scouting-knowledge quiz for young people; knowing the content to run it with youth is not adult-among-adults use."
+  },
+  {
+   "external_id": "ATV-0004",
+   "expected_updated_at": "2026-11-28T20:47:52.262Z",
+   "age_groups": [
+    "scouts",
+    "adventurers",
+    "rovers"
+   ],
+   "reason": "Tarp-pulling relay is a youth game, not something adult leaders use among themselves."
+  },
+  {
+   "external_id": "ATV-0005",
+   "expected_updated_at": "2026-11-28T20:47:55.202Z",
+   "age_groups": [
+    "cub_scouts",
+    "scouts",
+    "adventurers",
+    "rovers",
+    "leaders"
+   ],
+   "reason": "Classic cooperation challenge (helium stick) used from cubs to adults; Caminheiros plainly missing while Exploradores and Dirigentes are listed."
+  },
+  {
+   "external_id": "ATV-0009",
+   "expected_updated_at": "2026-11-28T20:47:36.412Z",
+   "age_groups": [
+    "cub_scouts",
+    "scouts",
+    "adventurers",
+    "rovers"
+   ],
+   "reason": "Pure reaction/running game for youth; not an adult-among-adults activity."
+  },
+  {
+   "external_id": "ATV-0010",
+   "expected_updated_at": "2026-11-28T20:47:30.101Z",
+   "age_groups": [
+    "cub_scouts",
+    "scouts",
+    "adventurers",
+    "rovers"
+   ],
+   "reason": "Children's coordination relay; not a team-building or training activity adults use among themselves."
+  },
+  {
+   "external_id": "ATV-0018",
+   "expected_updated_at": "2026-11-10T10:32:52.131Z",
+   "age_groups": [
+    "cub_scouts",
+    "scouts",
+    "adventurers",
+    "rovers",
+    "leaders"
+   ],
+   "reason": "\"Superpower\" framing, naming one quality of a neighbour with a concrete example, suits Lobitos well; plainly missing."
+  },
+  {
+   "external_id": "ATV-0019",
+   "expected_updated_at": "2026-11-10T10:31:02.210Z",
+   "age_groups": [
+    "adventurers",
+    "rovers"
+   ],
+   "reason": "60-minute reflection on youth anxiety about the future (school subjects, 3-year plans), written for jovens, not for adults among themselves."
+  },
+  {
+   "external_id": "ATV-0026",
+   "expected_updated_at": "2026-11-28T20:46:12.208Z",
+   "age_groups": [
+    "scouts",
+    "adventurers",
+    "rovers"
+   ],
+   "reason": "Fire-lighting skill session for youth; leaders needing to master the technique is not enough under the new rule."
+  },
+  {
+   "external_id": "ATV-0027",
+   "expected_updated_at": "2026-11-28T20:46:06.974Z",
+   "age_groups": [
+    "cub_scouts",
+    "scouts",
+    "adventurers",
+    "rovers",
+    "leaders"
+   ],
+   "reason": "Cooperation/balance challenge used from cubs to adults; Caminheiros plainly missing while Exploradores and Dirigentes are listed."
+  },
+  {
+   "external_id": "ATV-0030",
+   "expected_updated_at": "2026-11-10T10:47:53.504Z",
+   "age_groups": [
+    "scouts",
+    "adventurers",
+    "rovers"
+   ],
+   "reason": "Pioneering race for patrols; a youth technique game rather than adult team-building."
+  },
+  {
+   "external_id": "ATV-0034",
+   "expected_updated_at": "2026-11-28T20:45:46.630Z",
+   "age_groups": [
+    "cub_scouts",
+    "scouts",
+    "adventurers",
+    "rovers"
+   ],
+   "reason": "Tactile Kim game for youth; adults would not use it among themselves."
+  },
+  {
+   "external_id": "ATV-0036",
+   "expected_updated_at": "2026-11-28T20:45:43.931Z",
+   "age_groups": [
+    "scouts",
+    "adventurers",
+    "rovers"
+   ],
+   "reason": "Pioneering chariot race for youth teams; not an adult-among-adults activity."
+  },
+  {
+   "external_id": "ATV-0191",
+   "expected_updated_at": "2026-11-10T10:33:30.698Z",
+   "age_groups": [
+    "cub_scouts",
+    "scouts"
+   ],
+   "reason": "Folding and racing paper planes engages Escoteiros (10-14) as well; nothing childish in the framing."
+  },
+  {
+   "external_id": "ATV-0218",
+   "expected_updated_at": "2026-11-10T10:45:46.399Z",
+   "age_groups": [
+    "scouts",
+    "adventurers",
+    "rovers",
+    "leaders"
+   ],
+   "reason": "Counting/concentration warm-up kept for adults; if it suits Dirigentes and Exploradores it plainly suits Caminheiros too."
+  },
+  {
+   "external_id": "ATV-0264",
+   "expected_updated_at": "2026-11-10T10:45:40.438Z",
+   "age_groups": [
+    "cub_scouts",
+    "scouts",
+    "adventurers",
+    "rovers",
+    "leaders"
+   ],
+   "reason": "Classic \"who is the leader\" icebreaker used at all ages; listing Dirigentes but skipping Exploradores and Caminheiros is inconsistent, so they are added."
+  },
+  {
+   "external_id": "ATV-0277",
+   "expected_updated_at": "2026-11-10T10:46:25.048Z",
+   "age_groups": [
+    "scouts",
+    "adventurers"
+   ],
+   "reason": "Following compass bearings from a sheet is too abstract for most Lobitos; compass golf is a fitting technique game for Exploradores."
+  },
+  {
+   "external_id": "ATV-0293",
+   "expected_updated_at": "2026-11-10T10:47:31.287Z",
+   "age_groups": [
+    "cub_scouts",
+    "scouts",
+    "adventurers",
+    "rovers",
+    "leaders"
+   ],
+   "reason": "Secret-rule lateral thinking game suits Caminheiros as plainly as Exploradores and Dirigentes; Caminheiros was missing."
+  },
+  {
+   "external_id": "ATV-0314",
+   "expected_updated_at": "2026-11-10T10:30:26.530Z",
+   "age_groups": [
+    "cub_scouts",
+    "scouts",
+    "adventurers",
+    "rovers",
+    "leaders"
+   ],
+   "reason": "Blindfold guided trust exercise fits Caminheiros as well as Exploradores and Dirigentes; Caminheiros was missing."
+  },
+  {
+   "external_id": "ATV-0335",
+   "expected_updated_at": "2026-11-10T10:47:20.781Z",
+   "age_groups": [
+    "cub_scouts",
+    "scouts",
+    "adventurers",
+    "rovers",
+    "leaders"
+   ],
+   "reason": "Eyes-closed icebreaker already listed for Exploradores and Dirigentes; Caminheiros plainly missing."
+  },
+  {
+   "external_id": "ATV-0359",
+   "expected_updated_at": "2026-11-10T10:47:22.399Z",
+   "age_groups": [
+    "cub_scouts",
+    "scouts",
+    "adventurers",
+    "rovers",
+    "leaders"
+   ],
+   "reason": "Rhythm and attention energiser commonly used with teenagers and young adults; Exploradores and Caminheiros plainly missing."
+  },
+  {
+   "external_id": "ATV-0382",
+   "expected_updated_at": "2026-11-10T10:45:53.862Z",
+   "age_groups": [
+    "cub_scouts",
+    "scouts"
+   ],
+   "reason": "Pure-chance card relay with no skill or challenge: too low for 14-17; simple card comparison plainly suits Lobitos."
+  },
+  {
+   "external_id": "ATV-0393",
+   "expected_updated_at": "2026-11-10T10:39:57.832Z",
+   "age_groups": [
+    "cub_scouts",
+    "scouts",
+    "adventurers",
+    "rovers",
+    "leaders"
+   ],
+   "reason": "Name/attention icebreaker that works across all ages; Exploradores and Caminheiros plainly missing while Dirigentes are listed."
+  },
+  {
+   "external_id": "ATV-0442",
+   "expected_updated_at": "2026-11-10T10:43:07.153Z",
+   "age_groups": [
+    "cub_scouts",
+    "scouts",
+    "adventurers",
+    "rovers",
+    "leaders"
+   ],
+   "reason": "Name/reaction warm-up listed for Exploradores and Dirigentes but not Caminheiros; no reason to skip 17-21."
+  },
+  {
+   "external_id": "ATV-0458",
+   "expected_updated_at": "2026-11-10T10:41:19.941Z",
+   "age_groups": [
+    "cub_scouts",
+    "scouts"
+   ],
+   "reason": "Challenges (reef knot, naming gear, matching squirrel/hedgehog to homes) are Lobitos/Escoteiros level; too low for Exploradores."
+  },
+  {
+   "external_id": "ATV-0471",
+   "expected_updated_at": "2026-11-10T10:39:53.368Z",
+   "age_groups": [
+    "scouts",
+    "adventurers",
+    "rovers"
+   ],
+   "reason": "Builds the notion of values from scratch and the scout Law for youth; not something adult leaders would run among themselves."
+  },
+  {
+   "external_id": "ATV-0476",
+   "expected_updated_at": "2026-11-10T10:36:06.618Z",
+   "age_groups": [
+    "cub_scouts",
+    "scouts"
+   ],
+   "reason": "Fairy-tale framing (magic beans, golden egg, frog jump) is childish for 14-17."
+  },
+  {
+   "external_id": "ATV-0477",
+   "expected_updated_at": "2026-11-10T10:45:44.901Z",
+   "age_groups": [
+    "scouts",
+    "adventurers",
+    "rovers"
+   ],
+   "reason": "Youth first-aid-kit and Kim memory game; leaders mastering it to run it is not enough."
+  },
+  {
+   "external_id": "ATV-0479",
+   "expected_updated_at": "2026-11-10T10:42:44.895Z",
+   "age_groups": [
+    "cub_scouts",
+    "scouts",
+    "adventurers",
+    "rovers"
+   ],
+   "reason": "Youth role-play on calling 112; adult first-aid training is a separate formal course."
+  },
+  {
+   "external_id": "ATV-0481",
+   "expected_updated_at": "2026-11-10T10:45:30.027Z",
+   "age_groups": [
+    "scouts",
+    "adventurers",
+    "rovers"
+   ],
+   "reason": "Youth design challenge for camp-kitchen gadgets; not an adults-among-themselves activity."
+  },
+  {
+   "external_id": "ATV-0482",
+   "expected_updated_at": "2026-11-10T10:44:36.214Z",
+   "age_groups": [
+    "cub_scouts",
+    "scouts",
+    "adventurers",
+    "rovers"
+   ],
+   "reason": "Youth patrol cooking challenge judged by a jury; not designed for adult leaders among themselves."
+  },
+  {
+   "external_id": "ATV-0487",
+   "expected_updated_at": "2026-11-10T10:41:55.728Z",
+   "age_groups": [
+    "scouts",
+    "adventurers",
+    "rovers"
+   ],
+   "reason": "Pioneering lashings (diagonal, square, floor) on spars exceed Lobitos fine-motor level; leaders learning to teach it is not enough."
+  },
+  {
+   "external_id": "ATV-0488",
+   "expected_updated_at": "2026-11-10T10:41:46.769Z",
+   "age_groups": [
+    "scouts",
+    "adventurers"
+   ],
+   "reason": "Trestle cart with square and diagonal lashings on spars, then running with a water basin, is beyond Lobitos without heavy adult help."
+  },
+  {
+   "external_id": "ATV-0489",
+   "expected_updated_at": "2026-11-10T10:35:02.784Z",
+   "age_groups": [
+    "scouts",
+    "adventurers",
+    "rovers"
+   ],
+   "reason": "Youth video project explaining games; not an adults-among-themselves activity."
+  },
+  {
+   "external_id": "ATV-0490",
+   "expected_updated_at": "2026-11-10T10:43:59.162Z",
+   "age_groups": [
+    "scouts",
+    "adventurers",
+    "rovers"
+   ],
+   "reason": "Youth-led community event project for the division; organising events is adult work, not an activity for leaders among themselves."
+  },
+  {
+   "external_id": "ATV-0491",
+   "expected_updated_at": "2026-11-10T10:43:51.808Z",
+   "age_groups": [
+    "scouts",
+    "adventurers",
+    "rovers"
+   ],
+   "reason": "Spot-the-difference on orienteering maps is a youth technique game."
+  },
+  {
+   "external_id": "ATV-0493",
+   "expected_updated_at": "2026-11-10T10:35:35.339Z",
+   "age_groups": [
+    "scouts",
+    "adventurers",
+    "rovers"
+   ],
+   "reason": "Introductory map-and-compass session for youth; leaders mastering it is not enough."
+  },
+  {
+   "external_id": "ATV-0497",
+   "expected_updated_at": "2026-11-10T10:30:56.274Z",
+   "age_groups": [
+    "cub_scouts",
+    "scouts",
+    "adventurers",
+    "rovers"
+   ],
+   "reason": "Shoebox-decorating craft is light for adults among themselves."
+  },
+  {
+   "external_id": "ATV-0498",
+   "expected_updated_at": "2026-11-10T10:46:07.233Z",
+   "age_groups": [
+    "scouts",
+    "adventurers",
+    "rovers"
+   ],
+   "reason": "Youth-organised wellbeing festival project; not an adults-among-themselves activity."
+  },
+  {
+   "external_id": "ATV-0500",
+   "expected_updated_at": "2026-11-10T10:45:22.598Z",
+   "age_groups": [
+    "cub_scouts",
+    "scouts",
+    "adventurers",
+    "rovers"
+   ],
+   "reason": "Youth clean-up with pairs and safety briefing; not a leader-team activity."
+  },
+  {
+   "external_id": "ATV-0504",
+   "expected_updated_at": "2026-11-10T10:26:48.778Z",
+   "age_groups": [
+    "cub_scouts",
+    "scouts",
+    "adventurers"
+   ],
+   "reason": "Introductory tent session (each team names one part) is too basic for Caminheiros and adults."
+  },
+  {
+   "external_id": "ATV-0505",
+   "expected_updated_at": "2026-11-10T10:44:28.724Z",
+   "age_groups": [
+    "cub_scouts",
+    "scouts",
+    "adventurers"
+   ],
+   "reason": "Basic fire-building where an adult lights and puts out the fire is patronising for 17+ and adults."
+  },
+  {
+   "external_id": "ATV-0508",
+   "expected_updated_at": "2026-11-10T10:32:47.692Z",
+   "age_groups": [
+    "cub_scouts",
+    "scouts",
+    "adventurers"
+   ],
+   "reason": "Simple nature scavenger list (feather, something green) is very low challenge for 17+ and adults."
+  },
+  {
+   "external_id": "ATV-0509",
+   "expected_updated_at": "2026-11-10T10:39:01.287Z",
+   "age_groups": [
+    "cub_scouts",
+    "scouts",
+    "adventurers",
+    "rovers"
+   ],
+   "reason": "Youth biodiversity survey; not an adults-among-themselves activity."
+  },
+  {
+   "external_id": "ATV-0513",
+   "expected_updated_at": "2026-11-10T10:39:38.503Z",
+   "age_groups": [
+    "scouts",
+    "adventurers",
+    "rovers"
+   ],
+   "reason": "Youth science fair; not an adults-among-themselves activity."
+  },
+  {
+   "external_id": "ATV-0514",
+   "expected_updated_at": "2026-11-10T10:46:48.927Z",
+   "age_groups": [
+    "scouts",
+    "adventurers",
+    "rovers"
+   ],
+   "reason": "Youth visit to another faith/culture with preparation and reflection; not a leader-team activity."
+  },
+  {
+   "external_id": "ATV-0520",
+   "expected_updated_at": "2026-11-10T10:46:22.065Z",
+   "age_groups": [
+    "cub_scouts",
+    "scouts",
+    "adventurers",
+    "rovers"
+   ],
+   "reason": "Youth members invite a friend to a meeting (recruitment by peers); not for adult leaders."
+  },
+  {
+   "external_id": "ATV-0527",
+   "expected_updated_at": "2026-11-10T10:31:33.299Z",
+   "age_groups": [
+    "scouts",
+    "adventurers"
+   ],
+   "reason": "Conselho de Guias is a youth body of divisions run in Patrulhas with elected Guias: Tribo de Escoteiros and Tribo de Exploradores. Clã works in Equipas de Projeto with an Equipa Executiva, not Guias, so Caminheiros removed; Dirigentes only support it. Doubt resolved."
+  },
+  {
+   "external_id": "ATV-0531",
+   "expected_updated_at": "2026-11-10T10:43:44.373Z",
+   "age_groups": [
+    "scouts",
+    "adventurers",
+    "rovers"
+   ],
+   "reason": "Youth wellbeing walk-and-talk: families are told beforehand, a paper fortune-teller carries the questions and young people take it home to a parent; not something leaders run among themselves, so Dirigentes removed."
+  },
+  {
+   "external_id": "ATV-0534",
+   "expected_updated_at": "2026-11-10T10:31:46.679Z",
+   "age_groups": [
+    "cub_scouts",
+    "scouts",
+    "adventurers",
+    "rovers"
+   ],
+   "reason": "Children's sack race; remove leaders per rule."
+  },
+  {
+   "external_id": "ATV-0535",
+   "expected_updated_at": "2026-11-10T10:26:19.743Z",
+   "age_groups": [
+    "cub_scouts",
+    "scouts",
+    "adventurers",
+    "rovers"
+   ],
+   "reason": "Children's marbles game; remove leaders per rule."
+  },
+  {
+   "external_id": "ATV-0536",
+   "expected_updated_at": "2026-11-10T10:30:32.462Z",
+   "age_groups": [
+    "cub_scouts",
+    "scouts",
+    "adventurers"
+   ],
+   "reason": "Nursery-rhyme blind-man's buff with identification by touch: childish for 17+ and body contact; leaders removed per rule."
+  },
+  {
+   "external_id": "ATV-0537",
+   "expected_updated_at": "2026-11-10T10:27:08.061Z",
+   "age_groups": [
+    "cub_scouts",
+    "scouts",
+    "adventurers",
+    "rovers"
+   ],
+   "reason": "Children's traditional pebble game; remove leaders per rule."
+  },
+  {
+   "external_id": "ATV-0538",
+   "expected_updated_at": "2026-11-10T10:31:09.622Z",
+   "age_groups": [
+    "cub_scouts",
+    "scouts",
+    "adventurers",
+    "rovers"
+   ],
+   "reason": "Children's musical chairs; remove leaders per rule."
+  },
+  {
+   "external_id": "ATV-0540",
+   "expected_updated_at": "2026-11-10T10:34:40.609Z",
+   "age_groups": [
+    "cub_scouts",
+    "scouts",
+    "adventurers",
+    "rovers"
+   ],
+   "reason": "Children's can-toss game; remove leaders per rule."
+  },
+  {
+   "external_id": "ATV-0542",
+   "expected_updated_at": "2026-11-10T10:25:32.092Z",
+   "age_groups": [
+    "cub_scouts",
+    "scouts",
+    "adventurers",
+    "rovers"
+   ],
+   "reason": "Children's rope-skipping with rhymes; remove leaders per rule."
+  },
+  {
+   "external_id": "ATV-0546",
+   "expected_updated_at": "2026-11-10T10:29:15.449Z",
+   "age_groups": [
+    "cub_scouts",
+    "scouts",
+    "adventurers",
+    "rovers"
+   ],
+   "reason": "Children's traditional game; adult leaders would not use it among themselves."
+  },
+  {
+   "external_id": "ATV-0547",
+   "expected_updated_at": "2026-11-10T10:23:50.208Z",
+   "age_groups": [
+    "cub_scouts",
+    "scouts",
+    "adventurers",
+    "rovers"
+   ],
+   "reason": "Children's traditional game; adult leaders would not use it among themselves."
+  },
+  {
+   "external_id": "ATV-0548",
+   "expected_updated_at": "2026-11-10T10:22:53.783Z",
+   "age_groups": [
+    "scouts",
+    "adventurers",
+    "rovers"
+   ],
+   "reason": "Tug of war is a youth game, not an adult training or team activity; dropped leaders."
+  },
+  {
+   "external_id": "ATV-0549",
+   "expected_updated_at": "2026-11-10T10:27:52.463Z",
+   "age_groups": [
+    "scouts",
+    "adventurers",
+    "rovers"
+   ],
+   "reason": "Children's traditional game; adult leaders would not use it among themselves."
+  },
+  {
+   "external_id": "ATV-0550",
+   "expected_updated_at": "2026-11-10T10:34:07.822Z",
+   "age_groups": [
+    "scouts",
+    "adventurers",
+    "rovers"
+   ],
+   "reason": "Horseshoe pitching is a traditional throwing game, not a leaders' training or team activity; remove leaders (pass 1 wrongly called it a children's game)."
+  },
+  {
+   "external_id": "ATV-0551",
+   "expected_updated_at": "2026-11-10T10:32:23.917Z",
+   "age_groups": [
+    "scouts",
+    "adventurers",
+    "rovers"
+   ],
+   "reason": "Fito is a traditional throwing game, not a leaders' training or team activity; remove leaders (pass 1 wrongly called it a children's game)."
+  },
+  {
+   "external_id": "ATV-0552",
+   "expected_updated_at": "2026-11-10T10:33:33.667Z",
+   "age_groups": [
+    "scouts",
+    "adventurers",
+    "rovers"
+   ],
+   "reason": "Malha is a traditional throwing game, not a leaders' training or team activity; remove leaders (pass 1 wrongly called it a children's game)."
+  },
+  {
+   "external_id": "ATV-0553",
+   "expected_updated_at": "2026-11-10T10:28:33.985Z",
+   "age_groups": [
+    "cub_scouts",
+    "scouts",
+    "adventurers",
+    "rovers"
+   ],
+   "reason": "Children's traditional game; adult leaders would not use it among themselves."
+  },
+  {
+   "external_id": "ATV-0554",
+   "expected_updated_at": "2026-11-10T10:26:36.125Z",
+   "age_groups": [
+    "cub_scouts",
+    "scouts",
+    "adventurers",
+    "rovers"
+   ],
+   "reason": "Children's traditional game; adult leaders would not use it among themselves."
+  },
+  {
+   "external_id": "ATV-0555",
+   "expected_updated_at": "2026-11-10T10:30:07.224Z",
+   "age_groups": [
+    "cub_scouts",
+    "scouts",
+    "adventurers",
+    "rovers"
+   ],
+   "reason": "Children's traditional game; adult leaders would not use it among themselves."
+  },
+  {
+   "external_id": "ATV-0556",
+   "expected_updated_at": "2026-11-10T10:31:22.889Z",
+   "age_groups": [
+    "cub_scouts",
+    "scouts",
+    "adventurers"
+   ],
+   "reason": "Statue game with 'o escultor não está em casa' framing is childish for Caminheiros and not adult use; dropped rovers and leaders."
+  },
+  {
+   "external_id": "ATV-0557",
+   "expected_updated_at": "2026-11-10T10:24:06.604Z",
+   "age_groups": [
+    "cub_scouts",
+    "scouts",
+    "adventurers",
+    "rovers"
+   ],
+   "reason": "Plain tag energiser for youth; not an adult-among-adults activity."
+  },
+  {
+   "external_id": "ATV-0558",
+   "expected_updated_at": "2026-11-10T10:29:28.746Z",
+   "age_groups": [
+    "cub_scouts",
+    "scouts",
+    "adventurers",
+    "rovers"
+   ],
+   "reason": "Children's traditional game; adult leaders would not use it among themselves."
+  },
+  {
+   "external_id": "ATV-0559",
+   "expected_updated_at": "2026-11-10T10:23:11.537Z",
+   "age_groups": [
+    "cub_scouts",
+    "scouts",
+    "adventurers",
+    "rovers"
+   ],
+   "reason": "Children's traditional game; adult leaders would not use it among themselves."
+  },
+  {
+   "external_id": "ATV-0560",
+   "expected_updated_at": "2026-11-10T10:24:57.314Z",
+   "age_groups": [
+    "cub_scouts",
+    "scouts",
+    "adventurers",
+    "rovers"
+   ],
+   "reason": "Observation (Kim) game for youth; not an adult training activity."
+  },
+  {
+   "external_id": "ATV-0563",
+   "expected_updated_at": "2026-11-10T10:28:07.233Z",
+   "age_groups": [
+    "cub_scouts",
+    "scouts",
+    "adventurers",
+    "rovers"
+   ],
+   "reason": "Children's traditional game; adult leaders would not use it among themselves."
+  },
+  {
+   "external_id": "ATV-0564",
+   "expected_updated_at": "2026-11-10T10:25:48.435Z",
+   "age_groups": [
+    "scouts",
+    "adventurers",
+    "rovers"
+   ],
+   "reason": "Children's traditional game; adult leaders would not use it among themselves."
+  },
+  {
+   "external_id": "ATV-0565",
+   "expected_updated_at": "2026-11-10T10:28:48.816Z",
+   "age_groups": [
+    "scouts",
+    "adventurers",
+    "rovers"
+   ],
+   "reason": "Children's traditional game; adult leaders would not use it among themselves."
+  },
+  {
+   "external_id": "ATV-0566",
+   "expected_updated_at": "2026-11-10T10:30:45.851Z",
+   "age_groups": [
+    "scouts",
+    "adventurers",
+    "rovers"
+   ],
+   "reason": "Individual physical challenge for youth; not adult-among-adults use."
+  },
+  {
+   "external_id": "ATV-0568",
+   "expected_updated_at": "2026-11-10T10:24:37.867Z",
+   "age_groups": [
+    "cub_scouts",
+    "scouts",
+    "adventurers",
+    "rovers"
+   ],
+   "reason": "Children's traditional game; adult leaders would not use it among themselves."
+  },
+  {
+   "external_id": "ATV-0569",
+   "expected_updated_at": "2026-11-10T10:39:08.725Z",
+   "age_groups": [
+    "cub_scouts",
+    "scouts",
+    "adventurers",
+    "rovers"
+   ],
+   "reason": "Children's traditional game; adult leaders would not use it among themselves."
+  },
+  {
+   "external_id": "ATV-0570",
+   "expected_updated_at": "2026-11-10T10:23:47.236Z",
+   "age_groups": [
+    "cub_scouts",
+    "scouts",
+    "adventurers",
+    "rovers"
+   ],
+   "reason": "Children's traditional game; adult leaders would not use it among themselves."
+  },
+  {
+   "external_id": "ATV-0572",
+   "expected_updated_at": "2026-11-10T10:28:31.037Z",
+   "age_groups": [
+    "cub_scouts",
+    "scouts",
+    "adventurers",
+    "rovers"
+   ],
+   "reason": "Children's traditional game; adult leaders would not use it among themselves."
+  },
+  {
+   "external_id": "ATV-0573",
+   "expected_updated_at": "2026-11-10T10:29:12.470Z",
+   "age_groups": [
+    "cub_scouts",
+    "scouts",
+    "adventurers",
+    "rovers"
+   ],
+   "reason": "Plain tag energiser for youth; not an adult-among-adults activity."
+  },
+  {
+   "external_id": "ATV-0574",
+   "expected_updated_at": "2026-11-10T10:33:32.192Z",
+   "age_groups": [
+    "cub_scouts",
+    "scouts",
+    "adventurers",
+    "rovers"
+   ],
+   "reason": "Children's traditional game; adult leaders would not use it among themselves."
+  },
+  {
+   "external_id": "ATV-0577",
+   "expected_updated_at": "2026-11-10T10:38:46.503Z",
+   "age_groups": [
+    "cub_scouts",
+    "scouts",
+    "adventurers",
+    "rovers"
+   ],
+   "reason": "Children's traditional game; adult leaders would not use it among themselves."
+  },
+  {
+   "external_id": "ATV-0578",
+   "expected_updated_at": "2026-11-10T10:37:35.100Z",
+   "age_groups": [
+    "cub_scouts",
+    "scouts",
+    "adventurers",
+    "rovers"
+   ],
+   "reason": "Children's traditional game; adult leaders would not use it among themselves."
+  },
+  {
+   "external_id": "ATV-0580",
+   "expected_updated_at": "2026-11-10T10:31:45.195Z",
+   "age_groups": [
+    "cub_scouts",
+    "scouts",
+    "adventurers",
+    "rovers"
+   ],
+   "reason": "Built on touching a peer unseen; not something adult leaders would run among themselves."
+  },
+  {
+   "external_id": "ATV-0583",
+   "expected_updated_at": "2026-11-10T10:30:29.500Z",
+   "age_groups": [
+    "cub_scouts",
+    "scouts"
+   ],
+   "reason": "Singing ring game with playful requests, best for Lobitos/Escoteiros; childish for Exploradores."
+  },
+  {
+   "external_id": "ATV-0584",
+   "expected_updated_at": "2026-11-10T10:37:09.750Z",
+   "age_groups": [
+    "cub_scouts",
+    "scouts",
+    "adventurers",
+    "rovers"
+   ],
+   "reason": "Children's traditional game; adult leaders would not use it among themselves."
+  },
+  {
+   "external_id": "ATV-0586",
+   "expected_updated_at": "2026-11-10T10:29:50.995Z",
+   "age_groups": [
+    "cub_scouts",
+    "scouts",
+    "adventurers"
+   ],
+   "reason": "'O rei manda… passos de gigante' is childish for Caminheiros and not adult use; dropped rovers and leaders."
+  },
+  {
+   "external_id": "ATV-0589",
+   "expected_updated_at": "2026-11-10T10:31:08.131Z",
+   "age_groups": [
+    "cub_scouts",
+    "scouts",
+    "adventurers",
+    "rovers"
+   ],
+   "reason": "Children's traditional game; adult leaders would not use it among themselves."
+  },
+  {
+   "external_id": "ATV-0590",
+   "expected_updated_at": "2026-11-10T10:32:22.434Z",
+   "age_groups": [
+    "cub_scouts",
+    "scouts"
+   ],
+   "reason": "Ring-and-song circle game is a children's game; childish for 14+ and adults."
+  },
+  {
+   "external_id": "ATV-0592",
+   "expected_updated_at": "2026-11-10T10:32:57.955Z",
+   "age_groups": [
+    "cub_scouts",
+    "scouts",
+    "adventurers",
+    "rovers"
+   ],
+   "reason": "Children's traditional game; adult leaders would not use it among themselves."
+  },
+  {
+   "external_id": "ATV-0594",
+   "expected_updated_at": "2026-11-10T10:25:29.127Z",
+   "age_groups": [
+    "cub_scouts",
+    "scouts",
+    "adventurers",
+    "rovers"
+   ],
+   "reason": "Children's traditional game; adult leaders would not use it among themselves."
+  },
+  {
+   "external_id": "ATV-0596",
+   "expected_updated_at": "2026-11-10T10:35:44.290Z",
+   "age_groups": [
+    "cub_scouts",
+    "scouts",
+    "adventurers",
+    "rovers"
+   ],
+   "reason": "Children's traditional game; adult leaders would not use it among themselves."
+  },
+  {
+   "external_id": "ATV-0598",
+   "expected_updated_at": "2026-11-10T10:26:16.751Z",
+   "age_groups": [
+    "cub_scouts",
+    "scouts",
+    "adventurers",
+    "rovers"
+   ],
+   "reason": "Children's traditional game; adult leaders would not use it among themselves."
+  },
+  {
+   "external_id": "ATV-0599",
+   "expected_updated_at": "2026-11-10T10:38:24.154Z",
+   "age_groups": [
+    "cub_scouts",
+    "scouts",
+    "adventurers",
+    "rovers"
+   ],
+   "reason": "Children's traditional game; adult leaders would not use it among themselves."
+  },
+  {
+   "external_id": "ATV-0600",
+   "expected_updated_at": "2026-11-10T10:27:49.498Z",
+   "age_groups": [
+    "cub_scouts",
+    "scouts",
+    "adventurers",
+    "rovers"
+   ],
+   "reason": "Simple strategy board game; not an adult training activity."
+  },
+  {
+   "external_id": "ATV-0603",
+   "expected_updated_at": "2026-11-10T10:34:39.102Z",
+   "age_groups": [
+    "cub_scouts",
+    "scouts",
+    "adventurers",
+    "rovers"
+   ],
+   "reason": "Sete Vidas is a dodgeball-type game with no childish framing, as active for 17-21 as Mata (ATV-0570); keep rovers, remove leaders only."
+  },
+  {
+   "external_id": "ATV-0604",
+   "expected_updated_at": "2026-11-10T10:34:06.323Z",
+   "age_groups": [
+    "cub_scouts",
+    "scouts",
+    "adventurers"
+   ],
+   "reason": "Wall-ball children's game; too light for Caminheiros and not adult use."
+  },
+  {
+   "external_id": "ATV-0610",
+   "expected_updated_at": "2026-11-10T10:35:54.703Z",
+   "age_groups": [
+    "cub_scouts",
+    "scouts"
+   ],
+   "reason": "Imitating animal sounds blindfolded is childish framing for 14+ and adults."
+  },
+  {
+   "external_id": "ATV-0617",
+   "expected_updated_at": "2026-11-10T10:45:10.778Z",
+   "age_groups": [
+    "cub_scouts",
+    "scouts",
+    "adventurers",
+    "rovers"
+   ],
+   "reason": "Children's traditional game; adult leaders would not use it among themselves."
+  },
+  {
+   "external_id": "ATV-0627",
+   "expected_updated_at": "2026-11-10T10:42:41.922Z",
+   "age_groups": [
+    "cub_scouts",
+    "scouts",
+    "adventurers",
+    "rovers"
+   ],
+   "reason": "Simon-says warm-up works as a youth energiser; not an adult training activity."
+  },
+  {
+   "external_id": "ATV-0631",
+   "expected_updated_at": "2026-11-10T10:47:38.696Z",
+   "age_groups": [
+    "cub_scouts",
+    "scouts",
+    "adventurers",
+    "rovers"
+   ],
+   "reason": "Seated swap-places game with a blindfolded catcher has no childish framing and works with Caminheiros; keep rovers, remove leaders only."
+  },
+  {
+   "external_id": "ATV-0636",
+   "expected_updated_at": "2026-11-10T10:46:41.465Z",
+   "age_groups": [
+    "cub_scouts",
+    "scouts"
+   ],
+   "reason": "Follow-the-leader with simple imitation tasks and \"back of the line\" rule is low challenge and childish for 14+; not an adult-to-adult activity."
+  },
+  {
+   "external_id": "ATV-0639",
+   "expected_updated_at": "2026-11-10T10:44:33.214Z",
+   "age_groups": [
+    "cub_scouts",
+    "scouts"
+   ],
+   "reason": "Fox-and-geese with the \"Gansos, gansos\" chant is a young-children framing; patronising for Exploradores."
+  },
+  {
+   "external_id": "ATV-0642",
+   "expected_updated_at": "2026-11-10T10:38:06.320Z",
+   "age_groups": [
+    "cub_scouts",
+    "scouts"
+   ],
+   "reason": "Garden/rascal dialogue game with copied antics is a children's game; patronising for 14+ and not something adults use among themselves."
+  },
+  {
+   "external_id": "ATV-0643",
+   "expected_updated_at": "2026-11-10T10:29:27.269Z",
+   "age_groups": [
+    "cub_scouts",
+    "scouts"
+   ],
+   "reason": "Voice-guessing game is a children's game; not a genuine adult-to-adult icebreaker."
+  },
+  {
+   "external_id": "ATV-0646",
+   "expected_updated_at": "2026-11-10T10:44:11.089Z",
+   "age_groups": [
+    "cub_scouts",
+    "scouts"
+   ],
+   "reason": "\"Viste a minha ovelha?\" circle chase is a children's game with low challenge; not suited to Exploradores or to adults among themselves."
+  },
+  {
+   "external_id": "ATV-0648",
+   "expected_updated_at": "2026-11-10T10:43:19.051Z",
+   "age_groups": [
+    "cub_scouts",
+    "scouts",
+    "adventurers",
+    "rovers"
+   ],
+   "reason": "Slipper-passing circle game is a youth game, not an icebreaker leaders run among themselves; remove leaders."
+  },
+  {
+   "external_id": "ATV-0650",
+   "expected_updated_at": "2026-11-10T10:33:09.859Z",
+   "age_groups": [
+    "cub_scouts",
+    "scouts",
+    "adventurers",
+    "rovers"
+   ],
+   "reason": "Blindfolded voice-chase circle game is a youth game, not an adult training activity; remove leaders."
+  },
+  {
+   "external_id": "ATV-0652",
+   "expected_updated_at": "2026-11-10T10:46:59.361Z",
+   "age_groups": [
+    "cub_scouts",
+    "scouts",
+    "adventurers",
+    "rovers"
+   ],
+   "reason": "Plain tag energiser, consistent with Apanhada Cruzada and Apanhada com Coito; remove leaders."
+  },
+  {
+   "external_id": "ATV-0657",
+   "expected_updated_at": "2026-11-10T10:35:23.531Z",
+   "age_groups": [
+    "cub_scouts",
+    "scouts"
+   ],
+   "reason": "Pretend-animal circus (growling bears, croaking frogs) is childish framing for 14+ and adults."
+  },
+  {
+   "external_id": "ATV-0659",
+   "expected_updated_at": "2026-11-10T10:33:44.037Z",
+   "age_groups": [
+    "cub_scouts",
+    "scouts",
+    "adventurers",
+    "rovers"
+   ],
+   "reason": "Not a name game: players take camping-gear names and catch a spinning plate during a story; a youth game, remove leaders."
+  },
+  {
+   "external_id": "ATV-0663",
+   "expected_updated_at": "2026-11-10T10:47:23.877Z",
+   "age_groups": [
+    "cub_scouts",
+    "scouts",
+    "adventurers",
+    "rovers"
+   ],
+   "reason": "Pretend-kitten laughing game is a youth party game, not something leaders run among themselves; remove leaders."
+  },
+  {
+   "external_id": "ATV-0664",
+   "expected_updated_at": "2026-11-10T10:46:47.442Z",
+   "age_groups": [
+    "cub_scouts",
+    "scouts"
+   ],
+   "reason": "Solo shuttle race collecting potatoes is too low-challenge to engage Exploradores."
+  },
+  {
+   "external_id": "ATV-0665",
+   "expected_updated_at": "2026-11-10T10:39:32.562Z",
+   "age_groups": [
+    "scouts",
+    "adventurers",
+    "rovers"
+   ],
+   "reason": "Prisoner's base is a youth team game, not an icebreaker/team-building activity adults use among themselves."
+  },
+  {
+   "external_id": "ATV-0669",
+   "expected_updated_at": "2026-11-10T10:28:45.865Z",
+   "age_groups": [
+    "scouts",
+    "adventurers",
+    "rovers"
+   ],
+   "reason": "Throwing a staff through a rolling hoop is a skill game, not an adult-to-adult icebreaker or team-building activity."
+  },
+  {
+   "external_id": "ATV-0672",
+   "expected_updated_at": "2026-11-10T10:45:41.923Z",
+   "age_groups": [
+    "cub_scouts",
+    "scouts",
+    "adventurers",
+    "rovers"
+   ],
+   "reason": "Hand-slap reaction game is a youth game, consistent with other reaction games in this set; remove leaders."
+  },
+  {
+   "external_id": "ATV-0673",
+   "expected_updated_at": "2026-11-10T10:42:19.548Z",
+   "age_groups": [
+    "scouts",
+    "adventurers",
+    "rovers"
+   ],
+   "reason": "Blindfolded player touches faces with spoons: not a clear fit for Lobitos (spoons near eyes, needs close control), so do not add cub_scouts; not an adult-among-adults activity, remove leaders."
+  },
+  {
+   "external_id": "ATV-0674",
+   "expected_updated_at": "2026-11-10T10:44:40.679Z",
+   "age_groups": [
+    "scouts",
+    "adventurers",
+    "rovers"
+   ],
+   "reason": "Capture-the-sticks field game is a youth team game, not an adult-to-adult icebreaker or team-building activity."
+  },
+  {
+   "external_id": "ATV-0680",
+   "expected_updated_at": "2026-11-10T10:37:41.025Z",
+   "age_groups": [
+    "cub_scouts",
+    "scouts",
+    "adventurers",
+    "rovers"
+   ],
+   "reason": "Tree-identification quiz is a nature-skill activity for youth, not one adults use among themselves."
+  },
+  {
+   "external_id": "ATV-0681",
+   "expected_updated_at": "2026-11-10T10:37:15.728Z",
+   "age_groups": [
+    "cub_scouts",
+    "scouts",
+    "adventurers",
+    "rovers"
+   ],
+   "reason": "Balance race with a staff is a youth challenge, not an adult-to-adult icebreaker or team-building activity."
+  },
+  {
+   "external_id": "ATV-0685",
+   "expected_updated_at": "2026-11-10T10:46:19.095Z",
+   "age_groups": [
+    "cub_scouts",
+    "scouts"
+   ],
+   "reason": "Wolf, shepherd and sheep framing (\"Ovelhas, juntem-se\") is childish for Exploradores."
+  },
+  {
+   "external_id": "ATV-0694",
+   "expected_updated_at": "2026-11-10T10:43:33.944Z",
+   "age_groups": [
+    "cub_scouts",
+    "scouts",
+    "adventurers",
+    "rovers"
+   ],
+   "reason": "Remove leaders: a leaf-identification quiz for youth, not something adult leaders run among themselves."
+  },
+  {
+   "external_id": "ATV-0705",
+   "expected_updated_at": "2026-11-10T10:24:54.317Z",
+   "age_groups": [
+    "scouts",
+    "adventurers",
+    "rovers"
+   ],
+   "reason": "Physical force duels are a youth challenge, not an adult-to-adult icebreaker or team-building activity."
+  },
+  {
+   "external_id": "ATV-0706",
+   "expected_updated_at": "2026-11-10T10:40:56.210Z",
+   "age_groups": [
+    "scouts",
+    "adventurers",
+    "rovers"
+   ],
+   "reason": "Individual dexterity feats are a youth filler/challenge, not an adult-to-adult training or team-building activity."
+  },
+  {
+   "external_id": "ATV-0709",
+   "expected_updated_at": "2026-11-10T10:41:43.770Z",
+   "age_groups": [
+    "cub_scouts",
+    "scouts",
+    "adventurers",
+    "rovers"
+   ],
+   "reason": "Bean-bag board target game is a skill game, not an adult-to-adult icebreaker or team-building activity."
+  },
+  {
+   "external_id": "ATV-0715",
+   "expected_updated_at": "2026-11-10T10:34:18.287Z",
+   "age_groups": [
+    "scouts",
+    "adventurers",
+    "rovers"
+   ],
+   "reason": "Heavy-ball throwing contest is a sports activity for youth, not an adult-to-adult icebreaker or team-building activity."
+  },
+  {
+   "external_id": "ATV-0716",
+   "expected_updated_at": "2026-11-10T10:46:04.259Z",
+   "age_groups": [
+    "scouts",
+    "adventurers",
+    "rovers"
+   ],
+   "reason": "Team throwing game for youth; not an adult-to-adult icebreaker or team-building activity."
+  },
+  {
+   "external_id": "ATV-0717",
+   "expected_updated_at": "2026-11-10T10:23:08.546Z",
+   "age_groups": [
+    "scouts",
+    "adventurers",
+    "rovers"
+   ],
+   "reason": "Team ball sport for youth; not an adult-to-adult icebreaker or team-building activity."
+  },
+  {
+   "external_id": "ATV-0721",
+   "expected_updated_at": "2026-11-10T10:47:05.327Z",
+   "age_groups": [
+    "cub_scouts",
+    "scouts",
+    "adventurers",
+    "rovers"
+   ],
+   "reason": "Team ball game over a curtain for youth; not an adult-to-adult icebreaker or team-building activity."
+  },
+  {
+   "external_id": "ATV-0722",
+   "expected_updated_at": "2026-11-10T10:28:04.240Z",
+   "age_groups": [
+    "scouts",
+    "adventurers",
+    "rovers"
+   ],
+   "reason": "Dodgeball variant for youth; not an adult-to-adult icebreaker or team-building activity."
+  },
+  {
+   "external_id": "ATV-0723",
+   "expected_updated_at": "2026-11-10T10:45:03.417Z",
+   "age_groups": [
+    "scouts",
+    "adventurers",
+    "rovers"
+   ],
+   "reason": "Team fist-ball game for youth; not an adult-to-adult icebreaker or team-building activity."
+  },
+  {
+   "external_id": "ATV-0724",
+   "expected_updated_at": "2026-11-10T10:46:33.995Z",
+   "age_groups": [
+    "scouts",
+    "adventurers",
+    "rovers"
+   ],
+   "reason": "Fistball sport for youth; not an adult-to-adult icebreaker or team-building activity."
+  },
+  {
+   "external_id": "ATV-0727",
+   "expected_updated_at": "2026-11-10T10:40:32.173Z",
+   "age_groups": [
+    "cub_scouts",
+    "scouts"
+   ],
+   "reason": "Rolling a ball between two pins is very low challenge: patronising for 14+ and not an adult activity."
+  },
+  {
+   "external_id": "ATV-0728",
+   "expected_updated_at": "2026-11-10T10:31:20.019Z",
+   "age_groups": [
+    "scouts",
+    "adventurers",
+    "rovers"
+   ],
+   "reason": "Remove leaders: traditional stick game for youth, not used by adults among themselves."
+  },
+  {
+   "external_id": "ATV-0729",
+   "expected_updated_at": "2026-11-10T10:44:03.646Z",
+   "age_groups": [
+    "cub_scouts",
+    "scouts"
+   ],
+   "reason": "Very low-challenge aiming game; Exploradores would find it too simple."
+  },
+  {
+   "external_id": "ATV-0731",
+   "expected_updated_at": "2026-11-10T10:40:03.890Z",
+   "age_groups": [
+    "scouts",
+    "adventurers",
+    "rovers"
+   ],
+   "reason": "Remove leaders: a throwing race, not an adult team-building or training activity."
+  },
+  {
+   "external_id": "ATV-0732",
+   "expected_updated_at": "2026-11-10T10:40:18.766Z",
+   "age_groups": [
+    "scouts",
+    "adventurers",
+    "rovers"
+   ],
+   "reason": "Remove leaders: a tetherball duel for youth, not used by adults among themselves."
+  },
+  {
+   "external_id": "ATV-0733",
+   "expected_updated_at": "2026-11-10T10:42:26.976Z",
+   "age_groups": [
+    "cub_scouts",
+    "scouts"
+   ],
+   "reason": "Traditional marble game with very low challenge; too simple for Exploradores."
+  },
+  {
+   "external_id": "ATV-0734",
+   "expected_updated_at": "2026-11-10T10:43:04.166Z",
+   "age_groups": [
+    "scouts",
+    "adventurers",
+    "rovers"
+   ],
+   "reason": "Remove leaders: a sport game, not an adult icebreaker, team-building or training activity."
+  },
+  {
+   "external_id": "ATV-0737",
+   "expected_updated_at": "2026-11-10T10:23:16.013Z",
+   "age_groups": [
+    "cub_scouts",
+    "scouts",
+    "adventurers",
+    "rovers"
+   ],
+   "reason": "Remove leaders: a campfire mime dance for youth, not something adults run among themselves."
+  },
+  {
+   "external_id": "ATV-0738",
+   "expected_updated_at": "2026-11-10T10:25:01.890Z",
+   "age_groups": [
+    "scouts",
+    "adventurers",
+    "rovers"
+   ],
+   "reason": "Remove leaders: an observation exercise for youth; leaders mastering it to run it is not enough."
+  },
+  {
+   "external_id": "ATV-0739",
+   "expected_updated_at": "2026-11-10T10:25:24.689Z",
+   "age_groups": [
+    "scouts",
+    "adventurers",
+    "rovers"
+   ],
+   "reason": "Remove leaders: a tracking wide game for youth."
+  },
+  {
+   "external_id": "ATV-0740",
+   "expected_updated_at": "2026-11-10T10:27:45.018Z",
+   "age_groups": [
+    "scouts",
+    "adventurers",
+    "rovers"
+   ],
+   "reason": "Remove leaders: a canoe tag game for youth."
+  },
+  {
+   "external_id": "ATV-0741",
+   "expected_updated_at": "2026-11-10T10:24:33.384Z",
+   "age_groups": [
+    "scouts",
+    "adventurers",
+    "rovers"
+   ],
+   "reason": "Remove leaders: a navigation exercise for youth; skills leaders must master are not enough."
+  },
+  {
+   "external_id": "ATV-0742",
+   "expected_updated_at": "2026-11-10T10:23:42.749Z",
+   "age_groups": [
+    "cub_scouts",
+    "scouts",
+    "adventurers",
+    "rovers"
+   ],
+   "reason": "Remove leaders: an eyesight/observation test for youth."
+  },
+  {
+   "external_id": "ATV-0743",
+   "expected_updated_at": "2026-11-10T10:27:00.622Z",
+   "age_groups": [
+    "scouts",
+    "adventurers",
+    "rovers"
+   ],
+   "reason": "Remove leaders: a padded-stick duel for youth."
+  },
+  {
+   "external_id": "ATV-0744",
+   "expected_updated_at": "2026-11-10T10:28:26.591Z",
+   "age_groups": [
+    "cub_scouts",
+    "scouts",
+    "adventurers",
+    "rovers"
+   ],
+   "reason": "Remove leaders: a serão imitation game for youth, not an adult team activity."
+  },
+  {
+   "external_id": "ATV-0745",
+   "expected_updated_at": "2026-11-10T10:22:46.267Z",
+   "age_groups": [
+    "cub_scouts",
+    "scouts",
+    "adventurers",
+    "rovers"
+   ],
+   "reason": "Remove leaders: a party game for youth."
+  },
+  {
+   "external_id": "ATV-0746",
+   "expected_updated_at": "2026-11-10T10:26:12.302Z",
+   "age_groups": [
+    "cub_scouts",
+    "scouts",
+    "adventurers"
+   ],
+   "reason": "An I-spy style travel pastime: too light for Caminheiros and not an adult activity."
+  },
+  {
+   "external_id": "ATV-0747",
+   "expected_updated_at": "2026-11-10T10:29:08.066Z",
+   "age_groups": [
+    "cub_scouts",
+    "scouts",
+    "adventurers",
+    "rovers"
+   ],
+   "reason": "Remove leaders: a campfire performance for youth."
+  },
+  {
+   "external_id": "ATV-0748",
+   "expected_updated_at": "2026-11-10T10:32:49.169Z",
+   "age_groups": [
+    "scouts",
+    "adventurers",
+    "rovers"
+   ],
+   "reason": "Remove leaders: a physical partner race for youth."
+  },
+  {
+   "external_id": "ATV-0749",
+   "expected_updated_at": "2026-11-10T10:26:03.388Z",
+   "age_groups": [
+    "scouts",
+    "adventurers",
+    "rovers"
+   ],
+   "reason": "Remove leaders: a wheelbarrow wrestling game for youth."
+  },
+  {
+   "external_id": "ATV-0751",
+   "expected_updated_at": "2026-11-10T10:37:03.802Z",
+   "age_groups": [
+    "cub_scouts",
+    "scouts",
+    "adventurers",
+    "rovers"
+   ],
+   "reason": "Remove leaders: a dodgeball-type game for youth."
+  },
+  {
+   "external_id": "ATV-0752",
+   "expected_updated_at": "2026-11-10T10:24:24.442Z",
+   "age_groups": [
+    "cub_scouts",
+    "scouts",
+    "adventurers",
+    "rovers"
+   ],
+   "reason": "Remove leaders: a wide game for youth."
+  },
+  {
+   "external_id": "ATV-0753",
+   "expected_updated_at": "2026-11-10T10:37:29.145Z",
+   "age_groups": [
+    "scouts",
+    "adventurers",
+    "rovers"
+   ],
+   "reason": "Remove leaders: a reflex duel for youth."
+  },
+  {
+   "external_id": "ATV-0754",
+   "expected_updated_at": "2026-11-10T10:38:40.521Z",
+   "age_groups": [
+    "scouts",
+    "adventurers",
+    "rovers"
+   ],
+   "reason": "Remove leaders: a balance stunt for youth."
+  },
+  {
+   "external_id": "ATV-0755",
+   "expected_updated_at": "2026-11-10T10:39:02.772Z",
+   "age_groups": [
+    "scouts",
+    "adventurers",
+    "rovers"
+   ],
+   "reason": "Remove leaders: a balance duel for youth."
+  },
+  {
+   "external_id": "ATV-0756",
+   "expected_updated_at": "2026-11-10T10:30:59.235Z",
+   "age_groups": [
+    "scouts",
+    "adventurers",
+    "rovers"
+   ],
+   "reason": "Remove leaders: a squat race for youth."
+  },
+  {
+   "external_id": "ATV-0758",
+   "expected_updated_at": "2026-11-10T10:23:32.351Z",
+   "age_groups": [
+    "scouts",
+    "adventurers",
+    "rovers"
+   ],
+   "reason": "Remove leaders: water games for youth."
+  },
+  {
+   "external_id": "ATV-0759",
+   "expected_updated_at": "2026-11-10T10:30:20.596Z",
+   "age_groups": [
+    "scouts",
+    "adventurers",
+    "rovers",
+    "leaders"
+   ],
+   "reason": "Remove Lobitos: blindfolded feeding of small pieces is a choking risk beyond their age."
+  },
+  {
+   "external_id": "ATV-0760",
+   "expected_updated_at": "2026-11-10T10:29:02.117Z",
+   "age_groups": [
+    "cub_scouts",
+    "scouts",
+    "adventurers",
+    "rovers"
+   ],
+   "reason": "Remove leaders: a cutting race for youth."
+  },
+  {
+   "external_id": "ATV-0761",
+   "expected_updated_at": "2026-11-10T10:38:18.206Z",
+   "age_groups": [
+    "scouts",
+    "adventurers",
+    "rovers"
+   ],
+   "reason": "Remove leaders: a balance challenge for youth, not an adult team activity."
+  },
+  {
+   "external_id": "ATV-0762",
+   "expected_updated_at": "2026-11-10T10:35:36.839Z",
+   "age_groups": [
+    "cub_scouts",
+    "scouts",
+    "adventurers",
+    "rovers"
+   ],
+   "reason": "Remove leaders: a threading race for youth."
+  },
+  {
+   "external_id": "ATV-0763",
+   "expected_updated_at": "2026-11-10T10:31:36.283Z",
+   "age_groups": [
+    "scouts",
+    "adventurers",
+    "rovers"
+   ],
+   "reason": "Remove leaders: a sewing skill contest for youth; leaders mastering the skill is not enough."
+  },
+  {
+   "external_id": "ATV-0766",
+   "expected_updated_at": "2026-11-10T10:25:15.555Z",
+   "age_groups": [
+    "adventurers",
+    "rovers"
+   ],
+   "reason": "Remove leaders: a knowledge quiz, not an adult icebreaker, team-building or training activity."
+  },
+  {
+   "external_id": "ATV-0767",
+   "expected_updated_at": "2026-11-10T10:34:31.673Z",
+   "age_groups": [
+    "scouts",
+    "adventurers",
+    "rovers"
+   ],
+   "reason": "Remove leaders: a recognition quiz for youth."
+  },
+  {
+   "external_id": "ATV-0768",
+   "expected_updated_at": "2026-11-10T10:33:23.239Z",
+   "age_groups": [
+    "cub_scouts",
+    "scouts",
+    "adventurers",
+    "rovers"
+   ],
+   "reason": "Remove leaders: a KIM memory game for youth."
+  },
+  {
+   "external_id": "ATV-0769",
+   "expected_updated_at": "2026-11-10T10:33:57.411Z",
+   "age_groups": [
+    "scouts",
+    "adventurers",
+    "rovers"
+   ],
+   "reason": "Remove Lobitos: recognising countries by outline and matching capitals needs geography knowledge most 6-10 year olds lack."
+  },
+  {
+   "external_id": "ATV-0771",
+   "expected_updated_at": "2026-11-10T10:36:08.099Z",
+   "age_groups": [
+    "cub_scouts",
+    "scouts",
+    "adventurers",
+    "rovers"
+   ],
+   "reason": "Remove leaders: a party relay with faces on the floor, for youth."
+  },
+  {
+   "external_id": "ATV-0772",
+   "expected_updated_at": "2026-11-10T10:35:04.257Z",
+   "age_groups": [
+    "cub_scouts",
+    "scouts",
+    "adventurers",
+    "rovers"
+   ],
+   "reason": "Remove leaders: a tag game for youth."
+  },
+  {
+   "external_id": "ATV-0775",
+   "expected_updated_at": "2026-11-10T10:27:37.618Z",
+   "age_groups": [
+    "cub_scouts",
+    "scouts",
+    "adventurers",
+    "rovers"
+   ],
+   "reason": "Remove leaders: a relay race for youth."
+  },
+  {
+   "external_id": "ATV-0776",
+   "expected_updated_at": "2026-11-10T10:23:35.220Z",
+   "age_groups": [
+    "scouts",
+    "adventurers",
+    "rovers"
+   ],
+   "reason": "Remove leaders: a wide game for youth."
+  },
+  {
+   "external_id": "ATV-0777",
+   "expected_updated_at": "2026-11-10T10:24:25.956Z",
+   "age_groups": [
+    "scouts",
+    "adventurers",
+    "rovers"
+   ],
+   "reason": "Remove leaders: an individual field-skills contest for youth; skills leaders must master are not enough."
+  },
+  {
+   "external_id": "ATV-0778",
+   "expected_updated_at": "2026-11-10T10:26:04.865Z",
+   "age_groups": [
+    "scouts",
+    "adventurers",
+    "rovers"
+   ],
+   "reason": "Remove leaders: a fire and tool skills contest for youth; skills leaders must master are not enough."
+  },
+  {
+   "external_id": "ATV-0780",
+   "expected_updated_at": "2026-11-10T10:26:53.156Z",
+   "age_groups": [
+    "cub_scouts",
+    "scouts",
+    "adventurers",
+    "rovers"
+   ],
+   "reason": "Remove leaders: a serão trick shown to youth, not an adult team activity."
+  },
+  {
+   "external_id": "ATV-0783",
+   "expected_updated_at": "2026-11-10T10:24:02.203Z",
+   "age_groups": [
+    "cub_scouts"
+   ],
+   "reason": "A pure chance pencil game with simple sums: too simple for Escoteiros (10-14)."
+  },
+  {
+   "external_id": "ATV-0784",
+   "expected_updated_at": "2026-11-10T10:28:02.760Z",
+   "age_groups": [
+    "cub_scouts",
+    "scouts"
+   ],
+   "reason": "Remove leaders: a children's ring-guessing game, not used by adults among themselves."
+  },
+  {
+   "external_id": "ATV-0789",
+   "expected_updated_at": "2026-11-10T10:25:42.492Z",
+   "age_groups": [
+    "scouts",
+    "adventurers",
+    "rovers"
+   ],
+   "reason": "Remove leaders: a throwing game for youth."
+  },
+  {
+   "external_id": "ATV-0790",
+   "expected_updated_at": "2026-11-10T10:24:51.260Z",
+   "age_groups": [
+    "cub_scouts",
+    "scouts"
+   ],
+   "reason": "Very low-challenge button-flicking game; too simple for Exploradores."
+  },
+  {
+   "external_id": "ATV-0791",
+   "expected_updated_at": "2026-11-10T10:23:07.056Z",
+   "age_groups": [
+    "cub_scouts"
+   ],
+   "reason": "Childish role-play framing (good and bad angels, mother); patronising for Escoteiros."
+  },
+  {
+   "external_id": "ATV-0792",
+   "expected_updated_at": "2026-11-10T10:27:18.335Z",
+   "age_groups": [
+    "cub_scouts"
+   ],
+   "reason": "Childish make-believe framing (mother, witch, days of the week); patronising for Escoteiros."
+  },
+  {
+   "external_id": "ATV-0793",
+   "expected_updated_at": "2026-11-10T10:28:44.388Z",
+   "age_groups": [
+    "cub_scouts"
+   ],
+   "reason": "Childish make-believe framing (family and ghost); patronising for Escoteiros."
+  },
+  {
+   "external_id": "ATV-0794",
+   "expected_updated_at": "2026-11-10T10:28:54.767Z",
+   "age_groups": [
+    "cub_scouts",
+    "scouts"
+   ],
+   "reason": "Very low-challenge aiming game: too simple for Exploradores and not an adult activity."
+  },
+  {
+   "external_id": "ATV-0795",
+   "expected_updated_at": "2026-11-10T10:25:55.873Z",
+   "age_groups": [
+    "cub_scouts",
+    "scouts",
+    "adventurers",
+    "rovers"
+   ],
+   "reason": "Remove leaders: a tag game for youth."
+  },
+  {
+   "external_id": "ATV-0798",
+   "expected_updated_at": "2026-11-10T10:33:51.459Z",
+   "age_groups": [
+    "cub_scouts",
+    "scouts",
+    "adventurers"
+   ],
+   "reason": "Remove leaders: a tag game for youth."
+  },
+  {
+   "external_id": "ATV-0799",
+   "expected_updated_at": "2026-11-10T10:33:17.289Z",
+   "age_groups": [
+    "cub_scouts",
+    "scouts",
+    "adventurers",
+    "rovers"
+   ],
+   "reason": "Remove leaders: a blindfold catching game for youth."
+  },
+  {
+   "external_id": "ATV-0802",
+   "expected_updated_at": "2026-11-10T10:30:13.161Z",
+   "age_groups": [
+    "cub_scouts",
+    "scouts",
+    "adventurers",
+    "rovers"
+   ],
+   "reason": "Remove leaders: a schoolyard tag game for youth."
+  },
+  {
+   "external_id": "ATV-0803",
+   "expected_updated_at": "2026-11-10T10:36:30.362Z",
+   "age_groups": [
+    "cub_scouts",
+    "scouts",
+    "adventurers",
+    "rovers"
+   ],
+   "reason": "Remove leaders: a stone-skipping contest, not an adult team or training activity."
+  },
+  {
+   "external_id": "ATV-0804",
+   "expected_updated_at": "2026-11-10T10:28:13.172Z",
+   "age_groups": [
+    "cub_scouts",
+    "scouts",
+    "adventurers"
+   ],
+   "reason": "Remove leaders: a mime-and-chase game for youth."
+  },
+  {
+   "external_id": "ATV-0806",
+   "expected_updated_at": "2026-11-10T10:35:30.848Z",
+   "age_groups": [
+    "scouts",
+    "adventurers",
+    "rovers"
+   ],
+   "reason": "Remove leaders: a board game for youth, not an adult team or training activity."
+  },
+  {
+   "external_id": "ATV-0808",
+   "expected_updated_at": "2026-11-10T10:34:58.317Z",
+   "age_groups": [
+    "cub_scouts",
+    "scouts",
+    "adventurers"
+   ],
+   "reason": "Remove leaders: a children's guessing game."
+  },
+  {
+   "external_id": "ATV-0810",
+   "expected_updated_at": "2026-11-10T10:36:02.125Z",
+   "age_groups": [
+    "cub_scouts",
+    "scouts",
+    "adventurers",
+    "rovers"
+   ],
+   "reason": "Remove leaders: a hide-and-seek game for youth."
+  },
+  {
+   "external_id": "ATV-0811",
+   "expected_updated_at": "2026-11-10T10:37:48.461Z",
+   "age_groups": [
+    "scouts",
+    "adventurers",
+    "rovers"
+   ],
+   "reason": "Remove leaders: a board game for youth, not an adult team or training activity."
+  },
+  {
+   "external_id": "ATV-0814",
+   "expected_updated_at": "2026-11-10T10:25:06.396Z",
+   "age_groups": [
+    "cub_scouts",
+    "scouts",
+    "adventurers",
+    "rovers"
+   ],
+   "reason": "Remove leaders: a chase game for youth."
+  },
+  {
+   "external_id": "ATV-0815",
+   "expected_updated_at": "2026-11-10T10:27:30.201Z",
+   "age_groups": [
+    "cub_scouts",
+    "scouts",
+    "adventurers",
+    "rovers"
+   ],
+   "reason": "Children's/youth game, not an activity adult leaders would use among themselves (icebreaker, team-building, reflection, training)."
+  },
+  {
+   "external_id": "ATV-0817",
+   "expected_updated_at": "2026-11-10T10:32:06.082Z",
+   "age_groups": [
+    "cub_scouts",
+    "scouts",
+    "adventurers",
+    "rovers"
+   ],
+   "reason": "Stone-throwing aiming game for youth; not an activity adult leaders would use among themselves."
+  },
+  {
+   "external_id": "ATV-0819",
+   "expected_updated_at": "2026-11-10T10:29:34.684Z",
+   "age_groups": [
+    "cub_scouts",
+    "scouts",
+    "adventurers",
+    "rovers",
+    "leaders"
+   ],
+   "reason": "Simon-says warm-up already listed for Exploradores and Dirigentes; Caminheiros plainly missing."
+  },
+  {
+   "external_id": "ATV-0824",
+   "expected_updated_at": "2026-11-10T10:23:04.101Z",
+   "age_groups": [
+    "cub_scouts",
+    "scouts"
+   ],
+   "reason": "Bird-song imitation story game is childish for 14-17; fits Lobitos/Escoteiros."
+  },
+  {
+   "external_id": "ATV-0825",
+   "expected_updated_at": "2026-11-10T10:34:49.517Z",
+   "age_groups": [
+    "scouts",
+    "adventurers",
+    "rovers"
+   ],
+   "reason": "Blindfolded, dizzy player leaning over a lit candle is a burn risk for 6-10; and it is a party game, not an adult-to-adult activity."
+  },
+  {
+   "external_id": "ATV-0827",
+   "expected_updated_at": "2026-11-10T10:39:47.427Z",
+   "age_groups": [
+    "cub_scouts",
+    "scouts"
+   ],
+   "reason": "Ring-and-song children's party game; patronising for 14+ and not an adult activity."
+  },
+  {
+   "external_id": "ATV-0830",
+   "expected_updated_at": "2026-11-10T10:29:24.396Z",
+   "age_groups": [
+    "cub_scouts",
+    "scouts"
+   ],
+   "reason": "'Which animals fly' attention game is too childish and unchallenging for 14-17."
+  },
+  {
+   "external_id": "ATV-0835",
+   "expected_updated_at": "2026-11-10T10:40:17.269Z",
+   "age_groups": [
+    "cub_scouts",
+    "scouts",
+    "adventurers"
+   ],
+   "reason": "Light children's guessing game ('pus o meu filho...'); not an adult-to-adult icebreaker."
+  },
+  {
+   "external_id": "ATV-0840",
+   "expected_updated_at": "2026-11-10T10:33:42.554Z",
+   "age_groups": [
+    "cub_scouts",
+    "scouts",
+    "adventurers",
+    "rovers"
+   ],
+   "reason": "Competitive classroom-style recall quiz with seat ranking; not an adult-to-adult icebreaker or team-building activity."
+  },
+  {
+   "external_id": "ATV-0841",
+   "expected_updated_at": "2026-11-10T10:39:13.193Z",
+   "age_groups": [
+    "cub_scouts",
+    "scouts",
+    "adventurers",
+    "rovers"
+   ],
+   "reason": "Shadow-guessing party game for youth; not an activity adults use among themselves."
+  },
+  {
+   "external_id": "ATV-0852",
+   "expected_updated_at": "2026-11-10T10:24:49.746Z",
+   "age_groups": [
+    "scouts",
+    "adventurers"
+   ],
+   "reason": "Elimination spelling of long words (acantonamento, pioneirismo) is heavy reading/writing for 6-10."
+  },
+  {
+   "external_id": "ATV-0854",
+   "expected_updated_at": "2026-11-10T10:30:08.694Z",
+   "age_groups": [
+    "cub_scouts",
+    "scouts"
+   ],
+   "reason": "Pretend-fish chair game is childish framing; patronising for 14+ and not an adult activity."
+  },
+  {
+   "external_id": "ATV-0855",
+   "expected_updated_at": "2026-11-10T10:32:01.625Z",
+   "age_groups": [
+    "cub_scouts",
+    "scouts"
+   ],
+   "reason": "Baker/oven pretend chase with chanted dialogue is childish for 14-17."
+  },
+  {
+   "external_id": "ATV-0856",
+   "expected_updated_at": "2026-11-10T10:27:24.262Z",
+   "age_groups": [
+    "cub_scouts",
+    "scouts"
+   ],
+   "reason": "Sung dialogue with pretend crying is childish for 14-17, and body-pushing through hands is a contact concern with older mixed groups."
+  },
+  {
+   "external_id": "ATV-0857",
+   "expected_updated_at": "2026-11-10T10:31:24.378Z",
+   "age_groups": [
+    "cub_scouts",
+    "scouts"
+   ],
+   "reason": "Pretend-animal framing (meowing at the door, voice guessing) is childish for 14+, consistent with ATV-0827 A Varinha do Cego; not an adult activity."
+  },
+  {
+   "external_id": "ATV-0862",
+   "expected_updated_at": "2026-11-10T10:28:50.309Z",
+   "age_groups": [
+    "cub_scouts",
+    "scouts"
+   ],
+   "reason": "Blindfolded identification by touching arm/hair is childish in framing and raises touch concerns in mixed 14-17 groups."
+  },
+  {
+   "external_id": "ATV-0871",
+   "expected_updated_at": "2026-11-10T10:30:47.338Z",
+   "age_groups": [
+    "cub_scouts",
+    "scouts",
+    "adventurers",
+    "rovers"
+   ],
+   "reason": "Hand-shadow play is a youth activity, not one adults use among themselves."
+  },
+  {
+   "external_id": "ATV-0874",
+   "expected_updated_at": "2026-11-10T10:26:37.608Z",
+   "age_groups": [
+    "cub_scouts",
+    "scouts",
+    "adventurers",
+    "rovers"
+   ],
+   "reason": "String-figure game is a youth pastime, not an adult-to-adult activity."
+  },
+  {
+   "external_id": "ATV-0876",
+   "expected_updated_at": "2026-11-10T10:39:17.655Z",
+   "age_groups": [
+    "cub_scouts",
+    "scouts",
+    "adventurers"
+   ],
+   "reason": "Crouched relay race for youth (and strains adult knees/backs); not an adult-to-adult activity."
+  },
+  {
+   "external_id": "ATV-0878",
+   "expected_updated_at": "2026-11-10T10:33:47.010Z",
+   "age_groups": [
+    "cub_scouts",
+    "scouts",
+    "adventurers",
+    "rovers"
+   ],
+   "reason": "Science demonstration/trick for youth; not an adult-to-adult icebreaker or team-building activity."
+  },
+  {
+   "external_id": "ATV-0879",
+   "expected_updated_at": "2026-11-10T10:23:13.021Z",
+   "age_groups": [
+    "cub_scouts",
+    "scouts",
+    "adventurers",
+    "rovers"
+   ],
+   "reason": "Science demonstration/trick for youth; not an adult-to-adult icebreaker or team-building activity."
+  },
+  {
+   "external_id": "ATV-0881",
+   "expected_updated_at": "2026-11-10T10:36:53.333Z",
+   "age_groups": [
+    "scouts",
+    "adventurers",
+    "rovers"
+   ],
+   "reason": "Science demonstration/trick for youth; not an adult-to-adult icebreaker or team-building activity."
+  },
+  {
+   "external_id": "ATV-0882",
+   "expected_updated_at": "2026-11-10T10:29:30.233Z",
+   "age_groups": [
+    "cub_scouts",
+    "scouts",
+    "adventurers",
+    "rovers"
+   ],
+   "reason": "Science demonstration/trick for youth; not an adult-to-adult icebreaker or team-building activity."
+  },
+  {
+   "external_id": "ATV-0883",
+   "expected_updated_at": "2026-11-10T10:35:57.676Z",
+   "age_groups": [
+    "cub_scouts",
+    "scouts",
+    "adventurers",
+    "rovers"
+   ],
+   "reason": "Science demonstration/trick for youth; not an adult-to-adult icebreaker or team-building activity."
+  },
+  {
+   "external_id": "ATV-0884",
+   "expected_updated_at": "2026-11-10T10:25:49.914Z",
+   "age_groups": [
+    "cub_scouts",
+    "scouts",
+    "adventurers",
+    "rovers"
+   ],
+   "reason": "Science demonstration/trick for youth; not an adult-to-adult icebreaker or team-building activity."
+  },
+  {
+   "external_id": "ATV-0885",
+   "expected_updated_at": "2026-11-10T10:36:25.902Z",
+   "age_groups": [
+    "scouts",
+    "adventurers",
+    "rovers"
+   ],
+   "reason": "Binary number card trick is a youth maths/magic activity, same as the science tricks in this batch; not something adult leaders run among themselves, so leaders removed."
+  },
+  {
+   "external_id": "ATV-0886",
+   "expected_updated_at": "2026-11-10T10:28:08.706Z",
+   "age_groups": [
+    "scouts",
+    "adventurers",
+    "rovers"
+   ],
+   "reason": "Domino magic trick is a youth puzzle/trick, consistent with the other tricks in this batch; not an adult-to-adult energiser, so leaders removed."
+  },
+  {
+   "external_id": "ATV-0888",
+   "expected_updated_at": "2026-11-10T10:31:27.338Z",
+   "age_groups": [
+    "scouts",
+    "adventurers",
+    "rovers"
+   ],
+   "reason": "Youth technique workshop; mastering the skill to run it with youth does not qualify for the Dirigentes tag."
+  },
+  {
+   "external_id": "ATV-0889",
+   "expected_updated_at": "2026-11-10T10:38:36.117Z",
+   "age_groups": [
+    "scouts",
+    "adventurers",
+    "rovers"
+   ],
+   "reason": "Youth technique workshop; mastering the skill to run it with youth does not qualify for the Dirigentes tag."
+  },
+  {
+   "external_id": "ATV-0890",
+   "expected_updated_at": "2026-11-10T10:36:56.352Z",
+   "age_groups": [
+    "adventurers",
+    "rovers"
+   ],
+   "reason": "Youth technique workshop; mastering the skill to run it with youth does not qualify for the Dirigentes tag."
+  },
+  {
+   "external_id": "ATV-0891",
+   "expected_updated_at": "2026-11-10T10:32:04.601Z",
+   "age_groups": [
+    "scouts",
+    "adventurers",
+    "rovers"
+   ],
+   "reason": "Youth technique workshop; mastering the skill to run it with youth does not qualify for the Dirigentes tag."
+  },
+  {
+   "external_id": "ATV-0892",
+   "expected_updated_at": "2026-11-10T10:27:28.720Z",
+   "age_groups": [
+    "scouts",
+    "adventurers",
+    "rovers"
+   ],
+   "reason": "Youth technique workshop; mastering the skill to run it with youth does not qualify for the Dirigentes tag."
+  },
+  {
+   "external_id": "ATV-0893",
+   "expected_updated_at": "2026-11-10T10:36:00.640Z",
+   "age_groups": [
+    "scouts",
+    "adventurers",
+    "rovers"
+   ],
+   "reason": "Youth technique workshop; mastering the skill to run it with youth does not qualify for the Dirigentes tag."
+  },
+  {
+   "external_id": "ATV-0894",
+   "expected_updated_at": "2026-11-10T10:29:33.206Z",
+   "age_groups": [
+    "scouts",
+    "adventurers",
+    "rovers"
+   ],
+   "reason": "Youth technique workshop; mastering the skill to run it with youth does not qualify for the Dirigentes tag."
+  },
+  {
+   "external_id": "ATV-0895",
+   "expected_updated_at": "2026-11-10T10:23:22.012Z",
+   "age_groups": [
+    "scouts",
+    "adventurers",
+    "rovers"
+   ],
+   "reason": "Youth technique workshop; mastering the skill to run it with youth does not qualify for the Dirigentes tag."
+  },
+  {
+   "external_id": "ATV-0896",
+   "expected_updated_at": "2026-11-10T10:28:53.279Z",
+   "age_groups": [
+    "cub_scouts",
+    "scouts",
+    "adventurers",
+    "rovers"
+   ],
+   "reason": "Signalling game for youth; not an adult-to-adult activity."
+  },
+  {
+   "external_id": "ATV-0897",
+   "expected_updated_at": "2026-11-10T10:33:49.974Z",
+   "age_groups": [
+    "scouts",
+    "adventurers",
+    "rovers"
+   ],
+   "reason": "Youth technique workshop; mastering the skill to run it with youth does not qualify for the Dirigentes tag."
+  },
+  {
+   "external_id": "ATV-0898",
+   "expected_updated_at": "2026-11-10T10:38:12.269Z",
+   "age_groups": [
+    "scouts",
+    "adventurers",
+    "rovers"
+   ],
+   "reason": "Youth technique workshop; mastering the skill to run it with youth does not qualify for the Dirigentes tag."
+  },
+  {
+   "external_id": "ATV-0899",
+   "expected_updated_at": "2026-11-10T10:39:19.134Z",
+   "age_groups": [
+    "adventurers",
+    "rovers"
+   ],
+   "reason": "Youth camp-cooking activity; not an activity adult leaders use among themselves."
+  },
+  {
+   "external_id": "ATV-0900",
+   "expected_updated_at": "2026-11-10T10:30:50.325Z",
+   "age_groups": [
+    "adventurers",
+    "rovers"
+   ],
+   "reason": "Youth camp-cooking activity; not an activity adult leaders use among themselves."
+  },
+  {
+   "external_id": "ATV-0901",
+   "expected_updated_at": "2026-11-10T10:36:28.873Z",
+   "age_groups": [
+    "cub_scouts",
+    "scouts",
+    "adventurers",
+    "rovers"
+   ],
+   "reason": "Youth camp-cooking activity; not an activity adult leaders use among themselves."
+  },
+  {
+   "external_id": "ATV-0902",
+   "expected_updated_at": "2026-11-10T10:39:35.534Z",
+   "age_groups": [
+    "cub_scouts",
+    "scouts",
+    "adventurers",
+    "rovers"
+   ],
+   "reason": "Youth camp-cooking activity; not an activity adult leaders use among themselves."
+  },
+  {
+   "external_id": "ATV-0903",
+   "expected_updated_at": "2026-11-10T10:32:41.760Z",
+   "age_groups": [
+    "cub_scouts",
+    "scouts",
+    "adventurers",
+    "rovers"
+   ],
+   "reason": "Youth camp-cooking activity; not an activity adult leaders use among themselves."
+  },
+  {
+   "external_id": "ATV-0904",
+   "expected_updated_at": "2026-11-10T10:33:15.812Z",
+   "age_groups": [
+    "cub_scouts",
+    "scouts",
+    "adventurers",
+    "rovers"
+   ],
+   "reason": "Youth camp-cooking activity; not an activity adult leaders use among themselves."
+  },
+  {
+   "external_id": "ATV-0905",
+   "expected_updated_at": "2026-11-10T10:25:04.885Z",
+   "age_groups": [
+    "cub_scouts",
+    "scouts",
+    "adventurers",
+    "rovers"
+   ],
+   "reason": "Camp/woodcraft skill session for youth; adults mastering it to run it is not enough for the leaders tag. Lobitos kept: leader handles the embers and shovel."
+  },
+  {
+   "external_id": "ATV-0906",
+   "expected_updated_at": "2026-11-10T10:35:29.356Z",
+   "age_groups": [
+    "cub_scouts",
+    "scouts",
+    "adventurers",
+    "rovers"
+   ],
+   "reason": "Fire/science demo for youth; Activity is for youth, not something adult leaders would run among themselves (new leaders rule)."
+  },
+  {
+   "external_id": "ATV-0907",
+   "expected_updated_at": "2026-11-10T10:37:46.953Z",
+   "age_groups": [
+    "cub_scouts",
+    "scouts",
+    "adventurers",
+    "rovers"
+   ],
+   "reason": "Leaders removed (youth camp cooking). Lobitos kept: the leader can pre-cut the green sticks, as in Pao de Espeto (ATV-0901), and cooking on long sticks over embers is within their reach with supervision."
+  },
+  {
+   "external_id": "ATV-0908",
+   "expected_updated_at": "2026-11-10T10:28:11.679Z",
+   "age_groups": [
+    "scouts",
+    "adventurers",
+    "rovers"
+   ],
+   "reason": "Camp/woodcraft skill session for youth; adults mastering it to run it is not enough for the leaders tag."
+  },
+  {
+   "external_id": "ATV-0909",
+   "expected_updated_at": "2026-11-10T10:37:21.674Z",
+   "age_groups": [
+    "scouts",
+    "adventurers",
+    "rovers"
+   ],
+   "reason": "Camp/woodcraft skill session for youth; adults mastering it to run it is not enough for the leaders tag."
+  },
+  {
+   "external_id": "ATV-0910",
+   "expected_updated_at": "2026-11-10T10:34:56.837Z",
+   "age_groups": [
+    "cub_scouts",
+    "scouts",
+    "adventurers",
+    "rovers"
+   ],
+   "reason": "Camp/woodcraft skill session for youth; adults mastering it to run it is not enough for the leaders tag."
+  },
+  {
+   "external_id": "ATV-0911",
+   "expected_updated_at": "2026-11-10T10:26:42.550Z",
+   "age_groups": [
+    "scouts",
+    "adventurers",
+    "rovers"
+   ],
+   "reason": "Camp/woodcraft skill session for youth; adults mastering it to run it is not enough for the leaders tag."
+  },
+  {
+   "external_id": "ATV-0912",
+   "expected_updated_at": "2026-11-10T10:30:11.689Z",
+   "age_groups": [
+    "adventurers",
+    "rovers"
+   ],
+   "reason": "Camp/woodcraft skill session for youth; adults mastering it to run it is not enough for the leaders tag."
+  },
+  {
+   "external_id": "ATV-0913",
+   "expected_updated_at": "2026-11-10T10:38:58.410Z",
+   "age_groups": [
+    "adventurers",
+    "rovers"
+   ],
+   "reason": "Camp/woodcraft skill session for youth; adults mastering it to run it is not enough for the leaders tag."
+  },
+  {
+   "external_id": "ATV-0914",
+   "expected_updated_at": "2026-11-10T10:34:24.234Z",
+   "age_groups": [
+    "adventurers",
+    "rovers"
+   ],
+   "reason": "Camp/woodcraft skill session for youth; adults mastering it to run it is not enough for the leaders tag."
+  },
+  {
+   "external_id": "ATV-0915",
+   "expected_updated_at": "2026-11-10T10:24:14.028Z",
+   "age_groups": [
+    "adventurers",
+    "rovers"
+   ],
+   "reason": "Camp/woodcraft skill session for youth; adults mastering it to run it is not enough for the leaders tag."
+  },
+  {
+   "external_id": "ATV-0916",
+   "expected_updated_at": "2026-11-10T10:25:54.356Z",
+   "age_groups": [
+    "scouts",
+    "adventurers",
+    "rovers"
+   ],
+   "reason": "Camp/woodcraft skill session for youth; adults mastering it to run it is not enough for the leaders tag."
+  },
+  {
+   "external_id": "ATV-0918",
+   "expected_updated_at": "2026-11-10T10:26:40.633Z",
+   "age_groups": [
+    "cub_scouts",
+    "scouts",
+    "adventurers",
+    "rovers"
+   ],
+   "reason": "Children's/youth game, not an adult icebreaker or team-building tool; Activity is for youth, not something adult leaders would run among themselves (new leaders rule)."
+  },
+  {
+   "external_id": "ATV-0919",
+   "expected_updated_at": "2026-11-10T10:24:12.547Z",
+   "age_groups": [
+    "cub_scouts",
+    "scouts",
+    "adventurers",
+    "rovers"
+   ],
+   "reason": "Children's/youth game, not an adult icebreaker or team-building tool; Activity is for youth, not something adult leaders would run among themselves (new leaders rule)."
+  },
+  {
+   "external_id": "ATV-0920",
+   "expected_updated_at": "2026-11-10T10:30:48.828Z",
+   "age_groups": [
+    "scouts",
+    "adventurers",
+    "rovers"
+   ],
+   "reason": "Children's/youth game, not an adult icebreaker or team-building tool; Activity is for youth, not something adult leaders would run among themselves (new leaders rule)."
+  },
+  {
+   "external_id": "ATV-0922",
+   "expected_updated_at": "2026-11-10T10:37:20.181Z",
+   "age_groups": [
+    "scouts",
+    "adventurers",
+    "rovers"
+   ],
+   "reason": "Children's/youth game, not an adult icebreaker or team-building tool; Activity is for youth, not something adult leaders would run among themselves (new leaders rule)."
+  },
+  {
+   "external_id": "ATV-0923",
+   "expected_updated_at": "2026-11-10T10:36:27.384Z",
+   "age_groups": [
+    "cub_scouts",
+    "scouts",
+    "adventurers",
+    "rovers"
+   ],
+   "reason": "Children's/youth game, not an adult icebreaker or team-building tool; Activity is for youth, not something adult leaders would run among themselves (new leaders rule)."
+  },
+  {
+   "external_id": "ATV-0924",
+   "expected_updated_at": "2026-11-10T10:30:10.182Z",
+   "age_groups": [
+    "scouts",
+    "adventurers",
+    "rovers"
+   ],
+   "reason": "Youth gathering walk; Activity is for youth, not something adult leaders would run among themselves (new leaders rule)."
+  },
+  {
+   "external_id": "ATV-0925",
+   "expected_updated_at": "2026-11-10T10:32:03.115Z",
+   "age_groups": [
+    "cub_scouts",
+    "scouts",
+    "adventurers",
+    "rovers"
+   ],
+   "reason": "Gentle craft with LED lights plainly suits Lobitos; not an activity adults run among themselves."
+  },
+  {
+   "external_id": "ATV-0926",
+   "expected_updated_at": "2026-11-10T10:38:34.600Z",
+   "age_groups": [
+    "cub_scouts",
+    "scouts",
+    "adventurers",
+    "rovers"
+   ],
+   "reason": "Children's/youth game, not an adult icebreaker or team-building tool; Activity is for youth, not something adult leaders would run among themselves (new leaders rule)."
+  },
+  {
+   "external_id": "ATV-0927",
+   "expected_updated_at": "2026-11-10T10:27:27.237Z",
+   "age_groups": [
+    "cub_scouts",
+    "scouts"
+   ],
+   "reason": "Childish party game with very low challenge; patronising for 14+ and not an adult tool."
+  },
+  {
+   "external_id": "ATV-0928",
+   "expected_updated_at": "2026-11-10T10:29:31.720Z",
+   "age_groups": [
+    "scouts",
+    "adventurers",
+    "rovers"
+   ],
+   "reason": "Children's/youth game, not an adult icebreaker or team-building tool; Activity is for youth, not something adult leaders would run among themselves (new leaders rule)."
+  },
+  {
+   "external_id": "ATV-0929",
+   "expected_updated_at": "2026-11-10T10:35:27.879Z",
+   "age_groups": [
+    "scouts",
+    "adventurers",
+    "rovers"
+   ],
+   "reason": "Children's/youth game, not an adult icebreaker or team-building tool; Activity is for youth, not something adult leaders would run among themselves (new leaders rule)."
+  },
+  {
+   "external_id": "ATV-0930",
+   "expected_updated_at": "2026-11-10T10:25:52.884Z",
+   "age_groups": [
+    "cub_scouts",
+    "scouts"
+   ],
+   "reason": "Finger-puppet cards for little theatre: childish framing for 14+, not an adult tool."
+  },
+  {
+   "external_id": "ATV-0931",
+   "expected_updated_at": "2026-11-10T10:23:20.532Z",
+   "age_groups": [
+    "cub_scouts",
+    "scouts"
+   ],
+   "reason": "Childish party game with very low challenge; patronising for 14+ and not an adult tool."
+  },
+  {
+   "external_id": "ATV-0932",
+   "expected_updated_at": "2026-11-10T10:33:48.483Z",
+   "age_groups": [
+    "cub_scouts",
+    "scouts",
+    "adventurers"
+   ],
+   "reason": "Folk throwing game with queen/symbol framing; too light for Caminheiros, not an adult tool."
+  },
+  {
+   "external_id": "ATV-0933",
+   "expected_updated_at": "2026-11-10T10:32:40.275Z",
+   "age_groups": [
+    "cub_scouts",
+    "scouts",
+    "adventurers",
+    "rovers"
+   ],
+   "reason": "Children's/youth game, not an adult icebreaker or team-building tool; Activity is for youth, not something adult leaders would run among themselves (new leaders rule)."
+  },
+  {
+   "external_id": "ATV-0934",
+   "expected_updated_at": "2026-11-10T10:28:10.190Z",
+   "age_groups": [
+    "cub_scouts",
+    "scouts"
+   ],
+   "reason": "Childish party game with very low challenge; patronising for 14+ and not an adult tool."
+  },
+  {
+   "external_id": "ATV-0935",
+   "expected_updated_at": "2026-11-10T10:38:56.924Z",
+   "age_groups": [
+    "cub_scouts",
+    "scouts",
+    "adventurers"
+   ],
+   "reason": "Low-challenge party skill game; still fine up to Exploradores but too light for Caminheiros, not an adult tool."
+  },
+  {
+   "external_id": "ATV-0936",
+   "expected_updated_at": "2026-11-10T10:28:51.794Z",
+   "age_groups": [
+    "cub_scouts",
+    "scouts",
+    "adventurers"
+   ],
+   "reason": "Low-challenge party skill game; still fine up to Exploradores but too light for Caminheiros, not an adult tool."
+  },
+  {
+   "external_id": "ATV-0937",
+   "expected_updated_at": "2026-11-10T10:33:14.313Z",
+   "age_groups": [
+    "cub_scouts",
+    "scouts",
+    "adventurers"
+   ],
+   "reason": "Low-challenge party skill game; still fine up to Exploradores but too light for Caminheiros, not an adult tool."
+  },
+  {
+   "external_id": "ATV-0938",
+   "expected_updated_at": "2026-11-10T10:35:59.160Z",
+   "age_groups": [
+    "cub_scouts",
+    "scouts",
+    "adventurers",
+    "rovers"
+   ],
+   "reason": "Classic tin-can phone experiment plainly suits Lobitos (adult does nail and hammer); not for adults among themselves."
+  },
+  {
+   "external_id": "ATV-0939",
+   "expected_updated_at": "2026-11-10T10:36:54.836Z",
+   "age_groups": [
+    "cub_scouts",
+    "scouts",
+    "adventurers",
+    "rovers"
+   ],
+   "reason": "Camp/woodcraft skill session for youth; adults mastering it to run it is not enough for the leaders tag. Lobitos kept: long sticks at a distance, leader lights the fire."
+  },
+  {
+   "external_id": "ATV-0940",
+   "expected_updated_at": "2026-11-10T10:38:10.793Z",
+   "age_groups": [
+    "scouts",
+    "adventurers",
+    "rovers"
+   ],
+   "reason": "Camp/woodcraft skill session for youth; adults mastering it to run it is not enough for the leaders tag."
+  },
+  {
+   "external_id": "ATV-0941",
+   "expected_updated_at": "2026-11-10T10:31:25.869Z",
+   "age_groups": [
+    "scouts",
+    "adventurers",
+    "rovers"
+   ],
+   "reason": "Camp/woodcraft skill session for youth; adults mastering it to run it is not enough for the leaders tag."
+  },
+  {
+   "external_id": "ATV-0942",
+   "expected_updated_at": "2026-11-10T10:25:03.383Z",
+   "age_groups": [
+    "cub_scouts",
+    "scouts",
+    "adventurers",
+    "rovers"
+   ],
+   "reason": "Children's/youth game, not an adult icebreaker or team-building tool; Activity is for youth, not something adult leaders would run among themselves (new leaders rule)."
+  },
+  {
+   "external_id": "ATV-0943",
+   "expected_updated_at": "2026-11-10T10:37:45.468Z",
+   "age_groups": [
+    "cub_scouts",
+    "scouts",
+    "adventurers"
+   ],
+   "reason": "Low-challenge party skill game; still fine up to Exploradores but too light for Caminheiros, not an adult tool."
+  },
+  {
+   "external_id": "ATV-0961",
+   "expected_updated_at": "2026-11-10T10:41:39.315Z",
+   "age_groups": [
+    "scouts",
+    "adventurers",
+    "rovers"
+   ],
+   "reason": "Consent scenarios are classmate and peer situations (game invites, lending things, class photos) for young people; adults would not run this version among themselves."
+  },
+  {
+   "external_id": "ATV-0962",
+   "expected_updated_at": "2026-11-10T10:40:38.122Z",
+   "age_groups": [
+    "adventurers",
+    "rovers"
+   ],
+   "reason": "Bystander kit built on school/peer bullying scenarios ending in 'call an adult'; youth-framed like ATV-0970, not an adult leaders' session."
+  },
+  {
+   "external_id": "ATV-0966",
+   "expected_updated_at": "2026-11-10T10:39:54.863Z",
+   "age_groups": [
+    "adventurers",
+    "rovers"
+   ],
+   "reason": "Youth-focused topic (peer/dating/school situations); adult leaders would not run it among themselves."
+  },
+  {
+   "external_id": "ATV-0967",
+   "expected_updated_at": "2026-11-10T10:41:30.385Z",
+   "age_groups": [
+    "adventurers",
+    "rovers"
+   ],
+   "reason": "Youth-focused topic (peer/dating/school situations); adult leaders would not run it among themselves."
+  },
+  {
+   "external_id": "ATV-0968",
+   "expected_updated_at": "2026-11-10T10:36:09.593Z",
+   "age_groups": [
+    "adventurers",
+    "rovers"
+   ],
+   "reason": "Youth-focused topic (peer/dating/school situations); adult leaders would not run it among themselves."
+  },
+  {
+   "external_id": "ATV-0970",
+   "expected_updated_at": "2026-11-10T10:27:42.067Z",
+   "age_groups": [
+    "adventurers",
+    "rovers"
+   ],
+   "reason": "Youth-focused topic (peer/dating/school situations); adult leaders would not run it among themselves."
+  },
+  {
+   "external_id": "ATV-0971",
+   "expected_updated_at": "2026-11-10T10:39:04.264Z",
+   "age_groups": [
+    "adventurers",
+    "rovers"
+   ],
+   "reason": "Power/equality wheel applied to young people's own friendships and dating; same youth relationship topic as ATV-0967 and ATV-0972, so leaders removed."
+  },
+  {
+   "external_id": "ATV-0972",
+   "expected_updated_at": "2026-11-10T10:32:53.608Z",
+   "age_groups": [
+    "adventurers",
+    "rovers"
+   ],
+   "reason": "Youth-focused topic (peer/dating/school situations); adult leaders would not run it among themselves."
+  },
+  {
+   "external_id": "ATV-0973",
+   "expected_updated_at": "2026-11-10T10:26:09.322Z",
+   "age_groups": [
+    "adventurers",
+    "rovers"
+   ],
+   "reason": "Youth-focused topic (peer/dating/school situations); adult leaders would not run it among themselves."
+  },
+  {
+   "external_id": "ATV-0974",
+   "expected_updated_at": "2026-11-10T10:41:21.425Z",
+   "age_groups": [
+    "adventurers",
+    "rovers"
+   ],
+   "reason": "Youth-focused topic (peer/dating/school situations); adult leaders would not run it among themselves."
+  },
+  {
+   "external_id": "ATV-0984",
+   "expected_updated_at": "2026-11-10T10:26:21.244Z",
+   "age_groups": [
+    "adventurers",
+    "rovers"
+   ],
+   "reason": "Body-image and gender-pressure reflection aimed at young people (eating disorders, asking for help); youth topic, not an adult leaders' session among themselves."
+  },
+  {
+   "external_id": "ATV-0986",
+   "expected_updated_at": "2026-11-10T10:23:51.695Z",
+   "age_groups": [
+    "adventurers",
+    "rovers"
+   ],
+   "reason": "Youth-focused topic (peer/dating/school situations); adult leaders would not run it among themselves."
+  },
+  {
+   "external_id": "ATV-0988",
+   "expected_updated_at": "2026-11-10T10:35:47.287Z",
+   "age_groups": [
+    "scouts",
+    "adventurers",
+    "rovers"
+   ],
+   "reason": "Youth-focused topic (peer/dating/school situations); adult leaders would not run it among themselves."
+  },
+  {
+   "external_id": "ATV-0989",
+   "expected_updated_at": "2026-11-10T10:22:55.261Z",
+   "age_groups": [
+    "adventurers",
+    "rovers"
+   ],
+   "reason": "Youth-focused topic (peer/dating/school situations); adult leaders would not run it among themselves."
+  },
+  {
+   "external_id": "ATV-0990",
+   "expected_updated_at": "2026-11-10T10:25:33.572Z",
+   "age_groups": [
+    "adventurers",
+    "rovers"
+   ],
+   "reason": "Youth-focused topic (peer/dating/school situations); adult leaders would not run it among themselves."
+  },
+  {
+   "external_id": "ATV-0993",
+   "expected_updated_at": "2026-11-10T10:29:55.435Z",
+   "age_groups": [
+    "adventurers",
+    "rovers"
+   ],
+   "reason": "Sex-education collage and debate aimed at young people's own ideas of sexuality; youth programme content, not an adult leaders' session."
+  },
+  {
+   "external_id": "ATV-0994",
+   "expected_updated_at": "2026-11-10T10:33:00.925Z",
+   "age_groups": [
+    "adventurers",
+    "rovers"
+   ],
+   "reason": "Sexuality myths card game for young people's sex education; youth programme content, not an adult leaders' session."
+  },
+  {
+   "external_id": "ATV-0995",
+   "expected_updated_at": "2026-11-10T10:27:09.541Z",
+   "age_groups": [
+    "adventurers",
+    "rovers"
+   ],
+   "reason": "Biology quiz on reproduction designed as a youth learning session; not something adult leaders run among themselves."
+  },
+  {
+   "external_id": "ATV-0996",
+   "expected_updated_at": "2026-11-10T10:34:09.309Z",
+   "age_groups": [
+    "adventurers",
+    "rovers"
+   ],
+   "reason": "Theatre about the social circles of a pregnant teenager is youth sex-education content, not an adult leaders' session among themselves."
+  },
+  {
+   "external_id": "ATV-0997",
+   "expected_updated_at": "2026-11-10T10:25:21.668Z",
+   "age_groups": [
+    "adventurers",
+    "rovers"
+   ],
+   "reason": "Sex-education session aimed at young people's own sexuality; youth programme content, not an adult leaders' session among themselves."
+  },
+  {
+   "external_id": "ATV-0998",
+   "expected_updated_at": "2026-11-10T10:42:15.099Z",
+   "age_groups": [
+    "adventurers",
+    "rovers"
+   ],
+   "reason": "Sex-education session aimed at young people's own sexuality; youth programme content, not an adult leaders' session among themselves. Exploradores kept but flagged for admins."
+  },
+  {
+   "external_id": "ATV-1007",
+   "expected_updated_at": "2026-11-10T10:24:30.422Z",
+   "age_groups": [
+    "adventurers",
+    "rovers"
+   ],
+   "reason": "Healthy vs toxic relationships (including pleasure) for young people's own relationships, like ATV-0967/0972; not an adult leaders' session."
+  },
+  {
+   "external_id": "ATV-1012",
+   "expected_updated_at": "2026-11-10T10:26:57.646Z",
+   "age_groups": [
+    "adventurers",
+    "rovers"
+   ],
+   "reason": "Sexting and class peer pressure for young people; youth-specific topic, adults would not run it among themselves."
+  },
+  {
+   "external_id": "ATV-1013",
+   "expected_updated_at": "2026-11-10T10:26:10.801Z",
+   "age_groups": [
+    "adventurers",
+    "rovers"
+   ],
+   "reason": "Y-CARE peer support is built for young people helping a friend, same content as ATV-0968 (AR); fits Exploradores (families informed), but it is not an adult leaders' session."
+  },
+  {
+   "external_id": "ATV-1014",
+   "expected_updated_at": "2026-11-10T10:22:44.781Z",
+   "age_groups": [
+    "adventurers",
+    "rovers"
+   ],
+   "reason": "Bystander discussion fits Exploradores like the sibling GBV rows (families informed, video pre-viewed); framed for young people ('procurar um adulto'), so leaders removed as in ATV-0962."
+  },
+  {
+   "external_id": "ATV-1015",
+   "expected_updated_at": "2026-11-10T10:26:59.140Z",
+   "age_groups": [
+    "rovers"
+   ],
+   "reason": "Reading on young people's sexuality online; youth sex-education content like ATV-0997/0998, not an adult leaders' session (no explicit Dirigentes target, unlike ATV-0999)."
+  },
+  {
+   "external_id": "ATV-1017",
+   "expected_updated_at": "2026-11-10T10:28:36.951Z",
+   "age_groups": [
+    "scouts",
+    "adventurers",
+    "rovers",
+    "leaders"
+   ],
+   "reason": "Simple drawing icebreaker to music; Escoteiros (10-14) can clearly do it and enjoy it."
+  },
+  {
+   "external_id": "ATV-1020",
+   "expected_updated_at": "2026-11-10T10:34:43.588Z",
+   "age_groups": [
+    "cub_scouts",
+    "scouts",
+    "adventurers",
+    "rovers",
+    "leaders"
+   ],
+   "reason": "Fruit salad chair game is a classic Lobitos game; plainly suitable for 6-10."
+  },
+  {
+   "external_id": "ATV-1025",
+   "expected_updated_at": "2026-11-10T10:35:48.767Z",
+   "age_groups": [
+    "scouts",
+    "adventurers",
+    "rovers"
+   ],
+   "reason": "Adds Escoteiros (emotions barometer fits 10-14) but drops Dirigentes: youth-framed emotional-regulation exercise ('os jovens', 'falar com um adulto'), not something adult leaders run among themselves."
+  },
+  {
+   "external_id": "ATV-1028",
+   "expected_updated_at": "2026-11-10T10:24:43.806Z",
+   "age_groups": [
+    "scouts",
+    "adventurers",
+    "rovers",
+    "leaders"
+   ],
+   "reason": "Moving to music and naming emotions is easy and engaging for Escoteiros."
+  },
+  {
+   "external_id": "ATV-1032",
+   "expected_updated_at": "2026-11-10T10:36:17.054Z",
+   "age_groups": [
+    "scouts",
+    "adventurers",
+    "rovers"
+   ],
+   "reason": "Mime-and-chase team game for young people, not a team-building or training activity adults use among themselves."
+  },
+  {
+   "external_id": "ATV-1035",
+   "expected_updated_at": "2026-11-10T10:39:44.439Z",
+   "age_groups": [
+    "adventurers",
+    "rovers"
+   ],
+   "reason": "Dirigentes removed: school-class framing ('turma', facilitator picks young people for the jury); a youth participation simulation, not an adult leaders' session."
+  },
+  {
+   "external_id": "ATV-1037",
+   "expected_updated_at": "2026-11-10T10:37:11.253Z",
+   "age_groups": [
+    "adventurers",
+    "rovers"
+   ],
+   "reason": "Life-skills exercise about a fictional young person's day, responsibilities and mood; aimed at youth, not adults among themselves."
+  },
+  {
+   "external_id": "ATV-1038",
+   "expected_updated_at": "2026-11-10T10:29:56.920Z",
+   "age_groups": [
+    "adventurers",
+    "rovers"
+   ],
+   "reason": "Dirigentes removed: young people assess their learning environment and design their ideal sede; youth participation exercise, not for adults among themselves."
+  },
+  {
+   "external_id": "ATV-1040",
+   "expected_updated_at": "2026-11-10T10:34:10.806Z",
+   "age_groups": [
+    "adventurers",
+    "rovers"
+   ],
+   "reason": "Career orientation linking hobbies to professions is for young people choosing a path, not for adult leaders among themselves."
+  },
+  {
+   "external_id": "ATV-1041",
+   "expected_updated_at": "2026-11-10T10:22:56.754Z",
+   "age_groups": [
+    "scouts",
+    "adventurers",
+    "rovers"
+   ],
+   "reason": "Dirigentes removed: study/memorisation technique aimed at school subjects ('outras matérias'), a youth-specific topic."
+  },
+  {
+   "external_id": "ATV-1051",
+   "expected_updated_at": "2026-11-10T10:29:58.403Z",
+   "age_groups": [
+    "cub_scouts",
+    "scouts",
+    "adventurers",
+    "rovers",
+    "leaders"
+   ],
+   "reason": "Slow-motion race (last one wins) is safe and fun for Lobitos."
+  },
+  {
+   "external_id": "ATV-1054",
+   "expected_updated_at": "2026-11-10T10:31:14.104Z",
+   "age_groups": [
+    "cub_scouts",
+    "scouts",
+    "adventurers",
+    "rovers"
+   ],
+   "reason": "Adds Lobitos (classic pretend bear-and-lumberjacks game, safe on soft ground) and drops Dirigentes: children's game, not an adult leaders' activity."
+  },
+  {
+   "external_id": "ATV-1055",
+   "expected_updated_at": "2026-11-10T10:35:17.582Z",
+   "age_groups": [
+    "cub_scouts",
+    "scouts",
+    "adventurers",
+    "rovers",
+    "leaders"
+   ],
+   "reason": "Imaginary sword strokes answered by crouching/jumping: simple, contact-free, plainly suitable for Lobitos."
+  },
+  {
+   "external_id": "ATV-1057",
+   "expected_updated_at": "2026-11-10T10:38:27.119Z",
+   "age_groups": [
+    "cub_scouts",
+    "scouts",
+    "adventurers",
+    "rovers"
+   ],
+   "reason": "Adds Lobitos (classic tag game in rows of three) and drops Dirigentes: children's chase game, not an adult leaders' activity."
+  },
+  {
+   "external_id": "ATV-1058",
+   "expected_updated_at": "2026-11-10T10:39:29.581Z",
+   "age_groups": [
+    "cub_scouts",
+    "scouts",
+    "adventurers",
+    "rovers"
+   ],
+   "reason": "Adds Lobitos (cartoon cat-and-dog tag) and drops Dirigentes: children's chase game with barking, not an adult leaders' activity."
+  },
+  {
+   "external_id": "ATV-1082",
+   "expected_updated_at": "2026-11-10T10:24:45.276Z",
+   "age_groups": [
+    "rovers",
+    "leaders"
+   ],
+   "reason": "Simulates drug-induced disinhibition (\"mostram o que desejam\", \"exageram\"); with 14-17 the risk of sexualised or humiliating behaviour is too high (SfH). Keep for Caminheiros and Dirigentes with an experienced facilitator."
+  },
+  {
+   "external_id": "ATV-1083",
+   "expected_updated_at": "2026-11-10T10:29:19.909Z",
+   "age_groups": [
+    "scouts",
+    "adventurers",
+    "rovers",
+    "leaders"
+   ],
+   "reason": "Winking-murderer deduction game is a classic with 10-14; theme and observation challenge fit Escoteiros."
+  }
+ ]
+}

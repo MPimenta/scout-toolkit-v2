@@ -129,7 +129,7 @@ describe('parseActivityWrite', () => {
     );
 
     it('rejects unknown enum values', () => {
-      expect(parseActivityWrite({ ...valid, age_groups: ['wizards'] })).toBe('Valor inválido para secção');
+      expect(parseActivityWrite({ ...valid, age_groups: ['wizards'] })).toBe('Valor inválido para divisão');
     });
 
     it('ignores the removed activity_type_ids field', () => {

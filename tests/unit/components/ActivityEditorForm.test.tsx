@@ -24,7 +24,12 @@ const taxonomies: Record<string, unknown> = {
     ],
   },
   '/api/taxonomies/sdgs': { sdgs: [{ id: 'sdg-3', number: 3, name: 'Saúde de Qualidade' }] },
-  '/api/taxonomies/challenges': { challenges: [{ id: 'ch-1', code: 'EVAS-B', title: 'Participa em 3 jogos.', age_group: 'scouts', type: { code: 'EVAS', name: 'Estilo de Vida' } }] },
+  '/api/taxonomies/challenges': {
+    challenges: [
+      { id: 'ch-1', code: 'EVAS-B', title: 'Participa em 3 jogos.', age_group: 'scouts', type: { code: 'EVAS', name: 'Estilo de Vida' } },
+      { id: 'ch-2', code: 'VE-O', title: 'Participa num ciclo de planificação.', age_group: 'rovers', type: { code: 'VE', name: 'Vida em Equipa' } },
+    ],
+  },
   '/api/taxonomies/activity-sources': { activity_sources: [{ id: 'src-1', name: 'Online Scout Manager' }] },
 };
 
@@ -89,6 +94,18 @@ describe('ActivityEditorForm', () => {
     await waitFor(() => expect(screen.getByTestId('objectives-rovers')).toBeInTheDocument());
     expect(screen.queryByTestId('objectives-leaders')).not.toBeInTheDocument();
     expect(screen.getByText(/Os Dirigentes não têm objetivos educativos/)).toBeInTheDocument();
+  });
+
+  it('offers only the desafios of the selected divisions, and drops them with their division', async () => {
+    render(<ActivityEditorForm action="/api/admin/activities" submitLabel="Criar" defaults={{ age_groups: ['scouts', 'rovers'], challenge_ids: ['ch-2'] }} />);
+    fireEvent.click(screen.getByRole('button', { name: '6. Desafios' }));
+    await waitFor(() => expect(screen.getByText('VE-O')).toBeInTheDocument());
+    expect(screen.getByText('EVAS-B')).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: '1. Essencial' }));
+    fireEvent.click(screen.getAllByRole('checkbox', { name: /Caminheiros/ })[0]!);
+    fireEvent.click(screen.getByRole('button', { name: '6. Desafios' }));
+    expect(screen.queryByText('VE-O')).not.toBeInTheDocument();
+    expect(screen.getByText('EVAS-B')).toBeInTheDocument();
   });
 
   it('sends objectives per division, SDG justifications and desafios', async () => {

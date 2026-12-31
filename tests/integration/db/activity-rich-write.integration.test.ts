@@ -82,7 +82,7 @@ describe('rich activity writes (DB)', () => {
 
   it('stores risks, per-division objectives with behaviours, SDG justifications, desafios and the source', async () => {
     const [source] = await db.select().from(activitySources).where(eq(activitySources.code, 'OSM'));
-    const [challenge] = await db.select().from(challenges).where(eq(challenges.code, 'EVAS-B'));
+    const [challenge] = await db.select().from(challenges).where(eq(challenges.code, 'EVAS-E'));
     const shared = await goalId('4S.2.2-3');
     const data = parsed({
       physical_risk_level: 'medium',
@@ -124,7 +124,7 @@ describe('rich activity writes (DB)', () => {
     expect(detail.educational_goals).toHaveLength(1);
     expect(detail.sdgs.find((sdg: { number: number }) => sdg.number === 3).justification).toBe('Mantém o corpo ativo');
     expect(detail.sdgs.find((sdg: { number: number }) => sdg.number === 17).justification).toBeNull();
-    expect(detail.challenges).toEqual([expect.objectContaining({ code: 'EVAS-B', type_code: 'EVAS' })]);
+    expect(detail.challenges).toEqual([expect.objectContaining({ code: 'EVAS-E', type_code: 'EVAS' })]);
   });
 
   it('rejects an objective that does not belong to its row division, naming its code', async () => {
@@ -184,6 +184,10 @@ describe('rich activity writes (DB)', () => {
 
     const unknownChallenge = parsed({ challenge_ids: ['00000000-0000-4000-8000-000000000002'] });
     expect(await verifyActivityExtras(unknownChallenge)).toBe('Desafio inválido');
+    const [lobitos] = await db.select().from(challenges).where(eq(challenges.code, 'EVAS-B'));
+    expect(await verifyActivityExtras(parsed({ challenge_ids: [lobitos!.id] }))).toBe(
+      'Os desafios EVAS-B não pertencem às divisões da atividade'
+    );
     const unknownSource = parsed({ source_id: '00000000-0000-4000-8000-000000000003' });
     expect(await verifyActivityExtras(unknownSource)).toBe('Fonte inválida');
   });

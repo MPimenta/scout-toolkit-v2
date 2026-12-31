@@ -8,7 +8,7 @@ Decisions already taken. Each line points to where it is recorded. Do not revers
 | 2 | Sign-in is **eAEP (Orgo) OAuth only**. Google sign-in was removed. | commit `b283fa9`, `src/lib/auth/orgo-provider.ts` |
 | 3 | Admins are promoted from the `ADMIN_EMAILS` list on their next sign-in; admins can "view as member" without losing the role. | `src/lib/auth/roles.ts`, spec `admin-access` |
 | 4 | **Portuguese is the default.** English and French translate the interface only (cookie switch, no URL prefix); catalogue text stays Portuguese. | `CLAUDE.md`, spec `locale`, `docs/translation-glossary.md` |
-| 5 | The **curated reference spreadsheet** is the definitive source for the catalogue and its reference values; it is loaded as a snapshot, repeatably, with a report of what did not match. | spec `reference-sheet-sync`, spec `catalogue-reference-values` |
+| 5 | The **curated reference spreadsheet** was the definitive source for the catalogue and its reference values, loaded as a snapshot with a report of what did not match. Superseded for activities by #17. | spec `reference-sheet-sync`, spec `catalogue-reference-values` |
 | 6 | Activities link to the AEP's **Matriz de Progresso Pessoal v1.1** (objectives per division and *desafios*), loaded as reference data. | specs `progress-matrix`, `activity-objectives`, `challenge-coverage` |
 | 7 | **OpenSpec is the working spec** for new work; `docs/planning.md` is the historical epic log. Finished changes go into `docs/release-notes.md`. | `openspec/project.md`, `docs/release-notes.md` |
 | 8 | **Hosting is Azure, on the AEP's infrastructure** (App Service, the AEP's PostgreSQL, Key Vault, Blob). Vercel and Neon are history. Production is provisioned but not live yet. | spec `azure-hosting`, `README.md`, change `migrate-production-to-azure` |
@@ -19,5 +19,6 @@ Decisions already taken. Each line points to where it is recorded. Do not revers
 | 13 | The **assisted reviewer only proposes**; admins accept or reject each proposal. Its rubric and safeguarding knowledge are versioned in the repo. | spec `activity-review-agent`, `src/lib/review/knowledge/` |
 | 14 | **Brand colours come only from the AEP brand** (`src/app/globals.css`); no invented tokens; WCAG 2.1 AA contrast. | `docs/brand-handoff.md`, spec `visual-system` |
 | 15 | Usage statistics are **pseudonymous**, first-party, kept 13 months, with an opt-out. | `docs/security.md`, spec `usage-tracking`, `/privacy` |
+| 17 | **The Preview database is the catalogue's source of truth** from December 2026; the activities sheet is archived. Reviewed edits ship as change sets in `catalogue/changes/`, applied to Preview only by the "Catalogue apply" workflow. **Dirigentes** carry no objectives or *desafios*: the Matriz has none for adults, so that division is a judgement on the activity alone. (maintainer, 2026-12-19) | `catalogue/README.md`, `src/lib/catalogue/change-set.ts` |
 
 Add a line here when a new product decision is taken, with the place it is recorded.
