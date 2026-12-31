@@ -19,10 +19,12 @@ import {
 } from '../../../drizzle/schema';
 import {
   AGE_GROUP_VALUES,
+  CHALLENGE_MATCH_VALUES,
   GROUP_SIZE_VALUES,
   LOCATION_VALUES,
   RISK_LEVEL_VALUES,
   type AgeGroupValue,
+  type ChallengeMatchValue,
   type GroupSizeValue,
   type LocationValue,
   type RiskLevelValue,
@@ -101,9 +103,38 @@ export type ActivityWrite = {
   sdgs?: SdgRow[];
   sdg_ids?: string[];
   challenge_ids?: string[];
+  /** Match type and note per desafio; a desafio in `challenge_ids` without an entry keeps what it had. */
+  challenge_links?: ChallengeLinkRow[];
 };
 
+export interface ChallengeLinkRow {
+  challenge_id: string;
+  match_type: ChallengeMatchValue | null;
+  note: string | null;
+}
+
+const CHALLENGE_NOTE_MAX = 400;
+
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+function parseChallengeLinks(value: unknown): ChallengeLinkRow[] | string {
+  if (!Array.isArray(value)) return 'Desafio inválido';
+  const out: ChallengeLinkRow[] = [];
+  for (const item of value) {
+    if (!item || typeof item !== 'object') return 'Desafio inválido';
+    const row = item as Record<string, unknown>;
+    if (typeof row['challenge_id'] !== 'string' || !UUID_RE.test(row['challenge_id'])) return 'Desafio inválido';
+    const matchType = row['match_type'] ?? null;
+    if (matchType !== null && !(CHALLENGE_MATCH_VALUES as readonly unknown[]).includes(matchType)) return 'Tipo de ligação ao desafio inválido';
+    const rawNote = row['note'] ?? null;
+    if (rawNote !== null && typeof rawNote !== 'string') return 'Nota do desafio inválida';
+    const note = typeof rawNote === 'string' && rawNote.trim() ? rawNote.trim() : null;
+    if (note && note.length > CHALLENGE_NOTE_MAX) return `A nota do desafio tem no máximo ${CHALLENGE_NOTE_MAX} caracteres`;
+    if (out.some((link) => link.challenge_id === row['challenge_id'])) continue;
+    out.push({ challenge_id: row['challenge_id'], match_type: matchType as ChallengeMatchValue | null, note });
+  }
+  return out;
+}
 
 /** Dedupes a list of enum strings; returns an error message when empty or invalid. */
 function parseEnumList<T extends string>(
@@ -307,6 +338,12 @@ function parseActivityExtras(
   } else {
     out.challenge_ids = [];
   }
+  if (body['challenge_links'] !== undefined) {
+    const links = parseChallengeLinks(body['challenge_links']);
+    if (typeof links === 'string') return links;
+    out.challenge_links = links;
+    for (const link of links) if (!out.challenge_ids.includes(link.challenge_id)) out.challenge_ids.push(link.challenge_id);
+  }
   return out;
 }
 
@@ -446,10 +483,22 @@ export async function replaceRelations(
       data.sdgs.map((row) => ({ activity_id: activityId, sdg_id: row.sdg_id, justification: row.justification }))
     );
   }
+  const previous = new Map(
+    (
+      await executor
+        .select({ challenge_id: activityChallenges.challenge_id, match_type: activityChallenges.match_type, note: activityChallenges.note })
+        .from(activityChallenges)
+        .where(eq(activityChallenges.activity_id, activityId))
+    ).map((row) => [row.challenge_id, row])
+  );
+  const given = new Map((data.challenge_links ?? []).map((link) => [link.challenge_id, link]));
   await executor.delete(activityChallenges).where(eq(activityChallenges.activity_id, activityId));
   if (data.challenge_ids?.length) {
     await executor.insert(activityChallenges).values(
-      data.challenge_ids.map((challenge_id) => ({ activity_id: activityId, challenge_id }))
+      data.challenge_ids.map((challenge_id) => {
+        const link = given.get(challenge_id) ?? previous.get(challenge_id);
+        return { activity_id: activityId, challenge_id, match_type: link?.match_type ?? null, note: link?.note ?? null };
+      })
     );
   }
 }

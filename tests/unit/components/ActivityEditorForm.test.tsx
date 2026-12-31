@@ -108,6 +108,16 @@ describe('ActivityEditorForm', () => {
     expect(screen.getByText('EVAS-B')).toBeInTheDocument();
   });
 
+  it('edits the match type and the note of a chosen desafio', async () => {
+    render(<ActivityEditorForm action="/api/admin/activities" submitLabel="Criar" defaults={{ age_groups: ['scouts'], challenge_ids: ['ch-1'] }} />);
+    fireEvent.click(screen.getByRole('button', { name: '6. Desafios' }));
+    const type = await screen.findByLabelText('Tipo de ligação EVAS-B');
+    fireEvent.change(type, { target: { value: 'session' } });
+    fireEvent.change(screen.getByLabelText('Nota para os dirigentes EVAS-B'), { target: { value: 'Conta como um dos 3 jogos' } });
+    expect(type).toHaveValue('session');
+    expect(screen.getByLabelText('Nota para os dirigentes EVAS-B')).toHaveValue('Conta como um dos 3 jogos');
+  });
+
   it('sends objectives per division, SDG justifications and desafios', async () => {
     render(
       <ActivityEditorForm
@@ -127,6 +137,7 @@ describe('ActivityEditorForm', () => {
           objectives: [{ goal_id: 'goal-scouts', age_group: 'scouts', behaviour: 'Partilha a vez' }],
           sdgs: [{ sdg_id: 'sdg-3', justification: 'Mantém o corpo ativo' }],
           challenge_ids: ['ch-1'],
+          challenge_links: [{ challenge_id: 'ch-1', match_type: 'part', note: 'Treina um jogo de sentidos' }],
           physical_risk_level: 'medium',
           physical_risk: 'Quedas',
         }}
@@ -142,6 +153,7 @@ describe('ActivityEditorForm', () => {
     expect(body.objectives).toEqual([{ goal_id: 'goal-scouts', age_group: 'scouts', behaviour: 'Partilha a vez' }]);
     expect(body.sdgs).toEqual([{ sdg_id: 'sdg-3', justification: 'Mantém o corpo ativo' }]);
     expect(body.challenge_ids).toEqual(['ch-1']);
+    expect(body.challenge_links).toEqual([{ challenge_id: 'ch-1', match_type: 'part', note: 'Treina um jogo de sentidos' }]);
     expect(body.physical_risk_level).toBe('medium');
     expect(body.physical_risk).toBe('Quedas');
     expect(body).toMatchObject({

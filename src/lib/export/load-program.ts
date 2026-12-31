@@ -97,7 +97,7 @@ export async function loadProgramForExport(programId: string): Promise<ProgramFo
   const goalsByActivity = new Map<string, Array<{ title: string; code: string }>>();
   const sdgsByActivity = new Map<string, Array<{ number: number; name: string; justification: string | null }>>();
   const objectivesByActivity = new Map<string, ProgramExportObjective[]>();
-  const challengesByActivity = new Map<string, Array<{ code: string; title: string }>>();
+  const challengesByActivity = new Map<string, Array<{ code: string; title: string; note: string | null }>>();
   const sourcesById = new Map<string, { name: string; url: string | null; license: string | null }>();
 
   if (activityIds.length > 0) {
@@ -137,14 +137,14 @@ export async function loadProgramForExport(programId: string): Promise<ProgramFo
     }
 
     const challengeRows = await db
-      .select({ activity_id: activityChallenges.activity_id, code: challenges.code, title: challenges.title })
+      .select({ activity_id: activityChallenges.activity_id, code: challenges.code, title: challenges.title, note: activityChallenges.note })
       .from(activityChallenges)
       .innerJoin(challenges, eq(activityChallenges.challenge_id, challenges.id))
       .where(inArray(activityChallenges.activity_id, activityIds))
       .orderBy(asc(challenges.code));
     for (const row of challengeRows) {
       const list = challengesByActivity.get(row.activity_id) ?? [];
-      list.push({ code: row.code, title: row.title });
+      list.push({ code: row.code, title: row.title, note: row.note });
       challengesByActivity.set(row.activity_id, list);
     }
 

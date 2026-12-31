@@ -6,7 +6,7 @@
  * a field that is absent stays as it is. Applying the same set twice changes nothing the second time.
  */
 import { z } from 'zod';
-import { AGE_GROUP_VALUES, RISK_LEVEL_VALUES } from '../../../drizzle/schema/category-values';
+import { AGE_GROUP_VALUES, CHALLENGE_MATCH_VALUES, RISK_LEVEL_VALUES } from '../../../drizzle/schema/category-values';
 
 export const ageGroupSchema = z.enum(AGE_GROUP_VALUES);
 
@@ -27,13 +27,33 @@ const risksSchema = z
   })
   .partial();
 
+const challengeCodeSchema = z.string().min(3).max(12);
+
+/**
+ * A desafio link. A bare code keeps the link's current match type and note (or none on a new link);
+ * the object form sets them.
+ */
+const challengeLinkSchema = z.union([
+  challengeCodeSchema,
+  z.object({
+    code: challengeCodeSchema,
+    match_type: z.enum(CHALLENGE_MATCH_VALUES),
+    note: z.string().min(1).max(400),
+  }),
+]);
+
+export type ChallengeLinkInput = z.infer<typeof challengeLinkSchema>;
+
+/** The code of a desafio link in either form. */
+export const challengeCode = (link: ChallengeLinkInput): string => (typeof link === 'string' ? link : link.code);
+
 export const changeSchema = z.object({
   external_id: z.string().regex(/^ATV-\d{4}$/),
   /** The activity's updated_at when the change was prepared; a later admin edit makes the change skip. */
   expected_updated_at: z.string().datetime().nullish(),
   age_groups: z.array(ageGroupSchema).min(1).optional(),
   objectives: z.array(objectiveSchema).optional(),
-  challenges: z.array(z.string().min(3).max(12)).optional(),
+  challenges: z.array(challengeLinkSchema).optional(),
   risks: risksSchema.optional(),
   reason: z.string().max(1500).optional(),
 });
@@ -95,7 +115,10 @@ export function validateChange(change: Change, currentAgeGroups: readonly AgeGro
     seen.add(key);
   }
   const divisionsForChallenges = new Set([...divisions].filter((d) => !DIVISIONS_WITHOUT_OBJECTIVES.has(d)));
-  for (const code of change.challenges ?? []) {
+  const seenChallenges = new Set<string>();
+  for (const code of (change.challenges ?? []).map(challengeCode)) {
+    if (seenChallenges.has(code)) errors.push(`desafio repetido ${code}`);
+    seenChallenges.add(code);
     const division = ref.challenges.get(code);
     if (!division) errors.push(`desafio desconhecido ${code}`);
     else if (!divisionsForChallenges.has(division as AgeGroup)) errors.push(`desafio ${code} é de ${division}, divisão que a atividade não tem`);

@@ -274,6 +274,10 @@ export interface ChallengeItem {
   integration_age_groups?: string[];
   age_group: string;
   type_name: string;
+  /** How the activity serves the desafio, judged by a reviewer; absent on older links. */
+  match_type?: 'complete' | 'session' | 'part' | 'objectives' | null;
+  /** Reviewer's note for the leader: what in the activity serves the desafio and what is still missing (Portuguese, as stored). */
+  note?: string | null;
   /** How much of the challenge the activity's objectives cover; only a partial coverage is labelled. */
   coverage?: {
     required: number;
@@ -281,6 +285,20 @@ export interface ChallengeItem {
     band: 'complete' | 'partial' | 'low';
     missing: { code: string; title: string }[];
   } | null;
+}
+
+const MATCH_ORDER: Record<string, number> = { complete: 0, session: 1, part: 2, objectives: 3 };
+const MATCH_LABEL = {
+  complete: 'activityDetail.challengeMatchComplete',
+  session: 'activityDetail.challengeMatchSession',
+  part: 'activityDetail.challengeMatchPart',
+  objectives: 'activityDetail.challengeMatchObjectives',
+} as const;
+
+/** One list, strongest first: desafios the activity can complete, then one session, one part, shared objectives only, then older links without a type. */
+export function sortChallengesByMatch<T extends Pick<ChallengeItem, 'match_type'>>(list: readonly T[]): T[] {
+  const rank = (c: T) => (c.match_type ? (MATCH_ORDER[c.match_type] ?? 4) : 4);
+  return [...list].sort((a, b) => rank(a) - rank(b));
 }
 
 export function ChallengeList({ challenges }: { challenges: ChallengeItem[] }) {
@@ -294,14 +312,26 @@ export function ChallengeList({ challenges }: { challenges: ChallengeItem[] }) {
         <section key={type} className="mb-3">
           <h3 className="text-sm font-bold text-primary">{type}</h3>
           <ul>
-            {challenges
-              .filter((challenge) => challenge.type_name === type)
+            {sortChallengesByMatch(challenges.filter((challenge) => challenge.type_name === type))
               .map((challenge) => (
                 <li key={challenge.id} className="flex flex-wrap items-start gap-2 border-t py-2 first:border-t-0">
                   <Badge variant="outline">{challenge.code}</Badge>
                   <DivisionPill ageGroup={challenge.age_group} code={divisionLabel(t, challenge.age_group)} labelOnly />
                   <div className="min-w-0 flex-1">
                     <span>{challenge.short_title || challenge.title}</span>
+                    {challenge.match_type && (
+                      <p className="mt-1">
+                        <Badge variant={challenge.match_type === 'complete' ? 'default' : 'secondary'} data-testid="challenge-match">
+                          {t(MATCH_LABEL[challenge.match_type])}
+                        </Badge>
+                      </p>
+                    )}
+                    {challenge.note && (
+                      <p className="mt-1 text-sm" data-testid="challenge-note">
+                        <span className="sr-only">{t('activityDetail.challengeLinkNote')}: </span>
+                        {challenge.note}
+                      </p>
+                    )}
                     {challenge.integration_age_groups && challenge.integration_age_groups.length > 0 && (
                       <p className="mt-1">
                         <Badge variant="secondary" data-testid="integration-badge">

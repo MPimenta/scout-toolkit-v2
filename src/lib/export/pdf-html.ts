@@ -38,7 +38,9 @@ function activityExtrasHtml(activity: ProgramExportActivity, labels: ExportLabel
     )
     .join('');
   const challenges = (activity.challenges ?? [])
-    .map((challenge) => `<li><strong>${escapeHtml(challenge.code)}</strong> ${escapeHtml(challenge.title)}</li>`)
+    .map((challenge) => `<li><strong>${escapeHtml(challenge.code)}</strong> ${escapeHtml(challenge.title)}${
+        challenge.note ? `<br><em>${escapeHtml(challenge.note)}</em>` : ''
+      }</li>`)
     .join('');
   const source = activity.source
     ? `<div class="activity-instructions"><strong>${labels.source}:</strong> ${escapeHtml(activity.source.name)}${

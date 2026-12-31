@@ -144,3 +144,30 @@ describe('parseActivityWrite', () => {
     });
   });
 });
+
+describe('parseActivityWrite: desafio links with match type and note', () => {
+  const challenge = '9c4f5071-3d4e-4f60-b182-3456789abcde';
+
+  it('keeps a match type and a trimmed note, and adds the desafio to challenge_ids', () => {
+    const parsed = parseActivityWrite({ ...valid, challenge_links: [{ challenge_id: challenge, match_type: 'session', note: '  Conta como uma sessão.  ' }] });
+    expect(parsed).toMatchObject({
+      challenge_ids: [challenge],
+      challenge_links: [{ challenge_id: challenge, match_type: 'session', note: 'Conta como uma sessão.' }],
+    });
+  });
+
+  it('stores an empty note as null and accepts a link without a type', () => {
+    expect(parseActivityWrite({ ...valid, challenge_ids: [challenge], challenge_links: [{ challenge_id: challenge, match_type: null, note: '  ' }] })).toMatchObject({
+      challenge_ids: [challenge],
+      challenge_links: [{ challenge_id: challenge, match_type: null, note: null }],
+    });
+  });
+
+  it('rejects an unknown match type, a malformed id and a note over 400 characters', () => {
+    expect(parseActivityWrite({ ...valid, challenge_links: [{ challenge_id: challenge, match_type: 'most', note: null }] })).toBe(
+      'Tipo de ligação ao desafio inválido'
+    );
+    expect(parseActivityWrite({ ...valid, challenge_links: [{ challenge_id: 'x', match_type: 'part', note: null }] })).toBe('Desafio inválido');
+    expect(parseActivityWrite({ ...valid, challenge_links: [{ challenge_id: challenge, match_type: 'part', note: 'a'.repeat(401) }] })).toMatch(/400/);
+  });
+});

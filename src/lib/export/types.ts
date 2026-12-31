@@ -42,7 +42,7 @@ export type ProgramExportActivity = {
   physicalRisk?: ProgramExportRisk;
   psychologicalRisk?: ProgramExportRisk;
   objectives?: ProgramExportObjective[];
-  challenges?: Array<{ code: string; title: string }>;
+  challenges?: Array<{ code: string; title: string; note?: string | null }>;
   source?: { name: string; url: string | null; license: string | null } | null;
 };
 
