@@ -1,16 +1,15 @@
 name: Deploy
 
 # Builds the container image and deploys it to Azure App Service (openspec: migrate-hosting-to-azure).
-#   push to master        -> Production
 #   pull request          -> Preview (same-repository pull requests only)
-#   manual run            -> choose the target
+#   manual run            -> choose the target; the only way to deploy Production
+# Production is manual until aep-kit is configured (openspec: migrate-production-to-azure, section 4). Until then
+# every deploy fails its health check and rolls back, after migrating the Production database. To make it
+# automatic again, restore `push: branches: [master]`.
 # Azure sign-in uses OIDC federation: no Azure password or secret is stored in GitHub. The IDs below are
-# not secrets; set them as repository variables. Require the "Test" workflow on pull requests before merging
-# to master (branch protection), so a push to master has already been tested.
+# not secrets; set them as repository variables. Run Production from master, after its Test workflow passes.
 
 on:
-  push:
-    branches: [master]
   pull_request:
     types: [opened, synchronize, reopened]
   workflow_dispatch:
@@ -27,11 +26,11 @@ permissions:
   pull-requests: write
 
 concurrency:
-  group: deploy-${{ github.event_name == 'pull_request' && 'preview' || (github.event.inputs.target || (github.ref == 'refs/heads/master' && 'production' || 'preview')) }}
+  group: deploy-${{ github.event.inputs.target || 'preview' }}
   cancel-in-progress: false
 
 env:
-  TARGET: ${{ github.event_name == 'workflow_dispatch' && github.event.inputs.target || (github.ref == 'refs/heads/master' && 'production' || 'preview') }}
+  TARGET: ${{ github.event.inputs.target || 'preview' }}
   RESOURCE_GROUP: rg-kit-de-atividades
   DB_SERVER: painelaep-pg
   DB_RESOURCE_GROUP: rg-painel-regional
@@ -42,7 +41,7 @@ jobs:
     if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
     timeout-minutes: 40
-    environment: ${{ github.event_name == 'workflow_dispatch' && github.event.inputs.target || (github.ref == 'refs/heads/master' && 'production' || 'preview') }}
+    environment: ${{ github.event.inputs.target || 'preview' }}
     steps:
       - uses: actions/checkout@v4
 

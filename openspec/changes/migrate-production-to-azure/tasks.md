@@ -10,6 +10,7 @@
 - [ ] 2.2 Confirm the Entra app's federated credentials (Production on `master`, Preview on its environment) and that it holds only the roles it needs.
 - [ ] 2.3 Make the deploy depend on the existing test workflow passing.
 - [ ] 2.4 Run the deploy workflow on Preview for the first time (build, smoke test, firewall rule open and close, hosted DB step, image switch, health wait, rollback path) and run the usage-purge workflow.
+- [ ] 2.6 When Production is healthy (after section 4), decide whether merges to `master` deploy it again (restore the `push` trigger in `deploy.yml`) and add `aep-kit` to `usage-purge.yml`.
 - [ ] 2.5 Scheduled check that no leftover runner firewall rule remains on the database server.
 
 ## 3. Azure hardening

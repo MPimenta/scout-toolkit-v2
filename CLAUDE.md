@@ -83,6 +83,6 @@ Playwright uses its own database (`scout_toolkit_e2e`) and port (3200); it never
 
 ## Pull requests
 
-- Work on a branch and open a PR; never push to `master` (a push to `master` deploys Production, see `.github/workflows/deploy.yml`).
+- Work on a branch and open a PR; never push to `master` (Production is deployed by running `.github/workflows/deploy.yml` by hand; pull requests deploy the Preview).
 - Fill in `.github/pull_request_template.md`, including the scouting impact.
 - If a change makes a file in `docs/context/` wrong, update it in the same PR.

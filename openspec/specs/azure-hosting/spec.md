@@ -30,11 +30,16 @@ Production and Preview SHALL each have their own Web App, their own database wit
 
 ### Requirement: Deployments come from GitHub Actions through OIDC
 
-A GitHub Actions workflow SHALL build the image, push it to the Azure Container Registry, apply the hosted database step, switch the Web App to the new image tag and check its health. It SHALL authenticate to Azure with an OIDC federated identity limited to this repository and to the allowed branches, and SHALL NOT use a stored Azure password or client secret. A push to `master` SHALL deploy Production; a pull request, or a push to a branch listed for Preview, SHALL deploy Preview. The Web Apps SHALL pull images with their managed identity, not with a registry password.
+A GitHub Actions workflow SHALL build the image, push it to the Azure Container Registry, apply the hosted database step, switch the Web App to the new image tag and check its health. It SHALL authenticate to Azure with an OIDC federated identity limited to this repository and to the allowed branches, and SHALL NOT use a stored Azure password or client secret. Production SHALL be deployed only by a manual run of the workflow until it is configured (change `migrate-production-to-azure`), so that a merge does not start a deploy that cannot become healthy; a pull request, or a push to a branch listed for Preview, SHALL deploy Preview. The Web Apps SHALL pull images with their managed identity, not with a registry password.
 
 #### Scenario: Merge to master
 
-- **WHEN** a commit lands on `master` and the test workflow passes
+- **WHEN** a commit lands on `master`
+- **THEN** Production is not deployed and its database is not migrated
+
+#### Scenario: Manual Production deploy
+
+- **WHEN** a maintainer runs the workflow on `master` with the target `production`
 - **THEN** the new image is built and Production runs it
 
 #### Scenario: Pull request

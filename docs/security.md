@@ -80,7 +80,7 @@ Names are those of `.env.example`; values live in the App Service settings (Prev
 | Secrets stay on the server | `tests/security/secrets-in-client.test.ts` | See above |
 | Headers | `tests/unit/lib/security-headers.test.ts`, `tests/e2e/mvp/security-headers.spec.ts` | `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`, HSTS in production, an enforced `frame-ancestors 'none'` policy, a report-only page policy that reports nothing on the main screens |
 | Origin check | `src/lib/security/origin.ts`, `tests/unit/lib/origin-check.test.ts` | A browser write from another origin is refused before the route runs |
-| Dependencies | `.github/workflows/security.yml` (`npm audit --omit=dev --audit-level=high`) | No known high or critical advisory in production dependencies |
+| Dependencies | `.github/workflows/security.yml` (`npm audit --omit=dev --audit-level=high`; pull requests that change dependencies, and every Monday) | No known high or critical advisory in production dependencies |
 | Existing | `tests/unit/api/*`, `tests/integration/api/*` | Input validation with Zod, ownership checks, the rate limit on guest reports and uploads, upload type and size |
 
 Run them locally:

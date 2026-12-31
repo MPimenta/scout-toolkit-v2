@@ -128,7 +128,7 @@ Upgrading from an older checkout: the local image is Postgres 17 (the AEP's shar
 
 ## Deploying
 
-The Preview runs on **Azure App Service** (Linux container) with the AEP's PostgreSQL server; the infrastructure is described in `infra/` (Bicep) and the steps, secrets and rollback are in `docs/deployment.md` and `infra/README.md`. Secrets live in Azure Key Vault and are referenced from the Web App settings; nothing secret is in the repository or the image. Images are built from the `Dockerfile` (Next.js standalone output, with Chromium for PDF export) and pushed to Azure Container Registry. The workflows `.github/workflows/deploy.yml` and `usage-purge.yml` are written but have not run yet, so deploys are still done by hand.
+The Preview runs on **Azure App Service** (Linux container) with the AEP's PostgreSQL server; the infrastructure is described in `infra/` (Bicep) and the steps, secrets and rollback are in `docs/deployment.md` and `infra/README.md`. Secrets live in Azure Key Vault and are referenced from the Web App settings; nothing secret is in the repository or the image. Images are built from the `Dockerfile` (Next.js standalone output, with Chromium for PDF export) and pushed to Azure Container Registry. `.github/workflows/deploy.yml` deploys the Preview on every pull request; Production is deployed only by running it by hand.
 
 There is no `.env.preview` file. Next.js never loads one. Hosted values are Web App settings and Key Vault secrets.
 
